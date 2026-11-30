@@ -4,401 +4,536 @@
       "file": "bgm/bgm_title.m4a",
       "bpm": 84,
       "duration": 68.5714,
-      "lufs": -16.01,
+      "lufs": -16.1,
       "programs": [
-        10,
-        24,
-        8
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        73
       ],
-      "true_peak_dbtp": -4.58,
+      "true_peak_dbtp": -2.3,
       "midi": "midi/bgm_title.mid",
       "loop_samples": 3024000,
-      "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "meter": "3/4",
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_night.m4a",
-      "bpm": 126,
-      "duration": 60.9524,
-      "lufs": -16.01,
+      "bpm": 72,
+      "duration": 106.6667,
+      "lufs": -16.1,
       "programs": [
-        9,
-        12,
-        24
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60
       ],
-      "true_peak_dbtp": -2.8,
+      "true_peak_dbtp": -1.9,
       "midi": "midi/bgm_night.mid",
-      "loop_samples": 2688000,
+      "loop_samples": 4704000,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_boss.m4a",
-      "bpm": 120,
-      "duration": 64.0,
-      "lufs": -16.01,
+      "bpm": 98,
+      "duration": 78.3673,
+      "lufs": -16.1,
       "programs": [
-        15,
-        32,
-        57
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60
       ],
-      "true_peak_dbtp": -5.83,
+      "true_peak_dbtp": -1.6,
       "midi": "midi/bgm_boss.mid",
-      "loop_samples": 2822400,
+      "loop_samples": 3456000,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_town.m4a",
-      "bpm": 100,
-      "duration": 76.8,
-      "lufs": -16.01,
+      "bpm": 80,
+      "duration": 96.0,
+      "lufs": -16.1,
       "programs": [
-        12,
-        24,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        73
       ],
-      "true_peak_dbtp": -3.83,
+      "true_peak_dbtp": -1.9,
       "midi": "midi/bgm_town.mid",
-      "loop_samples": 3386880,
+      "loop_samples": 4233600,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_city.m4a",
-      "bpm": 115,
-      "duration": 66.7826,
-      "lufs": -16.01,
+      "bpm": 90,
+      "duration": 85.3333,
+      "lufs": -16.1,
       "programs": [
-        4,
-        12,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        71
       ],
-      "true_peak_dbtp": -6.91,
+      "true_peak_dbtp": -2.7,
       "midi": "midi/bgm_city.mid",
-      "loop_samples": 2945113,
+      "loop_samples": 3763200,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_oasis.m4a",
-      "bpm": 95,
-      "duration": 80.8421,
-      "lufs": -16.01,
+      "bpm": 75,
+      "duration": 102.4,
+      "lufs": -16.1,
       "programs": [
-        73,
-        108,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        73
       ],
-      "true_peak_dbtp": -8.48,
+      "true_peak_dbtp": -2.7,
       "midi": "midi/bgm_oasis.mid",
-      "loop_samples": 3565137,
+      "loop_samples": 4515840,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_hanok.m4a",
-      "bpm": 100,
-      "duration": 72.0,
-      "lufs": -16.01,
+      "bpm": 72,
+      "duration": 80.0,
+      "lufs": -16.1,
       "programs": [
-        107,
+        42,
+        43,
+        46,
+        47,
+        48,
+        49,
+        60,
         73,
-        15
+        77
       ],
-      "true_peak_dbtp": -4.84,
+      "true_peak_dbtp": -3.2,
       "midi": "midi/bgm_hanok.mid",
-      "loop_samples": 3175200,
+      "loop_samples": 3528000,
       "meter": "3/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_campus.m4a",
-      "bpm": 112,
-      "duration": 68.5714,
-      "lufs": -16.0,
+      "bpm": 84,
+      "duration": 91.4286,
+      "lufs": -16.1,
       "programs": [
-        78,
-        105,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        68
       ],
-      "true_peak_dbtp": -8.52,
+      "true_peak_dbtp": -2.1,
       "midi": "midi/bgm_campus.mid",
-      "loop_samples": 3024000,
+      "loop_samples": 4032000,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_snow.m4a",
-      "bpm": 90,
-      "duration": 64.0,
-      "lufs": -16.0,
+      "bpm": 70,
+      "duration": 82.2857,
+      "lufs": -16.1,
       "programs": [
-        10,
-        9,
-        48
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        52,
+        60,
+        73
       ],
-      "true_peak_dbtp": -7.65,
+      "true_peak_dbtp": -1.6,
       "midi": "midi/bgm_snow.mid",
-      "loop_samples": 2822400,
-      "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "loop_samples": 3628800,
+      "meter": "3/4",
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_market.m4a",
-      "bpm": 120,
-      "duration": 64.0,
-      "lufs": -16.01,
+      "bpm": 90,
+      "duration": 85.3333,
+      "lufs": -16.0,
       "programs": [
-        21,
-        45,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        71,
+        73
       ],
-      "true_peak_dbtp": -8.47,
+      "true_peak_dbtp": -3.9,
       "midi": "midi/bgm_market.mid",
-      "loop_samples": 2822400,
+      "loop_samples": 3763200,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_crossing.m4a",
-      "bpm": 118,
-      "duration": 65.0847,
+      "bpm": 90,
+      "duration": 85.3333,
       "lufs": -16.0,
       "programs": [
-        71,
-        4,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        73
       ],
-      "true_peak_dbtp": -9.37,
+      "true_peak_dbtp": -2.8,
       "midi": "midi/bgm_crossing.mid",
-      "loop_samples": 2870237,
+      "loop_samples": 3763200,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_stadium.m4a",
-      "bpm": 124,
-      "duration": 61.9355,
-      "lufs": -16.01,
+      "bpm": 98,
+      "duration": 78.3673,
+      "lufs": -16.1,
       "programs": [
-        56,
-        58,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60
       ],
-      "true_peak_dbtp": -7.55,
+      "true_peak_dbtp": -1.9,
       "midi": "midi/bgm_stadium.mid",
-      "loop_samples": 2731355,
+      "loop_samples": 3456000,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_harbor.m4a",
-      "bpm": 105,
-      "duration": 68.5714,
-      "lufs": -16.01,
+      "bpm": 75,
+      "duration": 76.8,
+      "lufs": -16.0,
       "programs": [
-        21,
-        25,
-        32
+        42,
+        43,
+        46,
+        47,
+        48,
+        49,
+        60,
+        68,
+        73
       ],
-      "true_peak_dbtp": -10.0,
+      "true_peak_dbtp": -3.3,
       "midi": "midi/bgm_harbor.mid",
-      "loop_samples": 3024000,
+      "loop_samples": 3386880,
       "meter": "3/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_construction.m4a",
-      "bpm": 110,
-      "duration": 69.8182,
-      "lufs": -16.01,
+      "bpm": 90,
+      "duration": 85.3333,
+      "lufs": -16.1,
       "programs": [
-        12,
-        70,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        70
       ],
-      "true_peak_dbtp": -1.08,
+      "true_peak_dbtp": -3.1,
       "midi": "midi/bgm_construction.mid",
-      "loop_samples": 3078982,
+      "loop_samples": 3763200,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_park.m4a",
-      "bpm": 115,
-      "duration": 75.1304,
-      "lufs": -16.0,
-      "programs": [
-        19,
-        9,
-        32
-      ],
-      "true_peak_dbtp": -9.34,
-      "midi": "midi/bgm_park.mid",
-      "loop_samples": 3313252,
-      "meter": "3/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
-    },
-    {
-      "file": "bgm/bgm_beach.m4a",
-      "bpm": 108,
-      "duration": 71.1111,
-      "lufs": -16.01,
-      "programs": [
-        114,
-        24,
-        32
-      ],
-      "true_peak_dbtp": -4.15,
-      "midi": "midi/bgm_beach.mid",
-      "loop_samples": 3136000,
-      "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
-    },
-    {
-      "file": "bgm/bgm_desert.m4a",
-      "bpm": 102,
-      "duration": 75.2941,
-      "lufs": -16.02,
-      "programs": [
-        106,
-        24,
-        32
-      ],
-      "true_peak_dbtp": -6.4,
-      "midi": "midi/bgm_desert.mid",
-      "loop_samples": 3320471,
-      "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
-    },
-    {
-      "file": "bgm/bgm_farm.m4a",
-      "bpm": 110,
-      "duration": 69.8182,
-      "lufs": -16.01,
-      "programs": [
-        22,
-        105,
-        32
-      ],
-      "true_peak_dbtp": -6.86,
-      "midi": "midi/bgm_farm.mid",
-      "loop_samples": 3078982,
-      "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
-    },
-    {
-      "file": "bgm/bgm_playground.m4a",
-      "bpm": 118,
-      "duration": 73.2203,
-      "lufs": -16.01,
-      "programs": [
-        9,
-        19,
-        32
-      ],
-      "true_peak_dbtp": -6.44,
-      "midi": "midi/bgm_playground.mid",
-      "loop_samples": 3229017,
-      "meter": "3/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
-    },
-    {
-      "file": "bgm/bgm_aquarium.m4a",
-      "bpm": 96,
-      "duration": 75.0,
-      "lufs": -16.01,
-      "programs": [
-        9,
-        4,
-        48
-      ],
-      "true_peak_dbtp": -6.62,
-      "midi": "midi/bgm_aquarium.mid",
-      "loop_samples": 3307500,
-      "meter": "3/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
-    },
-    {
-      "file": "bgm/bgm_onsen.m4a",
       "bpm": 84,
       "duration": 68.5714,
       "lufs": -16.0,
       "programs": [
-        73,
-        24,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        73
       ],
-      "true_peak_dbtp": -7.93,
-      "midi": "midi/bgm_onsen.mid",
+      "true_peak_dbtp": -3.0,
+      "midi": "midi/bgm_park.mid",
       "loop_samples": 3024000,
+      "meter": "3/4",
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+    },
+    {
+      "file": "bgm/bgm_beach.m4a",
+      "bpm": 80,
+      "duration": 96.0,
+      "lufs": -16.0,
+      "programs": [
+        24,
+        42,
+        43,
+        46,
+        47,
+        48,
+        49,
+        60,
+        73
+      ],
+      "true_peak_dbtp": -2.6,
+      "midi": "midi/bgm_beach.mid",
+      "loop_samples": 4233600,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+    },
+    {
+      "file": "bgm/bgm_desert.m4a",
+      "bpm": 72,
+      "duration": 106.6667,
+      "lufs": -16.1,
+      "programs": [
+        42,
+        43,
+        46,
+        47,
+        48,
+        49,
+        60,
+        68,
+        73
+      ],
+      "true_peak_dbtp": -3.5,
+      "midi": "midi/bgm_desert.mid",
+      "loop_samples": 4704000,
+      "meter": "4/4",
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+    },
+    {
+      "file": "bgm/bgm_farm.m4a",
+      "bpm": 84,
+      "duration": 91.4286,
+      "lufs": -16.1,
+      "programs": [
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        71,
+        73
+      ],
+      "true_peak_dbtp": -2.8,
+      "midi": "midi/bgm_farm.mid",
+      "loop_samples": 4032000,
+      "meter": "4/4",
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+    },
+    {
+      "file": "bgm/bgm_playground.m4a",
+      "bpm": 90,
+      "duration": 64.0,
+      "lufs": -16.0,
+      "programs": [
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        73
+      ],
+      "true_peak_dbtp": -2.9,
+      "midi": "midi/bgm_playground.mid",
+      "loop_samples": 2822400,
+      "meter": "3/4",
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+    },
+    {
+      "file": "bgm/bgm_aquarium.m4a",
+      "bpm": 70,
+      "duration": 82.2857,
+      "lufs": -16.1,
+      "programs": [
+        0,
+        42,
+        43,
+        46,
+        47,
+        48,
+        49,
+        52,
+        60,
+        73
+      ],
+      "true_peak_dbtp": -2.5,
+      "midi": "midi/bgm_aquarium.mid",
+      "loop_samples": 3628800,
+      "meter": "3/4",
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+    },
+    {
+      "file": "bgm/bgm_onsen.m4a",
+      "bpm": 70,
+      "duration": 109.7143,
+      "lufs": -16.0,
+      "programs": [
+        42,
+        43,
+        46,
+        47,
+        48,
+        49,
+        60,
+        73,
+        77
+      ],
+      "true_peak_dbtp": -2.3,
+      "midi": "midi/bgm_onsen.mid",
+      "loop_samples": 4838400,
+      "meter": "4/4",
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_nightmarket.m4a",
-      "bpm": 112,
-      "duration": 68.5714,
-      "lufs": -16.01,
+      "bpm": 84,
+      "duration": 91.4286,
+      "lufs": -16.0,
       "programs": [
-        21,
-        24,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        68,
+        73
       ],
-      "true_peak_dbtp": -8.54,
+      "true_peak_dbtp": -3.4,
       "midi": "midi/bgm_nightmarket.mid",
-      "loop_samples": 3024000,
+      "loop_samples": 4032000,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_airport.m4a",
-      "bpm": 108,
-      "duration": 71.1111,
-      "lufs": -16.01,
+      "bpm": 90,
+      "duration": 85.3333,
+      "lufs": -16.1,
       "programs": [
-        12,
-        4,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        60,
+        71
       ],
-      "true_peak_dbtp": -1.61,
+      "true_peak_dbtp": -2.5,
       "midi": "midi/bgm_airport.mid",
-      "loop_samples": 3136000,
+      "loop_samples": 3763200,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_space.m4a",
-      "bpm": 92,
-      "duration": 62.6087,
-      "lufs": -16.01,
+      "bpm": 72,
+      "duration": 106.6667,
+      "lufs": -16.1,
       "programs": [
-        10,
-        8,
-        48
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        52,
+        60,
+        73
       ],
-      "true_peak_dbtp": -6.75,
+      "true_peak_dbtp": -2.7,
       "midi": "midi/bgm_space.mid",
-      "loop_samples": 2761043,
+      "loop_samples": 4704000,
       "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     },
     {
       "file": "bgm/bgm_xmas.m4a",
-      "bpm": 100,
-      "duration": 76.8,
-      "lufs": -16.01,
+      "bpm": 84,
+      "duration": 68.5714,
+      "lufs": -16.1,
       "programs": [
-        8,
-        10,
-        32
+        0,
+        42,
+        43,
+        47,
+        48,
+        49,
+        52,
+        60,
+        73
       ],
-      "true_peak_dbtp": -4.75,
+      "true_peak_dbtp": -2.3,
       "midi": "midi/bgm_xmas.mid",
-      "loop_samples": 3386880,
-      "meter": "4/4",
-      "method": "original acoustic-inspired procedural synthesis, no external samples"
+      "loop_samples": 3024000,
+      "meter": "3/4",
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
     }
   ],
   "sfx": {
@@ -846,175 +981,175 @@
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "71.110998"
+      "duration": "85.330000"
     },
     {
       "file": "bgm/bgm_aquarium.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "75.000000"
+      "duration": "82.290000"
     },
     {
       "file": "bgm/bgm_beach.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "71.110998"
+      "duration": "96.000000"
     },
     {
       "file": "bgm/bgm_boss.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "64.000000"
+      "duration": "78.370000"
     },
     {
       "file": "bgm/bgm_campus.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "68.570998"
+      "duration": "91.430000"
     },
     {
       "file": "bgm/bgm_city.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "66.781995"
+      "duration": "85.330000"
     },
     {
       "file": "bgm/bgm_construction.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "69.818005"
+      "duration": "85.330000"
     },
     {
       "file": "bgm/bgm_crossing.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "65.083991"
+      "duration": "85.330000"
     },
     {
       "file": "bgm/bgm_desert.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "75.293991"
+      "duration": "106.670000"
     },
     {
       "file": "bgm/bgm_farm.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "69.818005"
+      "duration": "91.430000"
     },
     {
       "file": "bgm/bgm_hanok.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "72.000000"
+      "duration": "80.000000"
     },
     {
       "file": "bgm/bgm_harbor.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "68.570998"
+      "duration": "76.800000"
     },
     {
       "file": "bgm/bgm_market.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "64.000000"
+      "duration": "85.330000"
     },
     {
       "file": "bgm/bgm_night.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "60.951995"
+      "duration": "106.670000"
     },
     {
       "file": "bgm/bgm_nightmarket.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "68.570998"
+      "duration": "91.430000"
     },
     {
       "file": "bgm/bgm_oasis.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "80.841995"
+      "duration": "102.400000"
     },
     {
       "file": "bgm/bgm_onsen.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "68.570998"
+      "duration": "109.710000"
     },
     {
       "file": "bgm/bgm_park.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "75.130000"
+      "duration": "68.570000"
     },
     {
       "file": "bgm/bgm_playground.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "73.220000"
+      "duration": "64.000000"
     },
     {
       "file": "bgm/bgm_snow.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "64.000000"
+      "duration": "82.290000"
     },
     {
       "file": "bgm/bgm_space.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "62.608005"
+      "duration": "106.670000"
     },
     {
       "file": "bgm/bgm_stadium.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "61.935011"
+      "duration": "78.370000"
     },
     {
       "file": "bgm/bgm_title.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "68.570998"
+      "duration": "68.570000"
     },
     {
       "file": "bgm/bgm_town.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "76.800000"
+      "duration": "96.000000"
     },
     {
       "file": "bgm/bgm_xmas.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "76.800000"
+      "duration": "68.570000"
     },
     {
       "file": "sfx/coin.m4a",

@@ -209,7 +209,7 @@
   // its measured loudness. While a track loads (or if it cannot), nothing plays: there is no synthesized stand-in.
   // mode: 'title' (menus), 'play', 'night' (the dark stretch) or 'boss' picks the track with the region's tune name.
   const BGM_LUFS = { title: -16, night: -16, boss: -16, town: -16, city: -16, oasis: -16, hanok: -16, campus: -16, snow: -16,
-    market: -16, crossing: -16, stadium: -16, harbor: -16, construction: -16, park: -16, beach: -18, desert: -17.3, farm: -16,
+    market: -16, crossing: -16, stadium: -16, harbor: -16, construction: -16, park: -16, beach: -16, desert: -16, farm: -16,
     playground: -16, aquarium: -16, onsen: -16, nightmarket: -16, airport: -16, space: -16, xmas: -16 };
   let tuneName = 'town', track = null, mode = 'title', rushOn = false, timer = null; // track: { name, src, g } while a file plays (or { name } while it loads)
   const trackFor = () => mode === 'title' ? 'title' : mode === 'night' ? 'night' : mode === 'boss' ? 'boss' : BGM_LUFS[tuneName] !== undefined ? tuneName : 'town';
