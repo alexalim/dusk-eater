@@ -93,10 +93,10 @@
   // an effect whose file has not arrived yet is simply skipped.
   // What each kind says as it is sucked in: people cry out (a mix of higher and lower voices), animals call,
   // vehicles honk, plants rustle, boxes thud, metal rattles, a balloon pops, a building rumbles.
-  const PEOPLE = ['person', 'worker', 'officer', 'visitor', 'skier', 'hanbok', 'student', 'grandma', 'commuter', 'umbrella', 'fan', 'sunbather', 'traveler', 'caroler', 'surfer'];
+  const PEOPLE = ['person', 'worker', 'officer', 'visitor', 'skier', 'hanbok', 'student', 'grandma', 'commuter', 'umbrella', 'fan', 'sunbather', 'traveler', 'caroler', 'surfer', 'professor', 'mascot'];
   const PLANTS = ['tree', 'pine', 'persimmon', 'palm', 'planter', 'haystack'];
-  const WOOD = ['bench', 'crate', 'container', 'kiosk', 'stall', 'jangdok', 'pot', 'fruit', 'gift', 'tube', 'towel', 'parasol', 'tent', 'sled'];
-  const METAL = ['trash', 'vending', 'beam', 'pipe', 'cone'];
+  const WOOD = ['bench', 'crate', 'container', 'kiosk', 'stall', 'jangdok', 'pot', 'fruit', 'gift', 'tube', 'towel', 'parasol', 'tent', 'sled', 'books', 'drum'];
+  const METAL = ['trash', 'vending', 'beam', 'pipe', 'cone', 'mailbox', 'kickboard', 'hydrant', 'wheelbarrow', 'stroller'];
   const SOFT = ['snowman', 'candy', 'ball', 'buoy', 'sandcastle', 'xtree'];
   const STONE = ['statue', 'pagoda'];
   const lastVoices = []; // the kinds voiced most recently (tests read this)

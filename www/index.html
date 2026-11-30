@@ -1087,8 +1087,21 @@
     student:   { r: 5,  color: '#2f3e66', colors: ['#2f3e66', '#c0392b', '#3f9b4f', '#f2c14e'] },
     bicycle:   { r: 6,  color: '#e5533d', colors: ['#e5533d', '#2f6fd6', '#2a2a2a'] },
     statue:    { r: 14, color: '#9aa5a8' },
+    // more of their own for the thinnest book pages (render3d.js)
+    mailbox:   { r: 4,  color: '#d9342b' },
+    kickboard: { r: 5,  color: '#2fbf9b', colors: ['#2fbf9b', '#f4f1ea', '#26262e'] },
+    pigeon:    { r: 3,  color: '#8a92a0' },
+    books:     { r: 3,  color: '#c0392b' },
+    professor: { r: 5,  color: '#6b5b4b', colors: ['#6b5b4b', '#3b3f52', '#8a7a6a'] },
+    stroller:  { r: 5,  color: '#5b8def', colors: ['#5b8def', '#ff8fb1', '#9bc53d'] },
+    dog:       { r: 4,  color: '#c9955a', colors: ['#c9955a', '#f4f1ea', '#5a3a2a'] },
+    hydrant:   { r: 3,  color: '#e5533d' },
+    mascot:    { r: 6,  color: '#f2c14e', colors: ['#f2c14e', '#5bc0eb', '#ff8fb1'] },
+    drum:      { r: 4,  color: '#e05a4f' },
+    wheelbarrow: { r: 5,  color: '#2f8fd6' },
+    tteokbokki: { r: 4,  color: '#d9342b' },
     // market, crossing, stadium, construction
-    grandma:   { r: 5,  color: '#8e5fbf', colors: ['#8e5fbf', '#d6608a', '#6a8fd6'] },
+    grandma:  { r: 5,  color: '#8e5fbf', colors: ['#8e5fbf', '#d6608a', '#6a8fd6'] },
     fruit:     { r: 5,  color: '#e8a25a' },
     stall:     { r: 10, color: '#e05a4f', colors: ['#e05a4f', '#3f8fd6', '#f2c14e', '#4fb06a'] },
     scooter:   { r: 10, color: '#e5533d', colors: ['#e5533d', '#f4f1ea', '#4fb0c6'] },
@@ -1465,7 +1478,7 @@
   const BOSS_END_S = 1.6;
   // Mid-run event (core EVENTS): what is on, when it ends, when this run's one event is due, and the pools it uses
   let mapEvent = null, eventDone = false, eventFrac = 0.5, runners = [], paradePool = [], guardPool = [];
-  const PEOPLE = new Set(['person', 'worker', 'officer', 'visitor', 'skier', 'hanbok', 'student', 'grandma', 'commuter', 'umbrella', 'fan', 'sunbather', 'traveler', 'caroler', 'surfer']);
+  const PEOPLE = new Set(['person', 'worker', 'officer', 'visitor', 'skier', 'hanbok', 'student', 'grandma', 'commuter', 'umbrella', 'fan', 'sunbather', 'traveler', 'caroler', 'surfer', 'professor', 'mascot']);
   // Light shards (core SHARD): the pickups on the map and the three timed effects they give
   let shards = [], nextShard = 0, lastShardKind = null, fastUntil = 0, bubbleUntil = 0, magnetUntil = 0, dashTick = 0;
   const bubbleR = () => player.r * 2.2 + 40; // the cloud shard's own shade around the body
