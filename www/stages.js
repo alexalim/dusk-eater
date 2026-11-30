@@ -423,7 +423,7 @@
   // with the region. Speed and size only change the third (optional) star, so a mistuned number never blocks.
   //   only  a picky eater: only the map's first kind to eat can be swallowed, and all three stars count it
   //   rush  the third star: the clear score's 0.8 within the first 60 s
-  //   size  the third star: a size, worked out from the usual third-star score (see sizeFor)
+  //   size  the third star: a size, worked out from the usual third-star score (STAR3, see sizeFor)
   const SPECIAL_AT = [2, 5, 8], SPECIAL_ORDER = ['only', 'rush', 'size'];
   const SPECIALS = {
     only: { name: '편식 판', text: '이번 판은 한 가지만 먹을 수 있어요. 다른 건 입에 안 들어가요!' },
@@ -473,6 +473,11 @@
     farm: { id: 'scarecrow', name: '허수아비', color: '#d9b24c', text: '밭의 허수아비가 등불을 들고 걸어 다녀요. 커진 뒤 그늘에서 삼켜요!', tip: '허수아비의 등불은 앞을 비춰요. 헛간 그늘에서 뒤를 노려요.' },
   };
   const TIME_SCALE = 0.85;
+  // The third star's score is this many times the first's. The region scores were tuned with bots before combos (up to
+  // x2), golden friends (x5), the last-minute rush (x2) and the level perks came in, and none of them was retuned: a
+  // tester scored 17,019 on a level asking 1,900 (QA report, item 1). The first star stays as it was, because it opens
+  // the next level; the third is doubled. A first pass: the play analytics (analytics.js) will show the real spread.
+  const STAR3 = 3.6;
   const regionOf = n => Math.floor((n - 1) / REGION_SIZE);
   const themeOf = n => REGIONS[regionOf(n)].theme;
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -498,7 +503,7 @@
     // Third star: a bigger score early on; later a guard to swallow or, in the harbor, staying out of the lighthouse.
     if (t.theme === 'harbor' && local >= 10 && n % 2 === 0) goals.push({ kind: 'noBeam' });
     else if (guards && n >= 8 && n % 3 === 0) goals.push({ kind: 'eat', what: 'guard', n: Math.min(guards, 1 + Math.floor(d * 3)) });
-    else goals.push({ kind: 'score', n: Math.round(score * 1.8 / 100) * 100 });
+    else goals.push({ kind: 'score', n: Math.round(score * STAR3 / 100) * 100 });
     // Twists on the ladder: the 2nd, 5th and 8th level of every region add a new rule, the 10th a boss.
     const twist = region ? TWISTS[local] || null : null;
     let boss = null;
@@ -521,7 +526,7 @@
       goals[2] = { kind: 'rush', n: Math.max(100, Math.round(score * 0.8 / 100) * 100), t: 60 };
     } else if (kind === 'size') {
       special = Object.assign({ kind }, SPECIALS.size);
-      goals[2] = { kind: 'size', n: Math.max(5, sizeFor(score * 1.8)) };
+      goals[2] = { kind: 'size', n: Math.max(5, sizeFor(score * STAR3)) };
     }
     return Object.assign({}, t, {
       id: 'L' + n, n, name: `${n}. ${t.name}`, goals, guards, twist, boss, hard, special, rule: RULES[t.theme] || null,
@@ -575,7 +580,7 @@
     return g.kind;
   }
 
-  const api = { RULES, SPECIALS, THEMES, STAGES, NAMES, TWISTS, TWIST_INFO, BOSSES, TIME_SCALE, goalLabel, themeOf, REGIONS, REGION_SIZE, regionOf, EVENTS, EVENT_LEVELS, eventActive, activeEvents };
+  const api = { RULES, SPECIALS, THEMES, STAGES, NAMES, TWISTS, TWIST_INFO, BOSSES, TIME_SCALE, STAR3, goalLabel, themeOf, REGIONS, REGION_SIZE, regionOf, EVENTS, EVENT_LEVELS, eventActive, activeEvents };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DuskStages = api;
 })(this);

@@ -202,3 +202,13 @@ test('stage specials: the 3rd, 6th and 9th level of every region, all three kind
   assert.notDeepEqual(STAGES.slice(0, 10).map(s => s.special && s.special.kind), STAGES.slice(10, 20).map(s => s.special && s.special.kind), 'the order turns region to region');
   assert.ok(Object.values(EVENT_LEVELS).flat().every(s => !s.special));
 });
+
+test('a third star in score asks STAR3 times the first (the bots tuned these before combos and golden friends doubled scores)', () => {
+  assert.equal(St.STAR3, 3.6);
+  let n = 0;
+  for (const s of STAGES) {
+    const [a, , c] = s.goals;
+    if (a.kind === 'score' && c.kind === 'score') { n++; assert.equal(c.n, Math.round(a.n * St.STAR3 / 100) * 100, s.id); }
+  }
+  assert.ok(n > 50, `${n} levels`);
+});
