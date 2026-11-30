@@ -993,6 +993,9 @@
     if (rTried) return R;
     rTried = true;
     try { R = window.DuskRender.create(canvas); } catch (e) { console.error('3D renderer unavailable:', e); }
+    // The saved wallet usually loads before the renderer exists, and its change event skips the skin while R is null
+    // (tester: "the character is not applied again"), so the worn skin and circle go on here.
+    if (R) { R.setSkin(skinById(Store.wallet.equipped)); R.setCircle(circleById(Store.wallet.circle) || null); }
     resize();
     return R;
   }
