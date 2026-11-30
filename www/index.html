@@ -853,7 +853,8 @@
       <div class="sound-row"><div class="chip" id="btn-sfx2"></div><div class="chip" id="btn-music2"></div><div class="chip" id="btn-sndtest">소리 확인</div></div>
       <p class="sndstat" id="snd-status"></p>
       <h4>개인정보는 이렇게 다뤄요</h4>
-      <p>로그인하지 않으면 모든 기록이 이 휴대폰에만 저장돼요.</p>
+      <p>로그인하지 않으면 게임 기록은 이 휴대폰에만 저장돼요.</p>
+      <p>게임을 더 좋게 만들려고 플레이 통계(앱을 연 때, 튜토리얼 진행, 레벨별 점수·별·실패 이유, 앱 오류)를 서버로 보내요. 이 통계는 휴대폰마다 무작위로 만든 번호로만 묶이고, 이름·이메일·계정과는 연결되지 않아요.</p>
       <p>로그인하면 기기를 바꿔도 이어서 할 수 있도록 별, 최고 점수, 보석·스킨·도감·배지 기록, 닉네임, 친구 목록을 서버에 저장해요. 로그인 서비스가 알려 준 계정 정보(이메일 등)도 함께 보관돼요.</p>
       <p>결제는 App Store가 처리하고, 게임은 카드 정보를 받지 않아요.</p>
       <p>계정과 서버의 기록은 <b>계정 · 친구</b> 화면에서 언제든 지울 수 있어요.</p>
@@ -963,6 +964,7 @@
 <script src="sound.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
+<script src="analytics.js"></script>
 <script src="sync.js"></script>
 <script src="account.js"></script>
 <script src="update.js"></script>
@@ -970,6 +972,7 @@
 (() => {
   'use strict';
   const C = window.DuskCore;
+  const An = window.DuskAnalytics; // play analytics: track() only queues, never waits (analytics.js)
   const { STAGES, THEMES, NAMES, goalLabel, EVENTS, EVENT_LEVELS, activeEvents, REGIONS, REGION_SIZE, TWIST_INFO } = window.DuskStages;
   const STAGE_IDS = STAGES.map(s => s.id);
   // The level list being played and picked from: the 150-level ladder ('main') or an event's levels.
@@ -1830,7 +1833,7 @@
     ensureRenderer();
     stageIndex = i; stage = list[i];
     buildWorld(Date.now() & 0xffff);
-    elapsed = 0; score = 0; bannerUntil = 0; eclipse = false; continued = false; nextGold = 4; rush = false; rushTick = 0; Sound.music.rush(false); bonus = null;
+    elapsed = 0; score = 0; bannerUntil = 0; eclipse = false; continued = false; paidMore = false; nextGold = 4; rush = false; rushTick = 0; Sound.music.rush(false); bonus = null;
     lastEat = 0; hunger = null; hungerTick = 0; starving = false; starveT = 0; endedBy = null; combo = 0; comboUntil = 0; slowUntil = 0; bossDown = null;
     ammo = 0; spits = []; renderAmmo();
     mapEvent = null; eventDone = false; runners = []; $('rain').classList.add('hidden');
@@ -1945,7 +1948,7 @@
   function stepTutorial(dt) {
     if (tut.lx !== null) tut.moved += Math.hypot(player.x - tut.lx, player.y - tut.ly);
     tut.lx = player.x; tut.ly = player.y; tut.t += dt;
-    if (TUTORIAL[tut.i].done(tut)) { tut.i++; tut.t = 0; }
+    if (TUTORIAL[tut.i].done(tut)) { tut.i++; tut.t = 0; An.track('tutorial', { step: tut.i }); }
     if (tut.i >= TUTORIAL.length) tut = null;
   }
 
@@ -2426,7 +2429,7 @@
     // once taken the button stays live and closes the window (TestFlight: tapping "받았어요" did nothing)
     $('btn-daily-claim').textContent = due ? `${at + 1}일째 선물 받기` : dailyThenMap ? '첫 판 하러 가기' : '오늘은 받았어요. 내일 또 만나요!';
   }
-  function openDaily() { $('daily-msg').textContent = ''; renderDaily(); show('daily'); }
+  function openDaily() { $('daily-msg').textContent = ''; renderDaily(); show('daily'); An.track('daily', { shown: true, day: Store.wallet.daily.n || 0 }); }
   function renderMissions() {
     const w = Store.wallet, day = dayKey(), list = Challenge.status(w, day), all = list.every(m => m.claimed);
     const chest = w.challenge.date === day && w.challenge.chest;
@@ -2756,6 +2759,7 @@
     chosen.clear();
     setupStage(i, boosts);
     runBoosted = boosts.length > 0;
+    An.track('start', { level: list[i].id, list: listKey, boosts: boosts.join(','), first: !(bestStars[list[i].id] > 0) });
     runBadges = Badges.earned(badgeCtx()); // to name the badges this run earns
     endDrag();
     state = 'play';
@@ -2764,7 +2768,7 @@
 
   // Time's up. A run that did not clear its level may continue once: 20 more seconds for gems.
   const CONTINUE_GEMS = 30, CONTINUE_S = 20;
-  let continued = false;
+  let continued = false, paidMore = false; // offered once / actually bought the extra time (analytics)
   function finish() {
     const got = C.evaluateStars(stage.goals, stats);
     if (!C.isCleared(stage, got) && !continued) return offerContinue(got);
@@ -2787,7 +2791,7 @@
     const paid = Shop.spend(Store.wallet, CONTINUE_GEMS);
     if (!paid) return;
     Store.update(paid);
-    continued = true;
+    continued = true; paidMore = true;
     runDuration += CONTINUE_S; rush = false; Sound.music.rush(false);
     lastEat = elapsed; starving = false; starveT = 0; endedBy = null; // a fresh stomach for the extra time
     state = 'play'; show(null); $('snow').classList.toggle('hidden', !(stage.look && stage.look.snow)); fallShow(true);
@@ -2807,6 +2811,8 @@
     state = 'end';
     const cleared = C.isCleared(stage, got);
     const n = cleared ? got.filter(Boolean).length : 0; // an uncleared hard level keeps no stars
+    An.track('end', { level: stage.id, list: listKey, cleared, stars: n, g1: !!got[0], g2: !!got[1], g3: !!got[2], score, eaten: stats.total,
+      secs: Math.round(elapsed), by: endedBy || 'time', paid: paidMore, size: Math.round(stats.maxR / 4 * 10) / 10 });
     const before = bestStars[stage.id] || 0;
     bestStars[stage.id] = Math.max(before, n);
     bestScore[stage.id] = Math.max(bestScore[stage.id] || 0, score);
@@ -3244,6 +3250,8 @@
   ready.then(async () => {
     clearTimeout(slow); $('btn-title').classList.remove('wait'); $('btn-title').textContent = '시작';
     const u = await updateCheck; // already settled in the common case; capped at 4 s by the fetch
+    An.setBuild(appBuild, testBuild);
+    An.track('open', { first: !onboarded() && !Object.keys(bestStars).length, stars: Object.values(bestStars).reduce((a, b) => a + b, 0), reach: lastUnlockedMain() + 1 });
     if (u && (u.kind === 'force' || state === 'title')) openUpdate(u); // a required update interrupts even a run
     else popups();
   });
@@ -3266,6 +3274,7 @@
     if (!Shop.dailyDue(Store.wallet, dayKey())) { closeDaily(); return; }
     const r = Shop.DAILY[Store.wallet.daily.n % Shop.DAILY.length];
     Store.update(Shop.claimDaily(Store.wallet, dayKey())); Sound.sfx.coin();
+    An.track('daily', { claimed: true, day: Store.wallet.daily.n || 0 });
     $('daily-msg').innerHTML = `${rewardText(r)} 받았어요!`;
   });
   $('btn-twist-go').addEventListener('pointerup', () => { const f = twistGo; twistGo = null; if (f) f(); });
@@ -3290,11 +3299,12 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state === 'play') pause();
   });
-  $('tut-skip').addEventListener('pointerup', () => { tut = null; $('tutorial').classList.add('hidden'); });
+  $('tut-skip').addEventListener('pointerup', () => { An.track('tutorial', { skip: true, step: tut ? tut.i : -1 }); tut = null; $('tutorial').classList.add('hidden'); });
   function pause() { state = 'paused'; endDrag(); show('pause'); }
   $('btn-pause').addEventListener('pointerup', () => { if (state === 'play') pause(); });
   // Quitting drops the run: no stars or best score, and boost gems held for it go back to the wallet.
   $('btn-quit').addEventListener('pointerup', () => {
+    An.track('quit', { level: stage.id, list: listKey, secs: Math.round(elapsed), score });
     Store.update(Shop.refundPending(Store.wallet));
     openSelectAt(stageIndex);
   });
