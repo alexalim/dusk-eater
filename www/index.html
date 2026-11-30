@@ -522,6 +522,12 @@
   .sheet .desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
   .sheet ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
   .sheet .btn { text-align: center; margin-top: 4px; }
+  /* Go stays on the sheet's floor while the rest scrolls under it (tester: "the text is so long the bottom button
+     barely shows" on a level with a twist, a rule and boosts). It covers the sheet's own bottom padding too. */
+  #select .sheet .gobar { position: sticky; bottom: calc(-14px - env(safe-area-inset-bottom)); z-index: 1;
+    margin: 0 -16px calc(-14px - env(safe-area-inset-bottom)); padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(rgba(58,40,96,0), var(--plum) 14px); }
+  #select .sheet .gobar .btn { margin-top: 0; }
   #fps { position: fixed; right: max(8px, env(safe-area-inset-right)); bottom: calc(env(safe-area-inset-bottom) + 8px);
     font: 700 12px ui-monospace, monospace; padding: 2px 6px; border-radius: 6px; background: rgba(0,0,0,.55); pointer-events: none; }
   .stars { color: var(--star); letter-spacing: 2px; font-size: 18px; white-space: nowrap; }
@@ -2699,7 +2705,7 @@
       (s.twist ? `<div class="twist">${ico(twistIco[s.twist])} <b>${TWIST_INFO[s.twist].name}</b> ${TWIST_INFO[s.twist].text}</div>` : '') +
       (s.special ? `<div class="twist">${ico(specialIco[s.special.kind])} <b>${s.special.name}</b> ${s.special.text}</div>` : '') +
       (open ? `<ul>${s.goals.map(g => `<li>${goalLabel(g)}</li>`).join('')}</ul>
-        <div class="boosts">${boosts}</div><div class="btn" id="btn-go">출발</div>` : '');
+        <div class="boosts">${boosts}</div><div class="gobar"><div class="btn" id="btn-go">출발</div></div>` : '');
     if (!open) return;
     $('sheet').querySelectorAll('.boost').forEach(el => el.addEventListener('pointerup', () => {
       const id = el.dataset.b;
