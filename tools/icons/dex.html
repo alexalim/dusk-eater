@@ -24,6 +24,7 @@
       const m = p.glow ? new T.Mesh(geos[p.geo], new T.MeshBasicMaterial({ color: new T.Color(p.color) }))
                        : new T.Mesh(geos[p.geo], mat(p.color === 'inst' ? color : p.color));
       m.scale.set(...p.s); const o = p.o || [0, 0]; m.position.set(o[0], p.y, o[1]);
+      if (p.rot) { m.rotateY(p.rot[0]); m.rotateZ(p.rot[1]); } // tilted parts (fronds, star arms), turned as render3d.js does
       g.add(m);
     }
     return g;
