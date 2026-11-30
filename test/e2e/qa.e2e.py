@@ -369,38 +369,37 @@ with sync_playwright() as p:
         rec('S9', f'shadow pixels match rule stage{si} t={t}s', rate >= 0.97, f'{rate*100:.1f}% of {total} pts; ' + ' | '.join(det))
     b.close()
 
-    # S20 first run: the onboarding cards (progress bar, the character's bubble, one button) end on the level map; never shown again
-    b = p.chromium.launch(args=GL)
-    ctx = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, has_touch=True, is_mobile=True)
-    pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.add_init_script(TIMER); pg.add_init_script('window.__DUSK_TEST__.onboard = true')
-    pg.goto(URL); pg.wait_for_timeout(700); pg.evaluate(f'{A}.ready'); frames_wait(pg)
-    shown = pg.is_visible('#onboard'); bars = []; says = []
-    for k in range(4):
-        bars.append(pg.evaluate("document.querySelectorAll('#ob-bar i.on').length")); says.append(pg.inner_text('#ob-say'))
-        last = pg.inner_text('#btn-ob'); pg.tap('#btn-ob'); frames_wait(pg)
-    on_map = pg.is_visible('#select') and not pg.is_visible('#onboard'); sel = pg.evaluate("document.querySelector('.node.sel') && document.querySelector('.node.sel').dataset.i")
-    pg.reload(); pg.wait_for_timeout(700); pg.evaluate(f'{A}.ready'); frames_wait(pg)
-    again = pg.is_visible('#onboard')
-    rec('S20', 'first run: 4 onboarding cards with a filling bar and the character talking, 시작하기 opens the map on level 1, not shown again',
-        shown and bars == [1, 2, 3, 4] and len(set(says)) == 4 and last == '시작하기' and on_map and sel == '0' and not again and not errs, f'bars={bars} last={last!r} map={on_map} sel={sel} again={again} errs={errs}')
-    b.close()
-
-    # S22 first day: after the onboarding cards the day-1 check-in gift opens (the last card promises it); taking it pays the
-    # gems and the button then leads on to level 1 on the map
+    # S20 first run (QA report, item 3): no cards and no popup; level 1 starts at once with its tutorial, and never again
     b = p.chromium.launch(args=GL)
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, has_touch=True, is_mobile=True)
     pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.add_init_script(TIMER); pg.add_init_script('window.__DUSK_TEST__.onboard = true; window.__DUSK_TEST__.daily = true')
     pg.goto(URL); pg.wait_for_timeout(700); pg.evaluate(f'{A}.ready'); frames_wait(pg)
-    for k in range(4): pg.tap('#btn-ob'); frames_wait(pg)
+    first = [pg.evaluate(f'{A}.s.state'), pg.evaluate("document.querySelector('#hud .lvname, #hudcard') ? 1 : 0"), pg.is_visible('#tutorial'), pg.is_visible('#daily'), pg.is_visible('#title')]
+    pg.reload(timeout=120000); pg.wait_for_timeout(700); pg.evaluate(f'{A}.ready'); frames_wait(pg)
+    again = pg.evaluate(f'{A}.s.state')
+    rec('S20', 'first run: level 1 and its tutorial start at once (no cards, no gift popup, no title); the next launch opens on the title',
+        first == ['play', 1, True, False, False] and again != 'play' and not errs, f'first={first} again={again} errs={errs}')
+    b.close()
+
+    # S22 first day: the check-in gift waits for the end of the first run; an end-screen button opens it, taking it pays
+    # day 1, and its button then does what the end-screen button said (here: the level map)
+    b = p.chromium.launch(args=GL)
+    ctx = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, has_touch=True, is_mobile=True)
+    pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.add_init_script(TIMER); pg.add_init_script('window.__DUSK_TEST__.onboard = true; window.__DUSK_TEST__.daily = true')
+    pg.goto(URL); pg.wait_for_timeout(700); pg.evaluate(f'{A}.ready'); frames_wait(pg)
+    pg.evaluate(f'{A}.skipTo({A}.s.runDuration - 0.02)'); frames_wait(pg, 4)
+    if pg.is_visible('#cont'): pg.tap('#btn-cont-no'); frames_wait(pg)
+    if pg.is_visible('#cheer'): pg.tap('#cheer'); frames_wait(pg)
+    pg.wait_for_selector('#btn-select', state='visible', timeout=5000); pg.tap('#btn-select'); frames_wait(pg)
     gift = [pg.is_visible('#daily'), pg.is_visible('#select'), pg.inner_text('#btn-daily-claim')]
     g0 = pg.evaluate(f'{A}.Store.wallet.gems'); pg.tap('#btn-daily-claim'); frames_wait(pg)
     took = [pg.evaluate(f'{A}.Store.wallet.gems') - g0, pg.inner_text('#btn-daily-claim')]
     pg.tap('#btn-daily-claim'); frames_wait(pg)
-    on_map = [pg.is_visible('#select'), pg.is_visible('#daily'), pg.evaluate("document.querySelector('.node.sel') && document.querySelector('.node.sel').dataset.i")]
-    rec('S22', 'first day: the check-in gift opens after the onboarding cards, pays day 1, then its button opens level 1 on the map',
-        gift == [True, False, '1일째 선물 받기'] and took == [10, '첫 판 하러 가기'] and on_map == [True, False, '0'] and not errs,
+    on_map = [pg.is_visible('#select'), pg.is_visible('#daily')]
+    rec('S22', 'first day: the gift waits for the end of the first run, pays day 1, then 이어서 하기 does what the tapped button said (the map)',
+        gift == [True, False, '1일째 선물 받기'] and took == [10, '이어서 하기'] and on_map == [True, False] and not errs,
         f'gift={gift} took={took} map={on_map} errs={errs}')
     b.close()
 
@@ -415,10 +414,10 @@ with sync_playwright() as p:
         pg.goto(URL); pg.wait_for_timeout(700); pg.evaluate(f'{A}.ready'); frames_wait(pg, 6)
         return pg, errs
     pg, errs = launch(57)
-    soft = [pg.is_visible('#update'), pg.is_visible('#onboard'), pg.inner_text('#up-say'), pg.inner_text('#up-body'), pg.inner_text('#btn-update'), pg.is_visible('#btn-update-later')]
+    soft = [pg.is_visible('#update'), pg.evaluate(f'{A}.s.state') == 'play', pg.inner_text('#up-say'), pg.inner_text('#up-body'), pg.inner_text('#btn-update'), pg.is_visible('#btn-update-later')]
     pg.tap('#btn-update'); opened = pg.evaluate('window.__DUSK_TEST__.opened')
     pg.tap('#btn-update-later'); frames_wait(pg, 3)
-    later = [pg.is_visible('#update'), pg.is_visible('#onboard'), pg.evaluate("localStorage.getItem('dusk-update-skip')")]
+    later = [pg.is_visible('#update'), pg.evaluate(f'{A}.s.state') == 'play', pg.evaluate("localStorage.getItem('dusk-update-skip')")]
     pg.reload(); pg.wait_for_timeout(700); pg.evaluate(f'{A}.ready'); frames_wait(pg, 6)
     again = pg.is_visible('#update')
     pg.context.close()
@@ -426,9 +425,9 @@ with sync_playwright() as p:
     force = [pg.is_visible('#update'), pg.inner_text('#up-say'), pg.is_visible('#btn-update-later'), pg.is_visible('#btn-title')]
     pg.context.close()
     pg, errs3 = launch(60)  # up to date: straight to the usual greetings
-    same = [pg.is_visible('#update'), pg.is_visible('#onboard')]
+    same = [pg.is_visible('#update'), pg.evaluate(f'{A}.s.state') == 'play']
     pg.context.close()
-    rec('S21', 'update check: an old build sees the card first, 업데이트 opens TestFlight, 나중에 remembers the build and lets onboarding through; below min only 업데이트; current build sees nothing',
+    rec('S21', 'update check: an old build sees the card first, 업데이트 opens TestFlight, 나중에 remembers the build and lets the first run start; below min only 업데이트; current build sees nothing',
         soft == [True, False, '새 버전이 나왔어!', soft[3], 'TestFlight에서 업데이트', True] and '60' in soft[3] and '57' in soft[3] and opened == 'itms-beta://beta.itunes.apple.com/v1/app/6828737098'
         and later == [False, True, '60'] and not again and force[0] and force[1] == '업데이트가 필요해!' and force[2] is False and force[3] is False
         and same == [False, True] and not errs and not errs2 and not errs3,

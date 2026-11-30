@@ -311,10 +311,6 @@
   .xprow { display: flex; justify-content: space-between; font-family: var(--display); font-size: 16px; }
   #end-xp-gain { color: var(--star); }
   /* Onboarding: progress bar, the character talking, one card, one button. */
-  #onboard { justify-content: flex-start; gap: 18px; background: radial-gradient(circle at 50% 30%, #3b2070 0%, #170a2e 70%); }
-  .obtop { width: min(100%, 340px); display: flex; align-items: center; gap: 14px; }
-  .obbar { flex: 1; display: flex; gap: 6px; } .obbar i { flex: 1; height: 8px; border-radius: 999px; background: rgba(255,255,255,.18); transition: background .3s; } .obbar i.on { background: var(--star); }
-  .obtop .skip { font-size: 13px; color: var(--muted); cursor: pointer; }
   .obtalk { display: flex; align-items: center; gap: 12px; width: min(100%, 340px); margin-top: 12px; }
   .obtalk .face-big { width: 108px; height: 108px; flex: none; }
   .bubble { position: relative; flex: 1; padding: 12px 14px; border-radius: 16px; background: var(--paper); color: var(--ink); font: 17px var(--display); text-align: left; line-height: 1.4; word-break: keep-all; }
@@ -323,9 +319,6 @@
     display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .obcard .ico.big { width: 72px; height: 72px; }
   .obcard p { font-size: 16px; color: var(--text); line-height: 1.6; max-width: none; }
-  .ob-days { display: flex; gap: 6px; } .ob-days span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); font: 13px var(--display); }
-  .ob-days span.on { background: var(--star); color: #2a1a05; }
-  #onboard .btns { width: min(100%, 300px); margin-top: auto; }
   /* The update card: same character-and-card look as onboarding, centred, two buttons (one when the update is required). */
   #update { gap: 18px; background: radial-gradient(circle at 50% 30%, #3b2070 0%, #170a2e 70%); }
   #update .btns { width: min(100%, 300px); margin-top: 8px; }
@@ -796,13 +789,6 @@
     <div class="tile" id="btn-badges"><img src="img/ui/medal.svg" alt="">배지<span class="badge" id="badges-badge"></span></div>
     <div class="tile" id="btn-missions"><img src="img/ui/check.svg" alt="">미션<span class="badge" id="missions-badge"></span></div>
   </div>
-</div>
-<!-- First run (Duolingo-style): four cards, the character talking in a bubble, a progress bar on top, one button. -->
-<div id="onboard" class="overlay hidden">
-  <div class="obtop"><div class="obbar" id="ob-bar"></div><span class="skip" id="ob-skip">건너뛰기</span></div>
-  <div class="obtalk"><img class="face-big" id="ob-face" src="img/ui/face-happy.svg" alt=""><div class="bubble" id="ob-say"></div></div>
-  <div class="obcard"><img class="ico big" id="ob-ico" src="img/ui/moon.svg" alt=""><p id="ob-body"></p><div class="ob-days hidden" id="ob-days"></div></div>
-  <div class="btns"><div class="btn hero" id="btn-ob">계속</div></div>
 </div>
 <div id="update" class="overlay hidden">
   <div class="obtalk"><img class="face-big" id="up-face" src="img/ui/face-excited.svg" alt=""><div class="bubble" id="up-say"></div></div>
@@ -2082,7 +2068,8 @@
     if (player.lit) { player.r = Math.max(10, player.r - (beamed ? 7 : 1.6) * runSun * dt); stats.lit = true; }
     if (player.lit && !stats.wasLit) { // once per step into the light; the first two times a run also say so in words
       Sound.sfx.lit();
-      if (!tut && (stats.litWarn = (stats.litWarn || 0) + 1) <= 2) banner(`${face('surprised')} 햇빛이에요! 그늘로 숨어요`, 1.4, 'bad');
+      if (beamed && !tut && tipOnce('beam')) banner(`${face('surprised')} 등불지기의 불빛은 햇빛보다 빨리 줄어요! 오른쪽 아래 뱉기로 퉤! 하면 등불이 꺼져요`, 3.2, 'bad');
+      else if (!tut && (stats.litWarn = (stats.litWarn || 0) + 1) <= 2) banner(`${face('surprised')} 햇빛이에요! 그늘로 숨어요`, 1.4, 'bad');
     }
     stats.wasLit = player.lit;
     stats.playT += dt; if (!player.lit) stats.shadeT += dt; // the end screen's "time in shade" tile
@@ -2114,7 +2101,8 @@
       if (TYPES[o.type] && TYPES[o.type].bad) { // a zombie: chills you — slow for a few seconds, no growth, no points, combo gone
         const chill = Math.max(0.5, TYPES[o.type].slow - runPerk.zombie); // level perk: a shorter chill
         slowUntil = elapsed + chill; combo = 0; stats.yuck = (stats.yuck || 0) + 1; player.bulge = 1;
-        Sound.sfx.yuck(); punch(1, '#9bd38a'); banner(`${face('surprised')} 으엑! 좀비는 먹는 게 아니에요… ${chill}초 느려져요`, 2, 'bad');
+        Sound.sfx.yuck(); punch(1, '#9bd38a'); const first = tipOnce('zombie'); // the first time also says how to avoid and undo it
+        banner(`${face('surprised')} 으엑! 좀비는 먹는 게 아니에요… ${chill}초 느려져요${first ? ' · 보라 고리는 피하고, 삼켰으면 오른쪽 아래 뱉기로 퉤!' : ''}`, first ? 3.2 : 2, 'bad');
         stats.eaten[o.type] = (stats.eaten[o.type] || 0) + 1; stats.total++;
         if (!Store.wallet.dex.includes(o.type)) discoverDex(o.type);
         continue;
@@ -2164,7 +2152,10 @@
       Sound.sfx.star(); banner(`${ico('star')} 별 획득! ${k >= 0 ? goalLabel(stage.goals[k]) : ''}`, 1.6, 'good'); punch(2, '#ffd25c');
     }
     stats.doneSeen = done;
-    if (phase.night && !stats.nightSeen) { stats.nightSeen = true; Sound.sfx.night(); Sound.music.mode('night'); }
+    if (phase.night && !stats.nightSeen) {
+      stats.nightSeen = true; Sound.sfx.night(); Sound.music.mode('night');
+      if (bannerUntil <= elapsed && tipOnce('night')) banner(`${ico('moon')} 밤이 왔어요! 이제 온 동네가 그늘이라 뭐든 꿀꺽`, 2.5); // never over another line (the missions' early night says its own)
+    }
     if (!phase.night && C.evaluateStars(stage.goals, stats).every(Boolean)) {
       elapsed = runDuration * C.NIGHT_START;
       banner(`미션 완료! 밤이 일찍 와요 ${ico('moon')}`, 3);
@@ -2416,7 +2407,7 @@
   const rewardText = r => [r.gems ? `<span class="gem">${GEM}${r.gems}</span>` : '', ...Object.entries(r.tickets || {}).map(([id, n]) =>
     `${Shop.BOOSTS.find(b => b.id === id).name} ${n}장`)].filter(Boolean).join(' · ');
   const rewardIco = r => r.gems ? `<span class="gem dayico">${GEM}</span>` : ico(Object.keys(r.tickets)[0] === 'time' ? 'clock' : 'grow');
-  let dailyThenMap = false; // opened right after the first-run cards: closing it goes on to level 1
+  let dailyThen = null; // the first day's gift waits for the end of the first run, then the tapped button goes on (dailyThen)
   function renderDaily() {
     const w = Store.wallet, due = Shop.dailyDue(w, dayKey()), at = w.daily.n % Shop.DAILY.length;
     $('daily-days').innerHTML = Shop.DAILY.map((r, k) => {
@@ -2427,7 +2418,7 @@
       return `<div class="day${cls}"><b>${k + 1}일</b>${rewardIco(r)}<span>${label}</span></div>`;
     }).join('');
     // once taken the button stays live and closes the window (TestFlight: tapping "받았어요" did nothing)
-    $('btn-daily-claim').textContent = due ? `${at + 1}일째 선물 받기` : dailyThenMap ? '첫 판 하러 가기' : '오늘은 받았어요. 내일 또 만나요!';
+    $('btn-daily-claim').textContent = due ? `${at + 1}일째 선물 받기` : dailyThen ? '이어서 하기' : '오늘은 받았어요. 내일 또 만나요!';
   }
   function openDaily() { $('daily-msg').textContent = ''; renderDaily(); show('daily'); An.track('daily', { shown: true, day: Store.wallet.daily.n || 0 }); }
   function renderMissions() {
@@ -2585,7 +2576,7 @@
 
   function show(id) {
     if (id && id !== 'pause') { Sound.music.mode('title'); Sound.music.rush(false); if (id === 'title') Sound.music.tune('town'); } // menus get the quiet arrangement
-    for (const o of ['title', 'onboard', 'update', 'select', 'pause', 'cheer', 'end', 'no3d', 'shop', 'account', 'ranking', 'dex', 'badges', 'info', 'levelinfo', 'twist', 'cont', 'daily', 'missions']) $(o).classList.toggle('hidden', o !== id);
+    for (const o of ['title', 'update', 'select', 'pause', 'cheer', 'end', 'no3d', 'shop', 'account', 'ranking', 'dex', 'badges', 'info', 'levelinfo', 'twist', 'cont', 'daily', 'missions']) $(o).classList.toggle('hidden', o !== id);
     $('hud').classList.toggle('hidden', id !== null && id !== 'pause');
     if (id !== null) $('tutorial').classList.add('hidden');
   }
@@ -3136,35 +3127,31 @@
     if (snd) { Sound.setOn('sfx', snd.sfx !== false); Sound.setOn('music', snd.music !== false); renderSound(); }
     Account.init(accountHooks); // signs back in and syncs in the background; the game never waits for it
   })();
-  // First run: the character explains the one rule and its dangers over four cards (ONBOARD), then the map opens on level 1.
-  // Shown once (dusk-onboarded) and only to a player with no stars yet; automated checks opt in with __DUSK_TEST__.onboard.
-  const ONBOARD = [
-    { face: 'happy', ico: 'moon', say: '안녕! 나는 그늘에서만 먹을 수 있어.', body: '건물이나 나무의 그림자 속에 있는 것만 꿀꺽! 먹을 수 있는 것에는 주황 고리가 떠요.' },
-    { face: 'surprised', ico: 'eclipse', say: '햇빛은 조심해야 해.', body: '햇빛에 서면 몸이 줄어요. 등불지기의 노란 불빛에서는 더 빨리 줄어요. 보라 고리가 있는 좀비는 먹으면 느려져요. 먹은 건 오른쪽 아래 뱉기 버튼으로 퉤! 좀비는 날아가고 등불은 꺼져요.' },
-    { face: 'excited', ico: 'grow', say: '먹을수록 커져!', body: '커지면 자동차도, 집도 삼킬 수 있어요. 해가 지면 온 동네가 그늘이라 뭐든 먹을 수 있어요. 90초 안에 별 목표를 채워요.' },
-    { face: 'determined', ico: 'gift', say: '매일 한 판 어때?', body: '매일 들어오면 출석 선물이 점점 커지고, 오늘의 미션으로 보석도 모아요.', days: true },
-  ];
-  let obStep = 0;
-  function renderOnboard() {
-    const c = ONBOARD[obStep];
-    $('ob-bar').innerHTML = ONBOARD.map((_, k) => `<i class="${k <= obStep ? 'on' : ''}"></i>`).join('');
-    $('ob-face').dataset.mood = c.face; $('ob-face').src = faceSrc(c.face); $('ob-say').textContent = c.say; $('ob-ico').src = `img/ui/${c.ico}.svg`; $('ob-body').textContent = c.body;
-    $('ob-days').classList.toggle('hidden', !c.days);
-    if (c.days) $('ob-days').innerHTML = ['월', '화', '수', '목', '금', '토', '일'].map((d, k) => `<span class="${k === (new Date().getDay() + 6) % 7 ? 'on' : ''}">${d}</span>`).join('');
-    $('btn-ob').textContent = obStep === ONBOARD.length - 1 ? '시작하기' : '계속';
-  }
+  // First run (QA report, item 3): no cards and no popups before playing. Level 1 starts at once and its tutorial
+  // teaches by doing; the dangers that level 1 does not have (lantern light, zombies, the spit button) are said the
+  // first time they turn up (tipOnce), and the first day's gift waits for the end of the first run (dailyAfterRun).
+  // Shown to a player with no stars and no dusk-onboarded mark; automated checks opt in with __DUSK_TEST__.onboard.
   const onboarded = () => { try { return !!localStorage.getItem('dusk-onboarded'); } catch (e) { return true; } };
-  function openOnboard() { obStep = 0; renderOnboard(); state = 'onboard'; show('onboard'); }
-  // The last card promises a check-in gift, so a first-day player gets it right away (tester: nothing to receive after the
-  // cards); closing the gift then opens the map on level 1 as before (dailyThenMap).
-  function endOnboard() {
-    try { localStorage.setItem('dusk-onboarded', '1'); } catch (e) { /* no storage: shown again next time, harmless */ }
-    const T = window.__DUSK_TEST__;
-    if (Shop.dailyDue(Store.wallet, dayKey()) && (!T || T.daily)) { dailyThenMap = true; state = 'title'; openDaily(); return; }
-    state = 'menu'; openSelectAt(0);
+  let dailyAfterRun = false;
+  function firstRun() {
+    try { localStorage.setItem('dusk-onboarded', '1'); } catch (e) { /* no storage: level 1 again next time, harmless */ }
+    dailyAfterRun = true;
+    An.track('onboard', { direct: true });
+    selected = 0; start(0);
   }
-  $('btn-ob').addEventListener('pointerup', () => { if (obStep < ONBOARD.length - 1) { obStep++; renderOnboard(); } else endOnboard(); });
-  $('ob-skip').addEventListener('pointerup', endOnboard);
+  // A line said once ever, the first time something turns up in play (key: what it is about).
+  function tipOnce(key) {
+    try { if (localStorage.getItem('dusk-tip-' + key)) return false; localStorage.setItem('dusk-tip-' + key, '1'); } catch (e) { return false; }
+    return true;
+  }
+  // The end screen's buttons: on the first day the gift comes first, then the button does what it says.
+  function afterGift(f) {
+    const T = window.__DUSK_TEST__;
+    return () => {
+      if (dailyAfterRun && Shop.dailyDue(Store.wallet, dayKey()) && (!T || T.daily)) { dailyAfterRun = false; dailyThen = f; openDaily(); return; }
+      dailyAfterRun = false; f();
+    };
+  }
 
   const whenReady = f => () => ready.then(f);
 
@@ -3242,7 +3229,7 @@
   function popups() {
     const T = window.__DUSK_TEST__; // automated checks opt in with { daily: true } / { onboard: true }, so popups don't cover their title screen
     if (state !== 'title') return;
-    if (!onboarded() && !Object.keys(bestStars).length && (!T || T.onboard)) openOnboard();
+    if (!onboarded() && !Object.keys(bestStars).length && (!T || T.onboard)) firstRun();
     else if (Shop.dailyDue(Store.wallet, dayKey()) && (!T || T.daily)) openDaily();
   }
   // Saved progress and the store usually load at once; if not, say so instead of a start button that seems dead.
@@ -3266,7 +3253,7 @@
   $('btn-missions').addEventListener('pointerup', whenReady(() => { renderMissions(); show('missions'); }));
   $('btn-missions-back').addEventListener('pointerup', () => { state = 'title'; show('title'); });
   function closeDaily() {
-    if (dailyThenMap) { dailyThenMap = false; state = 'menu'; openSelectAt(0); return; }
+    if (dailyThen) { const f = dailyThen; dailyThen = null; f(); return; }
     state = 'title'; show('title');
   }
   $('btn-daily-back').addEventListener('pointerup', closeDaily);
@@ -3286,15 +3273,15 @@
   $('btn-badges-back').addEventListener('pointerup', () => { state = 'title'; show('title'); renderBadgeCount(); });
   $('btn-dex-back').addEventListener('pointerup', () => { state = 'title'; show('title'); });
   $('btn-title').addEventListener('pointerup', whenReady(() => openSelectAt(lastUnlocked())));
-  $('btn-retry').addEventListener('pointerup', () => start(stageIndex));
+  $('btn-retry').addEventListener('pointerup', afterGift(() => start(stageIndex)));
   $('btn-cont-yes').addEventListener('pointerup', () => { if (!$('btn-cont-yes').classList.contains('off')) continueRun(); });
   $('btn-cont-no').addEventListener('pointerup', () => { continued = true; endRun(C.evaluateStars(stage.goals, stats)); });
-  $('btn-next').addEventListener('pointerup', () => go(stageIndex + 1));
-  $('btn-select').addEventListener('pointerup', () => {
+  $('btn-next').addEventListener('pointerup', afterGift(() => go(stageIndex + 1)));
+  $('btn-select').addEventListener('pointerup', afterGift(() => {
     // After unlocking the next level, point the map at it; otherwise stay on the stage just played.
     const next = stageIndex + 1;
     openSelectAt(next < list.length && C.isUnlocked(listIds, next, bestStars) && (bestStars[list[next].id] || 0) === 0 ? next : stageIndex);
-  });
+  }));
   $('btn-resume').addEventListener('pointerup', () => { state = 'play'; show(null); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state === 'play') pause();
