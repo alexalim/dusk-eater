@@ -1319,13 +1319,27 @@
     const b = $('btn-spit'); b.classList.toggle('ready', ammo > 0);
     b.innerHTML = `<img class="ico" src="img/ui/mouth.svg" alt=""><span class="pips">${[0, 1, 2].map(i => `<i class="${i < ammo ? 'on' : ''}"></i>`).join('')}</span>`;
   }
+  // Touch feedback (QA report, item 5): a tap on every swallow, firmer for big bites, a buzz for stars, the boss and
+  // a zombie. The iOS app only (Capacitor Haptics); bites closer than 70 ms share one tap so a combo does not drone.
+  const HapticsPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+  let lastBuzz = 0;
+  function buzz(kind) {
+    if (!HapticsPlugin || window.__DUSK_TEST__) return;
+    const now = performance.now();
+    if (now - lastBuzz < 70 && (kind === 'light' || kind === 'medium')) return;
+    lastBuzz = now;
+    try {
+      const p = kind === 'success' || kind === 'warning' ? HapticsPlugin.notification({ type: kind.toUpperCase() }) : HapticsPlugin.impact({ style: kind.toUpperCase() });
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* no haptics: play on */ }
+  }
   function spit() {
     if (state !== 'play' || ammo <= 0) return;
     ammo--; renderAmmo();
     player.r = Math.max(10, player.r * (1 - SPIT_SHRINK)); // it costs a little of the body
     const a = player.face;
     spits.push({ x: player.x + Math.cos(a) * player.r, y: player.y + Math.sin(a) * player.r, vx: Math.cos(a) * SPIT_SPEED, vy: Math.sin(a) * SPIT_SPEED, r: Math.max(5, player.r * 0.22), until: elapsed + SPIT_S });
-    Sound.sfx.spit(); player.gulp = 1; punch(1, '#b78cff'); yum('퉤!');
+    Sound.sfx.spit(); buzz('medium'); player.gulp = 1; punch(1, '#b78cff'); yum('퉤!');
   }
   function updateSpits(dt) {
     for (const s of spits) {
@@ -2106,7 +2120,7 @@
       if (TYPES[o.type] && TYPES[o.type].bad) { // a zombie: chills you — slow for a few seconds, no growth, no points, combo gone
         const chill = Math.max(0.5, TYPES[o.type].slow - runPerk.zombie); // level perk: a shorter chill
         slowUntil = elapsed + chill; combo = 0; stats.yuck = (stats.yuck || 0) + 1; player.bulge = 1;
-        Sound.sfx.yuck(); punch(1, '#9bd38a'); const first = tipOnce('zombie'); // the first time also says how to avoid and undo it
+        Sound.sfx.yuck(); buzz('warning'); punch(1, '#9bd38a'); const first = tipOnce('zombie'); // the first time also says how to avoid and undo it
         banner(`${face('surprised')} 으엑! 좀비는 먹는 게 아니에요… ${chill}초 느려져요${first ? ' · 보라 고리는 피하고, 삼켰으면 오른쪽 아래 뱉기로 퉤!' : ''}`, first ? 3.2 : 2, 'bad');
         stats.eaten[o.type] = (stats.eaten[o.type] || 0) + 1; stats.total++;
         if (!Store.wallet.dex.includes(o.type)) discoverDex(o.type);
@@ -2119,7 +2133,7 @@
       if (combo >= 3) hitCount(combo);
       if (combo >= 5 && combo % 5 === 0) { streak(combo); hearts(); }
       const v = o.worth || o.r; // a courtyard wall is swallowed at its size but grows and scores little (worth)
-      Sound.sfx.gulp(Math.min(1, o.r / player.r), combo);
+      Sound.sfx.gulp(Math.min(1, o.r / player.r), combo); buzz(o.r / player.r > 0.6 ? 'medium' : 'light');
       // Hit feel scales with the bite: a big one stops time a moment, rings out a shockwave and kicks the view the
       // way it came from; a huge one (most of your size) is the full knockout. The body bulges in step.
       const big = v > player.r * 0.45, huge = v > player.r * 0.7;
@@ -2136,7 +2150,7 @@
         Store.update(Shop.grant(Store.wallet, { gems: BONUS_GEMS }));
         Sound.sfx.coin(); banner(`${ico('bolt')} 번개 미션 성공! 보석 ${BONUS_GEMS}개 · 300점`, 2.5); punch(3, '#ffd25c');
       }
-      if (o.boss) { bossDown = elapsed; Sound.sfx.level(); banner(`${ico('crown')} ${withObject(stage.boss.name)} 삼켰어요! 판 끝!`, 3); punch(3, '#e3b3ff'); } // the run ends right after (update)
+      if (o.boss) { bossDown = elapsed; Sound.sfx.level(); buzz('heavy'); banner(`${ico('crown')} ${withObject(stage.boss.name)} 삼켰어요! 판 끝!`, 3); punch(3, '#e3b3ff'); } // the run ends right after (update)
       stats.score = score;
       stats.eaten[o.type] = (stats.eaten[o.type] || 0) + 1;
       stats.total++;
@@ -2154,7 +2168,7 @@
     if (done > (stats.doneSeen || 0)) { // a mission just completed: name it and hit
       const k = C.evaluateStars(stage.goals, stats).findIndex((v, i) => v && !(stats.doneList || [])[i]);
       stats.doneList = C.evaluateStars(stage.goals, stats);
-      Sound.sfx.star(); banner(`${ico('star')} 별 획득! ${k >= 0 ? goalLabel(stage.goals[k]) : ''}`, 1.6, 'good'); punch(2, '#ffd25c');
+      Sound.sfx.star(); buzz('success'); banner(`${ico('star')} 별 획득! ${k >= 0 ? goalLabel(stage.goals[k]) : ''}`, 1.6, 'good'); punch(2, '#ffd25c');
     }
     stats.doneSeen = done;
     if (phase.night && !stats.nightSeen) {
