@@ -1174,6 +1174,7 @@
 
   let stage, stageIndex, waterY, buildings, objects, guards, lighthouse, player, state, elapsed;
   let lots = []; // open lots [x0, y0, size]: parks, plazas, fields (the renderer lays lawns on them)
+  let springs = []; // hot springs { x, y, r } on maps that have them (stage.springs): pools with bathers, where the steam rises
   let casters = []; // props that throw shade (SHADE below, core propShadow)
   let zombies = []; // they shuffle about (update)
   // Beach sea life moves (update): swimmers cruise and turn in the water, crabs scuttle sideways on the sand. Speed per second.
@@ -1417,7 +1418,10 @@
     if (r.kind === 'copter') for (let k = 0; k < 2; k++) add({ cx: WORLD / 2, cy: waterY / 2, R: Math.min(WORLD, waterY) * 0.33, a: k * Math.PI, w: 0.34, r: 78 });
     if (r.kind === 'traffic') for (const [f, dir, down] of [[0.3, 1, 0], [0.7, -1, 0], [0.3, 1, 1], [0.7, -1, 1]]) // two rows across, two columns down
       for (let k = 0; k < 5; k++) add({ lane: (down ? WORLD : waterY) * f, at: rnd() * 300 + k * 130, v: 46 * dir, down, r: 52 });
-    if (r.kind === 'mist') for (let k = 0; k < 8; k++) add({ hx: 120 + rnd() * (WORLD - 240), hy: 120 + rnd() * (waterY - 240), t0: rnd() * 6.28, r: 40 });
+    if (r.kind === 'mist') { // steam rises from the hot springs where the map has them, else from spots about the map
+      if (springs.length) for (const s of springs) add({ hx: s.x, hy: s.y, t0: rnd() * 6.28, r: 40 });
+      else for (let k = 0; k < 8; k++) add({ hx: 120 + rnd() * (WORLD - 240), hy: 120 + rnd() * (waterY - 240), t0: rnd() * 6.28, r: 40 });
+    }
     if (r.kind === 'kite') for (let k = 0; k < 6; k++) add({ cx: WORLD * (0.2 + 0.3 * (k % 3)), cy: waterY * (k < 3 ? 0.3 : 0.7), t0: rnd() * 6.28, w: 0.35 + rnd() * 0.15, r: 56 });
     if (r.kind === 'awning') for (let k = 0; k < 16; k++) add({ hx: 80 + rnd() * (WORLD - 160), hy: 80 + rnd() * (waterY - 160), t0: rnd() * AWNING.cycle, r: 62 });
     ruleStep(0);
@@ -1727,6 +1731,23 @@
       }
     }
     if (stage.waterSmall) scatter(stage.waterSmall, waterY + 20, WORLD);
+    // Hot springs: a pool in an open lot (beside the great tree where one stands mid-lot), cleared of whatever was
+    // scattered there, with bathers sitting round inside it. The steam rule rises from these (ruleStart).
+    springs = [];
+    if (stage.springs) {
+      const open = parks.filter(l => l !== square).sort(() => rnd() - 0.5).slice(0, stage.springs.n);
+      for (const lot of open) {
+        const [x0, y0, inner] = lot, r = inner * 0.2;
+        const x = x0 + inner * (lot.giant ? 0.24 : 0.5), y = y0 + inner * (lot.giant ? 0.76 : 0.5);
+        if (insideAnyBuilding(x, y, r)) continue;
+        objects = objects.filter(o => o.giant || TYPES[o.type].giant || Math.hypot(o.x - x, o.y - y) > r + o.r * 0.5);
+        springs.push({ x, y, r });
+        for (let k = 0; k < stage.springs.per; k++) {
+          const a = (k / stage.springs.per + rnd() * 0.1) * Math.PI * 2;
+          addObj('bather', x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, { look: 'soaker' }); // in the water, no tub
+        }
+      }
+    }
     for (let i = 0; i < stage.guards; i++) {
       const g = { x: R(200, WORLD - 200), y: R(200, waterY - 200), dir: rnd() * Math.PI * 2,
                   half: 0.42, range: 150, r: 9, tx: 0, ty: 0, state: 0, ft: 0, type: 'guard', color: '#2f3e66' };
@@ -1867,7 +1888,7 @@
     player = { x: spawn.x, y: spawn.y, r: r0, r0, vx: 0, vy: 0, lit: false, face: 0, look: Math.PI / 2, gulp: 0, bulge: 0 };
     tierDone = new Set(tierKinds().filter(fits).map(k => k.key)); tierNext = 0; camPulse = 0;
     cam.view = targetView(); cam.x = player.x; cam.y = player.y;
-    if (R) R.build({ stage, WORLD, CELL, ROAD, waterY, buildings, objects, guards, lighthouse, lots });
+    if (R) R.build({ stage, WORLD, CELL, ROAD, waterY, buildings, objects, guards, lighthouse, lots, springs });
   }
 
   // ---------- input: relative drag, two-finger pinch zoom, plus keys for desktop ----------

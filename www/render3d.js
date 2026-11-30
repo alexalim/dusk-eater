@@ -109,6 +109,8 @@
     rocket:    [P('cyl', [0.9, 3.2, 0.9], 1.9, 'inst'), P('sphere', [0.9, 1.2, 0.9], 3.6, '#e2674f'), P('box', [2.6, 0.9, 0.25], 0.6, '#e2674f'), P('box', [0.25, 0.9, 2.6], 0.6, '#e2674f')],
     tank:      [P('box', [2.4, 1.6, 1.6], 0.9, 'inst'), P('box', [2.5, 0.25, 1.7], 1.8, '#f4f1ea'), P('box', [2.5, 0.25, 1.7], 0.12, '#f4f1ea')],
     penguin:   [P('capsule', [0.5, 0.5, 0.5], 0.8, 'inst'), P('sphere', [0.36, 0.6, 0.2], 0.85, '#f4f6fa', [0.3, 0]), P('sphere', [0.16, 0.1, 0.16], 1.5, '#f2a03a', [0.42, 0])],
+    // a bather in a hot spring (index.html springs): no tub of their own, shoulders at the water, a towel on the head
+    soaker:    [P('capsule', [0.62, 0.32, 0.5], 0.08, SKIN), P('sphere', [0.5, 0.5, 0.5], 0.62, SKIN), P('box', [0.6, 0.12, 0.5], 0.98, '#f4f6fa')],
     bather:    [P('cyl', [1.3, 0.7, 1.3], 0.35, 'inst'), P('cyl', [1.15, 0.06, 1.15], 0.72, '#9fd8e8'), P('sphere', [0.5, 0.5, 0.5], 1.05, SKIN), P('box', [0.6, 0.12, 0.5], 1.4, '#f4f6fa')],
     bucket:    [P('cyl', [0.7, 0.8, 0.7], 0.4, 'inst'), P('cyl', [0.6, 0.05, 0.6], 0.82, '#9fd8e8')],
     lantern:   [P('cyl', [0.05, 2.2, 0.05], 1.1, '#5a4030'), P('sphere', [0.7, 0.85, 0.7], 2.4, 'inst'), P('cyl', [0.4, 0.12, 0.4], 3.2, '#3a2a2a')],
@@ -1210,6 +1212,10 @@
         if (ripple.length) discs(ripple, decal(theme === 'beach' ? '#fbefd0' : '#f8e7c2', '#3a3454'), 0.22, 0.3);
         if (rim.length) { discs(rim, decal('#a9cf78', '#2c4a40'), 0.24, 0.36); discs(pool, decal('#6fcbd8', '#243a5c'), 0.26, 0.44); }
       }
+      if (w.springs && w.springs.length) { // hot springs: a ring of grey stones round milky blue-green water
+        const rim = w.springs.map(s => [s.x, s.y, s.r + 6, s.r + 6]), pool = w.springs.map(s => [s.x, s.y, s.r, s.r]);
+        discs(rim, decal('#b9b2a6', '#4b4868'), 0.66, 0.5); discs(pool, decal('#a8e0d8', '#2d4a5c'), 0.72, 0.5);
+      }
       if (theme === 'oasis') { // on each lawn: a pond in a pale stone ring, and a flower bed across from it
         const rim = [], pool = [], pink = [], gold = [];
         for (const lot of open) {
@@ -1369,9 +1375,9 @@
         for (const b of list) placeBuilding(b, b.x + b.w / 2, b.y + b.d / 2, 1, 0);
       }
 
-      // Small objects: one InstancedMesh per (type, part).
+      // Small objects: one InstancedMesh per (look, part); `look` draws an object as another kind (a bather in a spring).
       const byType = {};
-      for (const o of w.objects) (byType[o.type] = byType[o.type] || []).push(o);
+      for (const o of w.objects) (byType[o.look || o.type] = byType[o.look || o.type] || []).push(o);
       w.instanced = [];
       for (const [type, list] of Object.entries(byType)) {
         for (const part of PARTS[type]) {

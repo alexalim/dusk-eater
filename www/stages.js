@@ -284,7 +284,10 @@
       ground: ['#e6d8c8', '#f0e8dc', '#c8a888'], groundNight: '#2a2438', roofs: ['#6a4a3a', '#8a6a52', '#4a3a34', '#a88a6a'],
       parkChance: 0.3, splitChance: 0.55, height: [24, 70],
       small: [['bather', 200], ['bucket', 110], ['jangdok', 60], ['pine', 90], ['monkey', 60], ['eggbasket', 50], ['geta', 60]],
-      parkItems: [['pine', 6], ['bucket', 3], ['bather', 2]], carsPerRoad: 1, giants: [['bigpine', 1]],
+      parkItems: [['pine', 6], ['bucket', 3]], carsPerRoad: 1, giants: [['bigpine', 1]],
+      // Hot springs (tester: "where steam rises there should be a spring, with people bathing in it"): a stone-ringed
+      // pool in up to `n` open lots, `per` bathers sitting in each; the map's steam (RULES.onsen, mist) rises from them.
+      springs: { n: 8, per: 4 },
       eat: [['bather', 10, 60], ['bucket', 5, 36], ['jangdok', 3, 20]],
     }),
     nightmarket: more({
