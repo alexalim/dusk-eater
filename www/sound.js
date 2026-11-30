@@ -93,12 +93,12 @@
   // an effect whose file has not arrived yet is simply skipped.
   // What each kind says as it is sucked in: people cry out (a mix of higher and lower voices), animals call,
   // vehicles honk, plants rustle, boxes thud, metal rattles, a balloon pops, a building rumbles.
-  const PEOPLE = ['person', 'worker', 'officer', 'visitor', 'skier', 'hanbok', 'student', 'grandma', 'commuter', 'umbrella', 'fan', 'sunbather', 'traveler', 'caroler', 'surfer', 'professor', 'mascot'];
-  const PLANTS = ['tree', 'pine', 'persimmon', 'palm', 'planter', 'haystack'];
-  const WOOD = ['bench', 'crate', 'container', 'kiosk', 'stall', 'jangdok', 'pot', 'fruit', 'gift', 'tube', 'towel', 'parasol', 'tent', 'sled', 'books', 'drum'];
-  const METAL = ['trash', 'vending', 'beam', 'pipe', 'cone', 'mailbox', 'kickboard', 'hydrant', 'wheelbarrow', 'stroller'];
-  const SOFT = ['snowman', 'candy', 'ball', 'buoy', 'sandcastle', 'xtree'];
-  const STONE = ['statue', 'pagoda'];
+  const PEOPLE = ['person', 'worker', 'officer', 'visitor', 'skier', 'hanbok', 'student', 'grandma', 'commuter', 'umbrella', 'fan', 'sunbather', 'traveler', 'caroler', 'surfer', 'professor', 'mascot', 'busker', 'courier', 'cheerleader', 'diver', 'attendant', 'graduate', 'jogger', 'referee', 'magician', 'sailor', 'backpacker', 'elf'];
+  const PLANTS = ['tree', 'pine', 'persimmon', 'palm', 'planter', 'haystack', 'cabbage', 'cactus', 'radish', 'wreath'];
+  const WOOD = ['bench', 'crate', 'container', 'kiosk', 'stall', 'jangdok', 'pot', 'fruit', 'gift', 'tube', 'towel', 'parasol', 'tent', 'sled', 'books', 'drum', 'briefcase', 'cafetable', 'globe', 'snowboard', 'scarecrow', 'newspaper', 'gat', 'pizza', 'ladder', 'skateboard', 'pingpong'];
+  const METAL = ['trash', 'vending', 'beam', 'pipe', 'cone', 'mailbox', 'kickboard', 'hydrant', 'wheelbarrow', 'stroller', 'phonebooth', 'busstop', 'laptop', 'trafficlight', 'trophy', 'helmet', 'toolbox', 'anchor', 'tricycle', 'toyplane', 'rover', 'saucer', 'shopcart', 'manhole', 'megaphone', 'magiclamp', 'milkcan', 'photocam', 'spaceflag', 'spacebot'];
+  const SOFT = ['snowman', 'candy', 'ball', 'buoy', 'sandcastle', 'xtree', 'icecream', 'backpack', 'igloo', 'snowball', 'ricesack', 'popcorn', 'carpet', 'paperkite', 'teddy', 'neckpillow', 'spacefood', 'candycane', 'shoppingbag', 'sunhat', 'mittens', 'cementbag', 'fishnet', 'hulahoop', 'goldfish'];
+  const STONE = ['statue', 'pagoda', 'bricks', 'stonelamp', 'coral'];
   const lastVoices = []; // the kinds voiced most recently (tests read this)
   const EAT_FILE = t => ['car', 'taxi', 'foodtruck', 'scooter'].includes(t) ? 'eat_car' : ['bus', 'tractor', 'excavator'].includes(t) ? 'eat_bus'
     : ['boat', 'bicycle', 'balloon', 'fountain', 'carousel', 'reindeer', 'building'].includes(t) ? 'eat_' + t
