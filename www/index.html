@@ -480,8 +480,13 @@
   .node.hard:not(.locked)::after { content: '어려움'; position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%); font-size: 10px;
     padding: 0 5px; border-radius: 6px; background: #ff8a5c; color: #2a1a05; font-family: var(--display); white-space: nowrap; }
   .node.boss.hard:not(.locked)::after { content: '아주 어려움'; background: #ff6bd0; }
-  .sheet .hardnote { font-size: 13px; font-family: var(--display); color: #ffb08a; }
-  .sheet .twist { font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 12px; background: rgba(255,210,92,.12); color: var(--text); }
+  .sheet .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sheet .tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    background: rgba(255,210,92,.14); border: 1px solid rgba(255,210,92,.3); font: 13px var(--display); color: var(--text); }
+  .sheet .tag .ico { width: 15px; height: 15px; margin: 0; }
+  .sheet .tag.hard { background: rgba(255,138,92,.18); border-color: rgba(255,138,92,.45); color: #ffb08a; }
+  .sheet .tag.on { box-shadow: 0 0 0 2px var(--star) inset; }
+  .sheet .tagtip { font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 12px; background: rgba(255,210,92,.12); color: var(--text); }
   .node { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     border: 0; padding: 0; font: inherit; cursor: pointer; color: #2a1a05; background: var(--node); }
   .node.harbor { background: #8fc3e0; }
@@ -2704,14 +2709,26 @@
         <span class="row"><b>${b.name}</b>${price}</span><small>${b.desc}</small></div>`;
     }).join('');
     const rank = open && Account.user ? `<span class="chip" id="btn-rank">${ico('trophy')} 랭킹</span>` : '';
+    // What is special about the level, as short tags (QA report, item 2: the sheet's paragraphs pushed Go off the
+    // screen). A tag's explanation opens on tap; the twist card and the run's opening banner still say it in full.
+    const tags = [];
+    if (s.hard) tags.push({ hard: true, label: s.hard === 'super' ? '아주 어려움 · 보스 삼키기' : '어려움 · 별 2개 필요',
+      tip: s.hard === 'super' ? '보스를 삼켜야 깨져요.' : '별을 2개 이상 따야 깨져요.' });
+    if (s.twist) tags.push({ label: `${ico(twistIco[s.twist])} ${s.twist === 'boss' ? `보스: ${s.boss.name}` : TWIST_INFO[s.twist].name}`, tip: s.twist === 'boss' ? s.boss.text : TWIST_INFO[s.twist].text });
+    if (s.special) tags.push({ label: `${ico(specialIco[s.special.kind])} ${s.special.name}`, tip: s.special.text });
+    if (s.rule) tags.push({ label: `${ico('sparkle')} ${s.rule.name}`, tip: s.rule.text });
     $('sheet').innerHTML = `<div class="row"><span class="name">${s.name}</span>${rank}<span class="stars">${starText(bestStars[s.id] || 0)}</span></div>
-      <div class="desc">${open ? s.desc : '앞 레벨에서 별 1개를 따면 열려요.'}${open && s.rule ? `<br><b class="rule">${ico('sparkle')} ${s.rule.name}</b> ${s.rule.text}` : ''}</div>` +
-      (s.hard ? `<div class="hardnote">${s.hard === 'super' ? '아주 어려움 · 보스를 삼켜야 깨져요' : '어려움 · 별 2개를 따야 깨져요'}</div>` : '') +
-      (s.twist ? `<div class="twist">${ico(twistIco[s.twist])} <b>${TWIST_INFO[s.twist].name}</b> ${TWIST_INFO[s.twist].text}</div>` : '') +
-      (s.special ? `<div class="twist">${ico(specialIco[s.special.kind])} <b>${s.special.name}</b> ${s.special.text}</div>` : '') +
+      <div class="desc">${open ? s.desc : '앞 레벨에서 별 1개를 따면 열려요.'}</div>` +
+      (open && tags.length ? `<div class="tags">${tags.map((t, k) => `<span class="tag${t.hard ? ' hard' : ''}" data-k="${k}">${t.label}</span>`).join('')}</div><div class="tagtip hidden" id="sheet-tip"></div>` : '') +
       (open ? `<ul>${s.goals.map(g => `<li>${goalLabel(g)}</li>`).join('')}</ul>
         <div class="boosts">${boosts}</div><div class="gobar"><div class="btn" id="btn-go">출발</div></div>` : '');
     if (!open) return;
+    $('sheet').querySelectorAll('.tag').forEach(el => el.addEventListener('pointerup', () => {
+      const tip = $('sheet-tip'), on = el.classList.contains('on');
+      $('sheet').querySelectorAll('.tag').forEach(t => t.classList.remove('on'));
+      tip.classList.toggle('hidden', on);
+      if (!on) { el.classList.add('on'); tip.textContent = tags[+el.dataset.k].tip; }
+    }));
     $('sheet').querySelectorAll('.boost').forEach(el => el.addEventListener('pointerup', () => {
       const id = el.dataset.b;
       if (chosen.has(id)) chosen.delete(id);
