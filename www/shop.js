@@ -39,7 +39,7 @@
       desc: 'Lv.80, 심연의 입만 입는 옷이에요. 새까만 몸을 황금빛 원반이 빙글빙글 감싸요.' },
     { id: 'dusk', cat: 'element', art: 'eclipse', name: '이클립스', body: 0x3a1a4a, rim: 0xffffff, eye: 0xffd25c, reward: 'level', level: 100, wear: ['crown', 0xffd25c],
       desc: '만렙 Lv.100, 일식의 정령이에요. 빛과 어둠이 한 몸에 나란히 살아요.' },
-    { id: 'gold', cat: 'element', art: 'solaris', name: '솔라리스', body: 0xffe9a8, rim: 0xffe08a, eye: 0x3a2408, pupil: 0xffffff, product: PREFIX + 'skin.gold', gems: 500, price: '₩2,200', wear: ['crown', 0xffd45e, 0x7fd6ff],
+    { id: 'gold', cat: 'element', art: 'solaris', name: '솔라리스', body: 0xffe9a8, rim: 0xffe08a, eye: 0x3a2408, pupil: 0xffffff, product: PREFIX + 'skin.gold', gems: 500, price: '₩1,500', wear: ['crown', 0xffd45e, 0x7fd6ff],
       desc: '작은 태양처럼 빛나는 황금빛 정령이에요. 어디에 있어도 눈에 쏙 들어와요.' },
     // Hidden: shown as ??? until its collection-book set is filled (`reward` is the set, dex.js SETS).
     { id: 'dawn', cat: 'element', art: 'bloom', name: '블룸', body: 0xffdcea, rim: 0xf6a8ff, eye: 0x3a1240, pupil: 0xffffff, reward: 'dex', hidden: true, wear: ['flower', 0xff9fc8, 0xfff3b0],
@@ -50,9 +50,9 @@
       desc: '도감 마지막 다섯 지도까지 다 채운 수집왕의 상이에요. 무지갯빛이 도는 반투명 보석 몸이에요.' },
 
     // ---- costume ----
-    { id: 'mint', cat: 'costume', art: 'wizard', name: '마법사', body: 0xf3e8ff, rim: 0x9f7bff, eye: 0x2a1640, pupil: 0xffffff, product: PREFIX + 'skin.mint', gems: 300, price: '₩1,500', wear: ['hat', 0x7a4fd0, 0xffd45e],
+    { id: 'mint', cat: 'costume', art: 'wizard', name: '마법사', body: 0xf3e8ff, rim: 0x9f7bff, eye: 0x2a1640, pupil: 0xffffff, product: PREFIX + 'skin.mint', gems: 300, price: '₩1,100', wear: ['hat', 0x7a4fd0, 0xffd45e],
       desc: '별 달린 고깔모자와 지팡이를 든 꼬마 마법사예요. 주문을 외우면 어둠이 모여들어요.' },
-    { id: 'starry', cat: 'costume', art: 'astronaut', name: '우주비행사', body: 0xf3e8ff, rim: 0x9fd0ff, eye: 0x2a1640, pupil: 0xffffff, product: PREFIX + 'skin.starry', gems: 300, price: '₩1,500', wear: ['glasses', 0xdfe8ff],
+    { id: 'starry', cat: 'costume', art: 'astronaut', name: '우주비행사', body: 0xf3e8ff, rim: 0x9fd0ff, eye: 0x2a1640, pupil: 0xffffff, product: PREFIX + 'skin.starry', gems: 300, price: '₩1,100', wear: ['glasses', 0xdfe8ff],
       desc: '동그란 헬멧을 쓰고 밤하늘을 유영해요. 별과 별 사이의 어둠도 놓치지 않아요.' },
     // Gems only (no App Store product): `reward: 'gems'` keeps it through entitlement rebuilds like the earned skins.
     // `car`: the renderer seats the body on a little car (render3d setSkin).
@@ -112,8 +112,8 @@
 
   const GEM_PACKS = [
     { product: PREFIX + 'gems.100', gems: 100, price: '₩1,100' },
-    { product: PREFIX + 'gems.550', gems: 550, price: '₩4,400' },
-    { product: PREFIX + 'gems.1200', gems: 1200, price: '₩8,800' },
+    { product: PREFIX + 'gems.550', gems: 550, price: '₩2,900' },
+    { product: PREFIX + 'gems.1200', gems: 1200, price: '₩4,900' },
   ];
 
   // One-run boosters bought with gems before a stage.
