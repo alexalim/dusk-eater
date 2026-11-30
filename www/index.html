@@ -3405,6 +3405,10 @@
     if (!$('account').classList.contains('hidden')) renderAccount();
     if (!$('select').classList.contains('hidden')) renderSheet();
   });
+  // No sign-in provider works yet (Apple, Google and Kakao are still being set up), so the button stays hidden
+  // in the app until one does; a tap on it would only end in an error. The browser tests still reach the screen.
+  const LOGIN_READY = false;
+  if (!LOGIN_READY && !window.__DUSK_TEST__) $('btn-account').classList.add('hidden');
   $('btn-account').addEventListener('pointerup', whenReady(() => openAccount('title')));
   $('btn-account-back').addEventListener('pointerup', () => { state = 'title'; show('title'); });
 
