@@ -339,6 +339,17 @@
   #cheer .btns { width: min(100%, 300px); margin-top: 18px; }
   @keyframes cheerpop { 0% { transform: scale(.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
   @keyframes starin { 0% { transform: scale(0) rotate(-40deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+  /* The end screen fits one phone screen with its buttons (tester: "the buttons do not fit at once"): tighter
+     spacing, a smaller face, Retry and Levels side by side under Next, and the buttons stay on the screen's floor
+     when a long run's list still runs past it. */
+  #end { gap: 10px; }
+  #end .face-big { width: 72px; height: 72px; }
+  #end .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100%, 320px);
+    position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom)); z-index: 1;
+    margin-bottom: calc(-24px - env(safe-area-inset-bottom)); padding: 10px 0 calc(16px + env(safe-area-inset-bottom));
+    background: linear-gradient(rgba(18,10,42,0), rgb(18,10,42) 12px); }
+  #end #btn-next { grid-column: 1 / -1; }
+  #end .btn.ghost { padding: 12px 8px; font-size: 16px; }
   /* Details step: three stat tiles (experience, best combo, time in shade). */
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 320px); }
   .stat { background: linear-gradient(160deg, rgba(91,66,144,.62), rgba(58,40,96,.78)); border: 2px solid rgba(214,194,255,.16);
