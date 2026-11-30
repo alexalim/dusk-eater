@@ -2992,7 +2992,7 @@
 
   function renderShop() {
     const w = Store.wallet;
-    const CATS = { element: ['속성 스킨', '어떤 어둠을 먹고 자랐는지에 따라 달라져요'], costume: ['코스튬 스킨', '옷을 갈아입어요'], season: ['시즌 한정 스킨', '그 계절에만 만나요'] };
+    const CATS = { element: ['속성 스킨', '어떤 어둠을 먹고 자랐는지에 따라 달라져요'], costume: ['코스튬 스킨', '옷을 갈아입어요'], season: ['시즌 한정 스킨', '계절 이벤트 때만 받을 수 있어요'] };
     $('shop-skins').innerHTML = Shop.SKINS.map((s, i) => {
       const head = i && Shop.SKINS[i - 1].cat === s.cat ? '' : `<h4 class="cat">${CATS[s.cat][0]} <small>${Shop.SKINS.filter(k => k.cat === s.cat).length}종 · ${CATS[s.cat][1]}</small></h4>`;
       const own = (!s.product && !s.reward) || w.owned.includes(s.id), on = w.equipped === s.id, price = s.product && Store.price(s.product);
