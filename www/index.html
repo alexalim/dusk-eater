@@ -87,7 +87,10 @@
     font-variant-numeric: tabular-nums; }
   .pill { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px;
     background: var(--paper); color: var(--ink); border: 2px solid var(--paper-line); box-shadow: 0 3px 0 rgba(53,41,87,.3); }
-  #size { justify-self: start; font: 13px var(--display); color: var(--ink-muted); }
+  #size { justify-self: start; font: 13px var(--display); color: var(--ink-muted); transform-origin: left center; }
+  #size.pop { animation: pop .28s ease-out; } /* each whole metre grown */
+  #goals span.just { animation: goalpop .5s ease-out; } /* a mission chip the moment it turns gold */
+  @keyframes goalpop { 30% { transform: scale(1.3) rotate(-4deg); } 60% { transform: scale(.95) rotate(2deg); } 100% { transform: scale(1); } }
   #size::before { content: ''; display: inline-block; width: 15px; height: 15px; margin-right: 3px; vertical-align: -2px; background: url(img/ui/grow.svg) center / contain no-repeat; }
   #score-pill { position: relative; display: inline-flex; align-items: center; }
   #score { font: 24px var(--display); color: var(--ink); }
@@ -163,10 +166,10 @@
   #burst i.yum, #burst i.heart { width: auto; height: auto; margin: 0; background: none; border-radius: 0; white-space: nowrap; transform: translate(-50%, -50%);
     font: 900 18px var(--display); color: var(--c); -webkit-text-stroke: 1px rgba(60,20,90,.55); text-shadow: 0 2px 0 rgba(0,0,0,.25); }
   #burst i.yum { animation: yum .8s cubic-bezier(.2,.9,.3,1) forwards; }
+  #burst i.yum.nope { font-size: 17px; --c: #e9e4f2 !important; opacity: .9; } /* "아직 커요!": something too big for now */
   #burst i.yum.big { font-size: 32px; -webkit-text-stroke: 1.5px rgba(60,20,90,.6); animation-duration: 1s; }
   /* the shockwave of a big swallow: a ring that bursts out from the body */
   #burst i.wave { width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 50%; background: none;
-  #burst i.yum.nope { font-size: 17px; --c: #e9e4f2 !important; opacity: .9; } /* "아직 커요!": something too big for now */
     border: 5px solid var(--c); box-shadow: 0 0 14px var(--c); animation: wave .45s ease-out forwards; }
   @keyframes wave { 0% { transform: scale(.25); opacity: .95; } 100% { transform: scale(1.5); opacity: 0; border-width: 1px; } }
   /* the combo count: big in the upper middle, slammed in at each swallow */
@@ -2120,6 +2123,7 @@
     else if (stage.rule && !tut) banner(`${ico('sparkle')} ${stage.rule.name} — ${stage.rule.text}`, 4);
     const used = Shop.BOOSTS.filter(b => boosts.includes(b.id));
     runDuration = C.DURATION + used.reduce((a, b) => a + (b.extraTime || 0), 0);
+    chipDone = []; chipsHtml = ''; sizeM = 99; // the HUD's pops start fresh (99: no pop for the starting size)
     stats = { score: 0, eaten: {}, beamHit: false, total: 0, lit: false, night: 0, maxR: 0, playT: 0, shadeT: 0, rushDone: false };
     Sound.music.tune(stage.theme); Sound.music.mode(stage.boss ? 'boss' : 'play'); // every region has its own tune
     if (stage.special) Sound.music.tune(stage.theme + '_pd'); // a special stage (3rd, 6th, 9th) plays a public-domain tune that fits the map, where it has one (a map without one keeps its own)
@@ -2368,10 +2372,6 @@
     stats.playT += dt; if (!player.lit) stats.shadeT += dt; // the end screen's "time in shade" tile
 
     const picky = stage.special && stage.special.kind === 'only' ? stage.special.what : null; // a picky-eater stage: that kind only
-    const tryEat = (o, ox, oy, exclude) => {
-      if (picky && o.type !== picky) return;
-      const dist = Math.hypot(ox - player.x, oy - player.y);
-      if (dist > player.r + o.r) return;
     // Walking into something still too big used to do nothing at all (was it the sun? a bug?): the first few times a
     // run, a soft "아직 커요!" and a light tap say it is the size. Only while moving into it, at most every 4 s.
     const tooBig = o => {
@@ -2381,6 +2381,10 @@
       stats.nudges = (stats.nudges || 0) + 1; stats.nudgeAt = elapsed;
       yum('아직 커요!', false, 'nope'); buzz('light');
     };
+    const tryEat = (o, ox, oy, exclude) => {
+      if (picky && o.type !== picky) return;
+      const dist = Math.hypot(ox - player.x, oy - player.y);
+      if (dist > player.r + o.r) return;
       const golden = o.goldUntil > elapsed; // golden friends may be taken in full sun; so may a low wall, by a big enough body
       const over = (o.wall && player.r >= WALL_OVER) || looms(o);
       if (C.canEat(player.r, o.r, golden || over || isShaded({ x: ox, y: oy }, exclude), dist)) startSwallow(o, ox, oy);
@@ -2540,11 +2544,17 @@
     return { x: mx - cx * player.r * 0.6 * u, y: my - cy * player.r * 0.6 * u, s: fit * (1 - u * u), lift: player.r * MOUTH_H };
   }
 
-  // Score: the number pops and a "+N" floats up whenever it grows.
-  let shownScore = 0;
+  // Score: the number pops and a "+N" floats up whenever it grows, and the figure counts up to it over a moment
+  // (a jump straight to the new total read as a flicker; the roll lets a big bite feel big).
+  let shownScore = 0, rollScore = 0, rollAt = 0;
+  function rollHud() {
+    const now = performance.now(), dt = Math.min(0.1, (now - rollAt) / 1000); rollAt = now;
+    rollScore = score < rollScore || score - rollScore < 1 ? score : rollScore + (score - rollScore) * Math.min(1, dt * 9);
+    const t = Math.round(rollScore).toLocaleString();
+    if ($('score').textContent !== t) $('score').textContent = t;
+  }
   function showScore() {
     const el = $('score'), gained = score - shownScore;
-    el.textContent = score.toLocaleString();
     if (gained > 0 && state === 'play') {
       el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); // restart the animation
       const g = document.createElement('span');
@@ -2555,6 +2565,7 @@
     shownScore = score;
   }
 
+  let sizeM = 0, chipDone = [], chipsHtml = '';
   function renderHud() {
     $('sun').classList.toggle('moon', phase.night || eclipse);
     const live = bonus && bonus.type && !bonus.done;
@@ -2604,7 +2615,11 @@
     $('clock').classList.toggle('low', !!phase.night && leftS <= 10);
     $('nightmark').style.left = C.NIGHT_START * 100 + '%';
     $('size').textContent = '크기 ' + (player.r / 4).toFixed(1) + 'm';
-    if ($('score').textContent !== score.toLocaleString()) showScore();
+    if (shownScore !== score) showScore();
+    rollHud();
+    const metres = Math.floor(player.r / 4); // the size chip pops at every whole metre grown
+    if (metres > sizeM && state === 'play') { $('size').classList.remove('pop'); void $('size').offsetWidth; $('size').classList.add('pop'); }
+    sizeM = metres;
     $('warn').style.opacity = player.lit ? 1 : 0;
     $('banner').style.opacity = elapsed < bannerUntil ? 1 : 0;
     $('tutorial').classList.toggle('hidden', !tut);
@@ -2616,13 +2631,17 @@
         Sound.sfx.speak(TUTORIAL[tut.i].text);
       }
     }
-    const chips = stage.goals.map(g => {
+    const fresh = [];
+    const chips = stage.goals.map((g, k) => {
       const p = C.goalProgress(g, stats);
       const count = g.kind === 'eat' ? ` ${Math.min(p.cur, p.n)}/${p.n}` : '';
       const pct = Math.round(Math.min(1, p.cur / p.n) * 100);
+      if (p.done && !chipDone[k]) fresh.push(k); chipDone[k] = p.done;
       return `<span class="${p.done ? 'done' : ''}" style="--p:${pct}%">${hudGoal(g)}${count}</span>`;
     }).join('');
-    if ($('goals').innerHTML !== chips) $('goals').innerHTML = chips;
+    if (chipsHtml !== chips) $('goals').innerHTML = chipsHtml = chips; // against what was written: a pop's class is not a change
+    // a chip that just turned gold pops: the class goes on the element itself, so the next render (same markup) keeps it
+    fresh.forEach(k => { const el = $('goals').children[k]; if (el) { el.classList.remove('just'); void el.offsetWidth; el.classList.add('just'); } });
   }
 
   // ---------- screens ----------
