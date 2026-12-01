@@ -3821,6 +3821,7 @@
       get combo() { return combo; }, get slowUntil() { return slowUntil; }, spit, get ammo() { return ammo; }, get spits() { return spits; }, inBeam,
       get shards() { return shards; }, spawnShard, startEvent, endEvent, get mapEvent() { return mapEvent; }, get effects() { return { fast: fastUntil, bubble: bubbleUntil, magnet: magnetUntil }; }, get speedNow() { return curSpeed(); }, watchFrames, useList, get listKey() { return listKey; }, get tut() { return tut; }, R, Store, Shop, ready,
       get runDuration() { return runDuration; },
+      step: dt => { if (state === 'play') update(dt); return state; }, // a bot plays without drawing (tools/qa/difficulty)
       freeze: () => { state = 'paused'; }, get spawnFallbacks() { return spawnFallbacks; },
       get s() { return { player, objects, guards, buildings, lighthouse, stats, score, state, phase, sun, clouds, eclipse, elapsed, runDuration, rush, shadows }; } };
   }
