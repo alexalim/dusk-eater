@@ -214,8 +214,8 @@ test('stage specials: the 3rd, 6th and 9th level of every region, all three kind
   assert.ok(Object.values(EVENT_LEVELS).flat().every(s => !s.special));
 });
 
-test('a third star in score asks STAR3 times the first (the bots tuned these before combos and golden friends doubled scores)', () => {
-  assert.equal(St.STAR3, 3.6);
+test('a third star in score asks STAR3 times the first (raised to 8 after a bot pass beat it 10-100x over)', () => {
+  assert.equal(St.STAR3, 8);
   let n = 0;
   for (const s of STAGES) {
     const [a, , c] = s.goals;

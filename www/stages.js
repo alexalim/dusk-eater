@@ -498,7 +498,7 @@
   // with the region. Speed and size only change the third (optional) star, so a mistuned number never blocks.
   //   only  a picky eater: only the map's first kind to eat can be swallowed, and all three stars count it
   //   rush  the third star: the clear score's 0.8 within the first 60 s
-  //   size  the third star: a size, worked out from the usual third-star score (STAR3, see sizeFor)
+  //   size  the third star: a size, worked out from a third-star score (SIZE3, see sizeFor)
   const SPECIAL_AT = [2, 5, 8], SPECIAL_ORDER = ['only', 'rush', 'size'];
   const SPECIALS = {
     only: { name: '편식 판', text: '이번 판은 한 가지만 먹을 수 있어요. 다른 건 입에 안 들어가요!' },
@@ -558,7 +558,11 @@
   // x2), golden friends (x5), the last-minute rush (x2) and the level perks came in, and none of them was retuned: a
   // tester scored 17,019 on a level asking 1,900 (QA report, item 1). The first star stays as it was, because it opens
   // the next level; the third is doubled. A first pass: the play analytics (analytics.js) will show the real spread.
-  const STAR3 = 3.6;
+  // Raised to 8 (was 3.6) after a bot pass over levels 1, 5 and 10 of every map (tools/qa/difficulty.py): a greedy bot
+  // beat the third star 10-100x over, and a tester had scored 9x a first-star score. The first star (which opens the
+  // next level) is unchanged; only the third asks for good play now. Size stars keep the old multiple (SIZE3): at 8, the
+  // city's size stage would ask for a 60 m body.
+  const STAR3 = 8, SIZE3 = 3.6;
   const regionOf = n => Math.floor((n - 1) / REGION_SIZE);
   const themeOf = n => REGIONS[regionOf(n)].theme;
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -607,7 +611,7 @@
       goals[2] = { kind: 'rush', n: Math.max(100, Math.round(score * 0.8 / 100) * 100), t: 60 };
     } else if (kind === 'size') {
       special = Object.assign({ kind }, SPECIALS.size);
-      goals[2] = { kind: 'size', n: Math.max(5, sizeFor(score * STAR3)) };
+      goals[2] = { kind: 'size', n: Math.max(5, sizeFor(score * SIZE3)) };
     }
     return Object.assign({}, t, {
       id: levelId(n), n, name: `${n}. ${t.name}`, goals, guards, twist, boss, hard, special, rule: RULES[t.theme] || null,
