@@ -559,6 +559,8 @@
   /* Shop, gem counter and boosts. */
   .gem { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .gem svg { width: 16px; height: 16px; }
+  .heart-count small { font-weight: 700; font-size: .8em; opacity: .75; margin-left: 2px; } /* the wait for the next heart */
+  #hearts .btn.off { opacity: .45; pointer-events: none; }
   .topbar { width: min(100%, 380px); display: flex; justify-content: space-between; align-items: center; }
   /* On the level map the bar stays put while the road scrolls under it, so "처음으로" is always one tap away
      (tester: the map opens at the newest level and the way back had scrolled off the top). */
@@ -782,7 +784,7 @@
     <div class="village"><img src="img/map/hanok.png" alt=""><img src="img/map/town.png" alt=""><img src="img/map/farm.png" alt=""><img src="img/map/campus.png" alt=""><img src="img/map/harbor.png" alt=""></div>
   </div>
   <div class="corner"><span class="left"><span class="chip round" id="btn-info" aria-label="정보">i</span><span class="chip lv" id="title-level"></span></span><span class="chip" id="btn-account">계정 · 친구</span></div>
-  <div class="strip"><span class="chip gem gem-count"></span><span class="chip" id="title-streak"></span><span class="chip" id="title-region"></span></div><!-- status row: gems, check-ins, where you are -->
+  <div class="strip"><span class="chip gem gem-count"></span><span class="chip gem heart-count"></span><span class="chip" id="title-streak"></span><span class="chip" id="title-region"></span></div><!-- status row: gems, check-ins, where you are -->
   <img class="logo" src="img/art/ghost-eat.webp" alt="">
   <h1>Dusk Eater</h1>
   <div class="ribbon">해 질 녘 그늘 먹보 이야기</div>
@@ -853,7 +855,7 @@
   </div>
 </div>
 <div id="select" class="overlay hidden">
-  <div class="topbar"><span class="chip" id="btn-select-back">‹ 처음으로</span><span class="gem gem-count"></span><span class="chip" id="btn-shop-map">상점</span></div>
+  <div class="topbar"><span class="chip" id="btn-select-back">‹ 처음으로</span><span class="gem heart-count"></span><span class="gem gem-count"></span><span class="chip" id="btn-shop-map">상점</span></div>
   <h2>황혼 레벨</h2>
   <div id="map"></div>
   <div class="sheet" id="sheet"></div>
@@ -869,6 +871,12 @@
   <h2>아깝다!</h2>
   <p id="cont-why"></p>
   <div class="btns"><div class="btn" id="btn-cont-yes"></div><div class="btn ghost" id="btn-cont-no">그만하기</div></div>
+</div>
+<div id="hearts" class="overlay hidden">
+  <img class="face-big" data-mood="sleepy" src="img/ui/face-sleepy.svg" alt="">
+  <h2>하트가 없어요</h2>
+  <p id="hearts-why"></p>
+  <div class="btns"><div class="btn" id="btn-hearts-buy"></div><div class="btn ghost" id="btn-hearts-wait">기다릴게요</div></div>
 </div>
 <!-- End of a run, in two steps (Duolingo-style): first the feeling (a big face, the title, the stars), a tap or a
      moment later the details. Tests dismiss the first step by tapping it. -->
@@ -2815,7 +2823,7 @@
 
   function show(id) {
     if (id && id !== 'pause') { Sound.music.mode('title'); Sound.music.rush(false); if (id === 'title') Sound.music.tune('town'); } // menus get the quiet arrangement
-    for (const o of ['title', 'update', 'select', 'pause', 'cheer', 'end', 'no3d', 'shop', 'account', 'ranking', 'dex', 'badges', 'info', 'levelinfo', 'twist', 'cont', 'daily', 'missions']) $(o).classList.toggle('hidden', o !== id);
+    for (const o of ['title', 'update', 'select', 'pause', 'cheer', 'end', 'no3d', 'shop', 'account', 'ranking', 'dex', 'badges', 'info', 'levelinfo', 'twist', 'cont', 'daily', 'missions', 'hearts']) $(o).classList.toggle('hidden', o !== id);
     $('hud').classList.toggle('hidden', id !== null && id !== 'pause');
     if (id !== null) $('tutorial').classList.add('hidden');
   }
@@ -2994,6 +3002,13 @@
   }
 
   function start(i, boosts = []) {
+    // A run costs a heart (Shop.HEARTS), except level 1's first try with its tutorial. Tests play free unless they ask.
+    const free = (list === STAGES && i === 0 && !(bestStars[STAGES[0].id] > 0)) || (window.__DUSK_TEST__ && !window.__DUSK_TEST__.hearts);
+    if (!free) {
+      const paid = Shop.spendHeart(Store.wallet, Date.now(), dayKey());
+      if (!paid) return openHearts(() => start(i, boosts));
+      Store.update(paid);
+    }
     if (boosts.length) {
       const paid = Shop.startBoosts(Store.wallet, boosts);
       if (!paid) boosts = []; else Store.update(paid);
@@ -3205,7 +3220,30 @@
 
   function renderGems() {
     document.querySelectorAll('.gem-count').forEach(el => { el.innerHTML = GEM + Store.wallet.gems.toLocaleString(); });
+    renderHearts();
   }
+  // Hearts (Shop.HEARTS): the count, and while not full the wait for the next one, ticking once a second on menus.
+  const HEART = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2 2.3 8.6A3.4 3.4 0 0 1 8 4.1a3.4 3.4 0 0 1 5.7 4.5z" fill="#ff6b8a" stroke="#c23a5c" stroke-width="1"/></svg>';
+  const mmss = ms => { const t = Math.ceil(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+  let heartsThen = null; // what to start once a heart is there again (openHearts)
+  function renderHearts() {
+    const now = Date.now(), w = Shop.heartsNow(Store.wallet, now, dayKey()), wait = Shop.heartWait(w, now);
+    const html = HEART + w.hearts.n + (wait ? `<small>${mmss(wait)}</small>` : '');
+    document.querySelectorAll('.heart-count').forEach(el => { if (el.innerHTML !== html) el.innerHTML = html; });
+    if (!$('hearts').classList.contains('hidden')) {
+      if (w.hearts.n > 0 && heartsThen) { const f = heartsThen; heartsThen = null; return f(); } // one came back while waiting
+      $('hearts-why').textContent = `다음 하트까지 ${mmss(wait)} · 내일이 되면 ${Shop.HEARTS.max}개가 꽉 차요`;
+      const buy = $('btn-hearts-buy');
+      buy.innerHTML = `${GEM}${Shop.HEARTS.refillGems}으로 하트 ${Shop.HEARTS.max}개 채우기`;
+      buy.classList.toggle('off', Store.wallet.gems < Shop.HEARTS.refillGems);
+    }
+  }
+  function openHearts(then) {
+    heartsThen = then; heartsBack = state === 'play' ? 'title' : (document.querySelector('.overlay:not(.hidden)') || {}).id || 'title';
+    show('hearts'); renderHearts(); An.track('hearts_out', {});
+  }
+  let heartsBack = 'title';
+  setInterval(() => { if (state !== 'play') renderHearts(); }, 1000);
 
   function renderShop() {
     const w = Store.wallet;
@@ -3525,6 +3563,13 @@
   $('btn-dex-back').addEventListener('pointerup', () => { state = 'title'; show('title'); });
   $('btn-title').addEventListener('pointerup', whenReady(() => openSelectAt(lastUnlocked())));
   $('btn-retry').addEventListener('pointerup', afterGift(() => start(stageIndex)));
+  $('btn-hearts-buy').addEventListener('pointerup', () => {
+    const w = Shop.refillHearts(Store.wallet, Date.now(), dayKey());
+    if (!w) return;
+    Store.update(w); Sound.sfx.coin(); renderGems();
+    const f = heartsThen; heartsThen = null; if (f) f();
+  });
+  $('btn-hearts-wait').addEventListener('pointerup', () => { heartsThen = null; show(heartsBack === 'hearts' ? 'title' : heartsBack); });
   $('btn-cont-yes').addEventListener('pointerup', () => { if (!$('btn-cont-yes').classList.contains('off')) continueRun(); });
   $('btn-cont-no').addEventListener('pointerup', () => { continued = true; endRun(C.evaluateStars(stage.goals, stats)); });
   $('btn-next').addEventListener('pointerup', afterGift(() => go(stageIndex + 1)));

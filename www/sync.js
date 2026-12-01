@@ -44,6 +44,7 @@
       monthly: dw.monthly.month !== aw.monthly.month ? (dw.monthly.month > aw.monthly.month ? dw.monthly : aw.monthly)
         : { month: dw.monthly.month, points: Math.max(dw.monthly.points, aw.monthly.points), claimed: dw.monthly.claimed || aw.monthly.claimed },
       monthBadges: union(aw.monthBadges, dw.monthBadges),
+      hearts: dw.hearts, // hearts refill on each device's own clock
     });
     return {
       stars: maxEach(account.stars, device.stars),

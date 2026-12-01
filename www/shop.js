@@ -127,7 +127,8 @@
   function emptyWallet() {
     return { gems: 0, owned: [], equipped: DEFAULT_SKIN, circles: [], circle: '', credited: [], pending: 0, dex: [], dexClaimed: [], stats: {}, badges: [],
       tickets: {}, pendingTickets: [], daily: { n: 0, last: '' }, challenge: { date: '', progress: {}, claimed: [], chest: false },
-      monthly: { month: '', points: 0, claimed: false }, monthBadges: [] }; // the monthly quest (challenge.js)
+      monthly: { month: '', points: 0, claimed: false }, monthBadges: [], // the monthly quest (challenge.js)
+      hearts: { n: HEARTS.max, at: 0, day: '' } }; // play hearts (heartsNow)
   }
 
   // Accept whatever was saved; anything malformed falls back to an empty field.
@@ -159,8 +160,12 @@
     const mo = w.monthly && typeof w.monthly === 'object' ? w.monthly : {};
     const monthly = { month: typeof mo.month === 'string' ? mo.month : '', points: int(mo.points), claimed: mo.claimed === true };
     const monthBadges = [...new Set(strs(w.monthBadges))].filter(m => /^\d{4}-\d{2}$/.test(m));
+    // Hearts: a save from before hearts existed starts full.
+    const h = w.hearts && typeof w.hearts === 'object' ? w.hearts : {};
+    const hearts = { n: Number.isInteger(h.n) && h.n >= 0 ? Math.min(h.n, HEARTS.max) : HEARTS.max, at: Number.isFinite(h.at) && h.at > 0 ? h.at : 0,
+      day: typeof h.day === 'string' ? h.day : '' };
     return { gems: int(w.gems), owned, equipped, circles, circle, credited: strs(w.credited).slice(-CREDIT_LOG), pending: int(w.pending), dex, dexClaimed, stats, badges,
-      tickets, pendingTickets, daily, challenge, monthly, monthBadges };
+      tickets, pendingTickets, daily, challenge, monthly, monthBadges, hearts };
   }
 
   const skinFor = product => SKINS.find(s => s.product === product);
@@ -259,6 +264,34 @@
     return Object.assign(next, { daily: { n: w.daily.n + 1, last: day } });
   }
 
+  // Play hearts (tester: "hearts each day, a limit on plays; back with time, from a friend, or bought").
+  // A run costs one heart. One comes back every `every` ms up to `max`, the first visit of a day fills them all,
+  // and `refillGems` buys a full set. `at` is when the clock toward the next heart started.
+  const HEARTS = { max: 5, every: 30 * 60 * 1000, refillGems: 30 };
+  // The hearts as of `now` on day `day` (YYYY-MM-DD). A clock set back never takes hearts away; it restarts the wait.
+  function heartsNow(w, now, day) {
+    let { n, at } = w.hearts;
+    if (w.hearts.day !== day) n = Math.max(n, HEARTS.max);
+    if (n >= HEARTS.max) at = now;
+    else if (now < at) at = now;
+    else { const k = Math.floor((now - at) / HEARTS.every); n = Math.min(HEARTS.max, n + k); at = n >= HEARTS.max ? now : at + k * HEARTS.every; }
+    return Object.assign({}, w, { hearts: { n, at, day } });
+  }
+  // Milliseconds until the next heart, or 0 when full.
+  const heartWait = (w, now) => (w.hearts.n >= HEARTS.max ? 0 : Math.max(0, w.hearts.at + HEARTS.every - now));
+  // Spend one heart for a run: null when there is none.
+  function spendHeart(w, now, day) {
+    const v = heartsNow(w, now, day);
+    if (v.hearts.n <= 0) return null;
+    return Object.assign({}, v, { hearts: { n: v.hearts.n - 1, at: v.hearts.n >= HEARTS.max ? now : v.hearts.at, day } });
+  }
+  // Fill every heart for gems: null when they are already full or the gems are short.
+  function refillHearts(w, now, day) {
+    const v = heartsNow(w, now, day);
+    if (v.hearts.n >= HEARTS.max || v.gems < HEARTS.refillGems) return null;
+    return Object.assign({}, v, { gems: v.gems - HEARTS.refillGems, hearts: { n: HEARTS.max, at: now, day } });
+  }
+
   function awardStars(w, before, after) {
     const gained = Math.max(0, after - before);
     return gained ? Object.assign({}, w, { gems: w.gems + gained * GEMS_PER_STAR }) : w;
@@ -268,6 +301,7 @@
     PREFIX, DEFAULT_SKIN, GEMS_PER_STAR, CREDIT_LOG, SKINS, GEM_PACKS, BOOSTS, allProducts,
     emptyWallet, normalize, creditTransaction, applyEntitlements, grantReward, equip, spend,
     startBoosts, finishRun, refundPending, awardStars, grant, DAILY, dailyDue, claimDaily,
+    HEARTS, heartsNow, heartWait, spendHeart, refillHearts,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DuskShop = api;
