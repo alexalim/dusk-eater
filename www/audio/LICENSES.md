@@ -33,6 +33,11 @@ Bubble pass (same day): the eat sounds for things (eat_pop, eat_soft, eat_plant,
 eat_bicycle, eat_car, eat_bus, eat_boat, eat_building, eat_fountain) are new: little clusters of synthesized bubbles
 written by `tools/audio/bubbles.py` (plain sine chirps, no source audio), then low-passed, echoed and levelled with FFmpeg.
 
+Christmas track (`bgm_xmas.m4a`): its two tunes are public-domain carols — "Jingle Bells" (James Lord Pierpont,
+published 1857) and "Deck the Halls" (traditional Welsh air "Nos Galan"; English words 1862). Only the melodies
+are taken from them, written out as notes in `tools/audio/score.mjs`; the harmony and arrangement are new. No
+recording or later arrangement of either carol was used.
+
 FluidR3_GM — Copyright © 2000-2002, 2008 Frank Wen; Copyright © 2008 Toby Smithe. Released under the MIT license:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated

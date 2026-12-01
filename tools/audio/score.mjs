@@ -41,7 +41,18 @@ const T = {
   nightmarket:  { bpm: 84, m: 4, key: 69, mode: 'min', lead: 'oboe', counter: 'flute', arp: 'piano', drive: 1, seed: 20 },
   airport:      { bpm: 90, m: 4, key: 58, mode: 'maj', lead: 'piano', counter: 'clarinet', drive: 1, seed: 21 },
   space:        { bpm: 72, m: 4, key: 60, mode: 'min', lead: 'piano', counter: 'flute', choir: 1, seed: 22 },
-  xmas:         { bpm: 84, m: 3, key: 65, mode: 'maj', lead: 'piano', counter: 'flute', choir: 1, seed: 23 },
+  // The Christmas map plays two carols in the public domain (tester: "캐롤 중에 저작권 문제없이 맘대로 써도 되는 거"):
+  // "Jingle Bells" (James Lord Pierpont, 1857) as the A tune and "Deck the Halls" (a traditional Welsh air) as the
+  // climax. Only the melodies are theirs; the harmony and the arrangement are this file's. Notes are [scale degree
+  // (0 = do), beats, sharpen?] per bar, in the major key of the track.
+  xmas:         { bpm: 84, m: 4, key: 65, mode: 'maj', lead: 'piano', counter: 'flute', choir: 1, seed: 23,
+    prog: { A: [1, 1, 1, 1, 4, 1, 5, 1], A2: [1, 1, 1, 1, 4, 1, 5, 1], B: [5, 1, 5, 5, 1, 1, 5, [5, 1]], END: [1, 1, 1, 1, 4, 1, 4, 5] },
+    melA: [ // Jingle Bells, the chorus
+      [[2, 1], [2, 1], [2, 2]], [[2, 1], [2, 1], [2, 2]], [[2, 1], [4, 1], [0, 1.5], [1, 0.5]], [[2, 4]],
+      [[3, 1], [3, 1], [3, 1.5], [3, 0.5]], [[3, 1], [2, 1], [2, 1], [2, 0.5], [2, 0.5]], [[4, 1], [4, 1], [3, 1], [1, 1]], [[0, 4]]],
+    melB: [ // Deck the Halls: "Don we now our gay apparel", then "Deck the halls with boughs of holly … fa la la"
+      [[1, 1.5], [2, 0.5], [3, 1], [1, 1]], [[2, 1.5], [3, 0.5], [4, 1], [1, 1]], [[2, 0.5], [3, 0.5, 1], [4, 1], [5, 0.5], [6, 0.5], [7, 1]], [[6, 1], [5, 1], [4, 2]],
+      [[4, 1.5], [3, 0.5], [2, 1], [1, 1]], [[0, 1], [1, 1], [2, 1], [0, 1]], [[1, 0.5], [2, 0.5], [3, 0.5], [1, 0.5], [2, 1.5], [1, 0.5]], [[0, 1], [-1, 1], [0, 2]]] },
   arctic:       { bpm: 70, m: 3, key: 64, mode: 'min', lead: 'piano', counter: 'flute', arp: 'harp', choir: 1, seed: 26 },
   antarctic:    { bpm: 72, m: 4, key: 61, mode: 'maj', lead: 'clarinet', counter: 'flute', choir: 1, seed: 27 },
   savanna:      { bpm: 90, m: 4, key: 65, mode: 'maj', lead: 'flute', counter: 'oboe', arp: 'nylon', drive: 1, seed: 28 },
@@ -102,9 +113,9 @@ function compose(name, t0) {
     return out;
   }
   const play = (prog, bar0, mel, v, shift = 0, contour = true) => mel.forEach(n =>
-    note(prog, bar0 * BAR + n.at, pitch(n.k) + shift, n.len, v + (contour ? 10 * Math.sin(Math.PI * n.at / (8 * BAR)) : 0)));
+    note(prog, bar0 * BAR + n.at, pitch(n.k) + (n.acc || 0) + shift, n.len, v + (contour ? 10 * Math.sin(Math.PI * n.at / (8 * BAR)) : 0)));
 
-  const P = PROG[t.mode], lead = G[t.lead], counter = G[t.counter], arpP = G[t.arp || 'piano'];
+  const P = t.prog || PROG[t.mode], lead = G[t.lead], counter = G[t.counter], arpP = G[t.arp || 'piano'];
   const bassBase = t.key - 24 - (t.key > 64 ? 12 : 0), padBase = t.key - 12;
   // A bed for 8 bars: a sustained string pad (closed voicing around the lead's lower octave), bass on each bar,
   // and a broken chord in gentle eighths (harp or piano) at low velocity.
@@ -142,7 +153,9 @@ function compose(name, t0) {
     }));
   }
 
-  const mA = melody(P.A, 0), mB = melody(P.B, 2);
+  // a written tune (melA/melB: bars of [degree, beats, sharpen]) or one made by the rules above
+  const fixed = bars8 => bars8.flatMap((bar, b) => { let pos = 0; return bar.map(([d, len, acc]) => { const n = { k: 7 + d, at: b * BAR + pos * PPQ, len: len * PPQ, acc: acc || 0 }; pos += len; return n; }); });
+  const mA = t.melA ? fixed(t.melA) : melody(P.A, 0), mB = t.melB ? fixed(t.melB) : melody(P.B, 2);
   const leadShift = t.lead === 'horn' ? -12 : 0;
   // A (0-7): the lead alone over a soft bed
   play(lead, 0, mA, 56, leadShift); bed(0, P.A, 48, { arp: true, pad: true });
