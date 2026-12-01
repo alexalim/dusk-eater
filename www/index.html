@@ -724,6 +724,7 @@
   #boot .bfoot { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 22px 14px; border-radius: 18px;
     background: rgba(255,249,240,.92); border: 2px solid #e8d5be; box-shadow: 0 4px 0 rgba(53,41,87,.35); }
   #boot p { margin: 0; font: 17px var(--title); color: #2f2447; }
+  #boot .bstep { font: 13px var(--display); color: #5b4290; font-variant-numeric: tabular-nums; min-height: 1.3em; } /* what the boot is doing now, with its count */
   #boot .bbar { width: 190px; height: 12px; border-radius: 999px; background: #f3e4cf; border: 2px solid #d9c3a5; overflow: hidden; }
   #boot .bbar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffd25c, #ff9e7d);
     transform-origin: left; transform: scaleX(.04); animation: bootcreep 7s cubic-bezier(.2, .7, .3, 1) forwards; transition: transform .3s ease-out; }
@@ -733,7 +734,7 @@
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><h1>Dusk Eater</h1><img src="img/art/ghost-eat.webp" alt=""><div class="bfoot"><p>옛날 옛적, 해 질 녘 마을에…</p><div class="bbar"><i id="boot-bar"></i></div><span class="tap">화면을 누르면 바로 시작해요</span></div></div>
+<div id="boot" aria-hidden="true"><h1>Dusk Eater</h1><img src="img/art/ghost-eat.webp" alt=""><div class="bfoot"><p>옛날 옛적, 해 질 녘 마을에…</p><div class="bbar"><i id="boot-bar"></i></div><span class="bstep" id="boot-step">시작하는 중…</span><span class="tap">화면을 누르면 바로 시작해요</span></div></div>
 <script>
   (function () {
     const boot = document.getElementById('boot');
@@ -3501,11 +3502,35 @@
     const el = $('boot'); if (!el) return;
     const t0 = performance.now(), logo = document.querySelector('#title .logo');
     const fonts = document.fonts ? ['46px "BM Kkubulim"', '20px "HS SanTokki"', '15px "Gowun Dodum"'].map(f => document.fonts.load(f, '가나다 Dusk')) : [];
-    const tasks = [...fonts, logo && logo.decode ? logo.decode() : null, ready, new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))];
+    // Named steps under the bar (tester: "리소스 다운로드, 무결성 검사중 … 로딩때 있지 않아?"), each the real work it names:
+    // the fonts; the pictures (the character and every map's picture, decoded); an integrity check that reads every
+    // sound effect and the title track and makes sure none is missing or empty; the saved progress. The label shows the
+    // first step not yet done, with its count; a file that fails is counted and named at the end, and the game goes on.
+    const bad = [];
+    const decode = src => { const im = new Image(); im.src = src; return (im.decode ? im.decode() : Promise.resolve()).catch(() => { bad.push(src); }); };
+    const check = path => fetch(path).then(r => (r.ok || r.status === 0) ? r.arrayBuffer() : Promise.reject(r.status))
+      .then(buf => { if (!buf.byteLength) throw new Error('empty'); }).catch(() => { bad.push(path); });
+    const maps = [...new Set(REGIONS.map(r => r.theme))].map(t => `img/map/${t}.png`);
+    const files = Sound.files.SFX_FILES.map(n => `audio/sfx/${n}.m4a`).concat('audio/bgm/bgm_title.m4a');
+    // one step after another, so each is seen in turn (the fonts and the saves were already on their way)
+    const steps = [
+      { label: '글꼴 확인', jobs: () => fonts, n: fonts.length },
+      { label: '리소스 불러오는 중', jobs: () => [logo && logo.decode ? logo.decode() : null, ...maps.map(decode)], n: maps.length + 1 },
+      { label: '무결성 검사 중', jobs: () => location.protocol === 'file:' ? [] : files.map(check), n: location.protocol === 'file:' ? 0 : files.length },
+      { label: '저장 데이터 불러오는 중', jobs: () => [ready, new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))], n: 2 },
+    ];
+    steps.forEach(st => { st.done = 0; });
+    const total = steps.reduce((a, st) => a + st.n, 0) || 1;
+    const tasks = [steps.reduce((prev, st) => prev.then(() => Promise.all(st.jobs().map(j => Promise.resolve(j).catch(() => {}).then(() => { st.done++; show(); })))), Promise.resolve())];
     let n = 0;
-    const bar = $('boot-bar'), m = getComputedStyle(bar).transform, from = m.startsWith('matrix(') ? +m.slice(7).split(',')[0] : 0.04;
+    const bar = $('boot-bar'), label = $('boot-step'), m = getComputedStyle(bar).transform, from = m.startsWith('matrix(') ? +m.slice(7).split(',')[0] : 0.04;
     bar.style.animation = 'none'; bar.style.transform = `scaleX(${from})`; // the real count takes over from where the creep got to
-    for (const t of tasks) Promise.resolve(t).catch(() => {}).then(() => { bar.style.transform = `scaleX(${from + ++n / tasks.length * (1 - from)})`; });
+    function show() {
+      bar.style.transform = `scaleX(${from + ++n / total * (1 - from)})`;
+      const st = steps.find(x => x.done < x.n);
+      label.textContent = st ? `${st.label}… ${st.done}/${st.n}` : bad.length ? `준비 완료 · 확인 못 한 파일 ${bad.length}개` : '준비 완료!';
+    }
+    show(); n--; // the first label, before anything is done
     Promise.race([Promise.allSettled(tasks), new Promise(r => setTimeout(r, 8000))]).then(() => setTimeout(() => {
       el.classList.add('done'); setTimeout(() => el.remove(), 500);
     }, Math.max(0, 600 - (performance.now() - t0))));
