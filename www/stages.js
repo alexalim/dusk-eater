@@ -547,7 +547,9 @@
     aquarium: { id: 'squid', name: '대왕 오징어', color: '#d8647a', text: '수조에서 나온 대왕 오징어가 빛을 내며 떠다녀요. 커지면 오징어도 꿀꺽!', tip: '오징어의 빛은 앞쪽으로 뻗어요. 고래 그림자에 숨어 다가가요.' },
     onsen: { id: 'tanuki', name: '온천 너구리', color: '#8a6a4a', text: '등불을 든 너구리가 온천 골목을 순찰해요. 충분히 커진 뒤 그늘에서 삼켜요!', tip: '김이 짙게 피어오를 때가 다가갈 기회예요.' },
     nightmarket: { id: 'hawker', name: '야시장 대장', color: '#b83a2a', text: '야시장 대장이 커다란 등불을 들고 가게를 돌아요. 커진 뒤 그늘에서 삼켜요!', tip: '펼쳐진 천막 아래로 옮겨 다니며 뒤를 잡아요.' },
-    airport: { id: 'marshal', name: '유도 요원', color: '#e8a03a', text: '유도등을 흔드는 요원이 활주로를 지켜요. 불빛이 닿는 곳은 그늘이 아니에요!', tip: '비행기 그림자가 지나갈 때 함께 움직여요.' },
+    // the airport is the map of scarce shade: the body grows slower there, so its boss is smaller than its place in the
+    // ladder would make it (30 + 22 * 3 = 96 asked 28 m; a bot reached 10-18 m on that level), 66 asks 19.4 m
+    airport: { id: 'marshal', name: '유도 요원', color: '#e8a03a', r: 66, text: '유도등을 흔드는 요원이 활주로를 지켜요. 불빛이 닿는 곳은 그늘이 아니에요!', tip: '비행기 그림자가 지나갈 때 함께 움직여요.' },
     space: { id: 'rover', name: '탐사 로봇', color: '#8fa0c8', text: '탐사 로봇이 탐조등을 켜고 정거장을 돌아다녀요. 충분히 커진 뒤 그늘에서 삼켜요!', tip: '긴 그림자가 많아요. 위성 그림자와 건물 그림자를 이어 다가가요.' },
     farm: { id: 'scarecrow', name: '허수아비', color: '#d9b24c', text: '밭의 허수아비가 등불을 들고 걸어 다녀요. 커진 뒤 그늘에서 삼켜요!', tip: '허수아비의 등불은 앞을 비춰요. 헛간 그늘에서 뒤를 노려요.' },
   };
