@@ -297,7 +297,7 @@
     text-shadow: 0 4px 0 var(--plum), 0 0 24px rgba(255,214,160,.45); }
   #title .ribbon { margin-top: -4px; padding: 5px 26px; font: 15px var(--display); color: #3d1a12; background: linear-gradient(#ffcfae, #ff9e7d);
     clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%); filter: drop-shadow(0 3px 0 #c9603f); }
-  #title .tagline { margin: 2px 0 0; padding: 12px 16px; max-width: 300px; border-radius: 6px 18px 6px 18px; color: var(--ink); background: var(--paper);
+  #title .tagline { text-wrap: balance; margin: 2px 0 0; padding: 12px 16px; max-width: 300px; border-radius: 6px 18px 6px 18px; color: var(--ink); background: var(--paper);
     border: 2px solid var(--paper-line); box-shadow: 0 4px 0 rgba(53,41,87,.3); font-size: 14px; line-height: 1.55; rotate: -1.2deg; }
   #title .chip { background: var(--paper); color: var(--ink); border: 2px solid var(--paper-line); box-shadow: 0 3px 0 rgba(53,41,87,.3); }
   #title .chip .lvbar { background: rgba(91,66,144,.18); }
@@ -614,7 +614,7 @@
   #skin-box .btn.off { opacity: .45; pointer-events: none; }
   /* Collection book: a light pop-up window with map sets as tabs along the bottom. Found friends sit on
      yellow tiles, unfound ones are grey silhouettes, and a tile whose reward waits wiggles. */
-  #dex, #badges, #info, #levelinfo, #twist, #daily, #missions { justify-content: center; background: rgba(8, 6, 24, .78); padding-left: 14px; padding-right: 14px; }
+  #dex, #badges, #info, #levelinfo, #twist, #daily, #missions { word-break: keep-all; justify-content: center; background: rgba(8, 6, 24, .78); padding-left: 14px; padding-right: 14px; }
   .dexwin { box-sizing: border-box; width: min(100%, 400px); max-height: 100%; min-height: 0; flex-shrink: 1; display: flex; flex-direction: column;
     background: var(--paper); color: var(--ink); border: 3px solid var(--plum-mid); border-radius: 26px; overflow: hidden;
     box-shadow: 0 10px 40px rgba(0, 0, 0, .45); }
@@ -793,7 +793,7 @@
   <img class="logo" src="img/art/ghost-eat.webp" alt="">
   <h1>Dusk Eater</h1>
   <div class="ribbon">해 질 녘 그늘 먹보 이야기</div>
-  <p class="tagline">어둠을 냠냠 먹고 쑥쑥 자라는 아이예요.<br>그늘에 숨어 꿀꺽, 해가 지면 온 동네가 내 거예요!</p>
+  <p class="tagline">어둠을 냠냠 먹고 쑥쑥 자라는 아이예요.<br>그늘에 숨어 꿀꺽, 해가 지면 온 동네가 내&nbsp;거예요!</p>
   <div class="btn hero" id="btn-title">시작</div>
   <div class="menu-row">
     <div class="tile" id="btn-shop-title"><img src="img/ui/bag.svg" alt="">상점</div>
@@ -979,7 +979,7 @@
   const An = window.DuskAnalytics; // play analytics: track() only queues, never waits (analytics.js)
   const { STAGES, THEMES, NAMES, goalLabel, EVENTS, EVENT_LEVELS, activeEvents, REGIONS, REGION_SIZE, TWIST_INFO } = window.DuskStages;
   const STAGE_IDS = STAGES.map(s => s.id);
-  // The level list being played and picked from: the 150-level ladder ('main') or an event's levels.
+  // The level list being played and picked from: the 250-level ladder ('main') or an event's levels.
   let listKey = 'main', list = STAGES, listIds = STAGE_IDS;
   function useList(key) {
     listKey = key; list = key === 'main' ? STAGES : EVENT_LEVELS[key]; listIds = list.map(s => s.id);
@@ -3781,7 +3781,8 @@
   // a context that never started, files that did not decode, or a track that failed.
   function renderSndStatus() {
     const st = Sound.status();
-    $('snd-status').textContent = `상태 ${st.state} · 효과음 ${st.ok}/${st.total} (실패 ${st.failed}, 불러오는 중 ${st.loading}) · 음악 ${st.track}${st.lastError ? ` · 마지막 오류 ${st.lastError}` : ''}`;
+    const state = { running: '켜짐', suspended: '대기 중(화면을 누르면 켜져요)', interrupted: '끊김', closed: '꺼짐', none: '아직 안 켜짐' }[st.state] || st.state;
+    $('snd-status').textContent = `상태 ${state} · 효과음 ${st.ok}/${st.total} (실패 ${st.failed}, 불러오는 중 ${st.loading}) · 음악 ${st.track}${st.lastError ? ` · 마지막 오류 ${st.lastError}` : ''}`;
   }
   function renderSound() {
     const o = Sound.on;
