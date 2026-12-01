@@ -166,6 +166,7 @@
   #burst i.yum.big { font-size: 32px; -webkit-text-stroke: 1.5px rgba(60,20,90,.6); animation-duration: 1s; }
   /* the shockwave of a big swallow: a ring that bursts out from the body */
   #burst i.wave { width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 50%; background: none;
+  #burst i.yum.nope { font-size: 17px; --c: #e9e4f2 !important; opacity: .9; } /* "아직 커요!": something too big for now */
     border: 5px solid var(--c); box-shadow: 0 0 14px var(--c); animation: wave .45s ease-out forwards; }
   @keyframes wave { 0% { transform: scale(.25); opacity: .95; } 100% { transform: scale(1.5); opacity: 0; border-width: 1px; } }
   /* the combo count: big in the upper middle, slammed in at each swallow */
@@ -1492,10 +1493,10 @@
   // crowd of small things does not become a wall of text; hearts fly out at every fifth combo.
   const YUM = ['#ffd6e7', '#fff1a8', '#e0d0ff', '#c8f3ff'];
   let lastYum = 0, yumN = 0;
-  function yum(word, big) { // big: a large word for a big swallow, never dropped by the throttle
+  function yum(word, big, cls) { // big: a large word for a big swallow, never dropped by the throttle; cls: an extra look
     if (!big && performance.now() - lastYum < 90) return; lastYum = performance.now(); // real time: slow frames must not swallow the words
     const sp = document.createElement('i'), side = (yumN++ % 2 ? 1 : -1);
-    sp.className = big ? 'yum big' : 'yum'; sp.textContent = word;
+    sp.className = (big ? 'yum big' : 'yum') + (cls ? ' ' + cls : ''); sp.textContent = word;
     sp.style.setProperty('--dx', `${side * (30 + Math.random() * 40)}px`); sp.style.setProperty('--dy', `${-70 - Math.random() * 50}px`);
     sp.style.setProperty('--c', YUM[yumN % YUM.length]); sp.style.setProperty('--rot', `${side * (6 + Math.random() * 10)}deg`);
     sp.addEventListener('animationend', () => sp.remove());
@@ -2371,11 +2372,20 @@
       if (picky && o.type !== picky) return;
       const dist = Math.hypot(ox - player.x, oy - player.y);
       if (dist > player.r + o.r) return;
+    // Walking into something still too big used to do nothing at all (was it the sun? a bug?): the first few times a
+    // run, a soft "아직 커요!" and a light tap say it is the size. Only while moving into it, at most every 4 s.
+    const tooBig = o => {
+      if (stats.nudges >= 3 || elapsed - (stats.nudgeAt || -9) < 4 || o.r < player.r * C.EAT_RATIO || TYPES[o.type].bad || (picky && o.type !== picky)) return;
+      const dx = o.x - player.x, dy = o.y - player.y, d = Math.hypot(dx, dy);
+      if (d > player.r + o.r * 0.6 || dx * player.vx + dy * player.vy <= 0) return;
+      stats.nudges = (stats.nudges || 0) + 1; stats.nudgeAt = elapsed;
+      yum('아직 커요!', false, 'nope'); buzz('light');
+    };
       const golden = o.goldUntil > elapsed; // golden friends may be taken in full sun; so may a low wall, by a big enough body
       const over = (o.wall && player.r >= WALL_OVER) || looms(o);
       if (C.canEat(player.r, o.r, golden || over || isShaded({ x: ox, y: oy }, exclude), dist)) startSwallow(o, ox, oy);
     };
-    for (const o of objects) if (o.state === 0) tryEat(o, o.x, o.y, o); // its own crown's shade doesn't count
+    for (const o of objects) if (o.state === 0) { tryEat(o, o.x, o.y, o); tooBig(o); } // its own crown's shade doesn't count
     for (const g of guards) if (g.state === 0) tryEat(g, g.x, g.y, g);
     for (const b of buildings) if (b.state === 0) { const c = centerOf(b); tryEat(b, c.x, c.y, b); }
 
