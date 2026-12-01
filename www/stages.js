@@ -270,6 +270,7 @@
       desc: '은빛 모듈이 늘어선 정거장이에요. 낮게 뜬 해가 그림자를 아주 길게 늘여요.',
       ground: ['#c9d2e8', '#dfe5f2', '#9aa8d0'], groundNight: '#161a38', roofs: ['#e8ecf5', '#9fb0d8', '#6f7fb8', '#c8d0e8'],
       parkChance: 0.12, splitChance: 0.5, height: [30, 120], sunMax: 35 * Math.PI / 180,
+      street: { road: '#a9b3cb', curb: '#d6dcea' }, streetFill: 0, // metal deck walkways: no asphalt, crosswalks, street lamps or green street trees aboard
       small: [['astronaut', 185], ['rocket', 40], ['vending', 45], ['crate', 75], ['alien', 60], ['moonrock', 60], ['satellite', 30], ['rover', 15], ['saucer', 12], ['spacefood', 30], ['spaceflag', 15], ['spacebot', 20]],
       parkItems: [['rocket', 0.6, 'center'], ['crate', 4]], carsPerRoad: 1, giants: [['bigbox', 1]],
       eat: [['astronaut', 10, 70], ['crate', 4, 30], ['rocket', 2, 12]],
@@ -279,6 +280,7 @@
       desc: '커다란 수조와 펭귄 마당이 있는 수족관이에요. 물빛이 바닥까지 어른거려요.',
       ground: ['#bfe6f0', '#d8f1f6', '#7fc4d8'], groundNight: '#16304a', roofs: ['#4fb0c6', '#7fd6e8', '#e6f8ff', '#3a8fb0'],
       parkChance: 0.3, splitChance: 0.5, height: [25, 80],
+      street: { road: '#cfe3ec', curb: '#f0f8fb' }, streetFill: 0, // tiled halls between the tanks, not city streets (indoors: no street trees)
       small: [['visitor', 160], ['penguin', 70], ['tank', 50], ['bench', 35], ['jellyfish', 60], ['turtle', 40], ['seal', 40], ['starfish', 30], ['clownfish', 30], ['diver', 20], ['seahorse', 25], ['coral', 20],
         ['beluga', 10], ['stingray', 20], ['otter', 20], ['aquakeeper', 15], ['touchpool', 8]],
       parkItems: [['tank', 0.6, 'center'], ['penguin', 5], ['bench', 2], ['touchpool', 1]], carsPerRoad: 1, // no village tree indoors (tester: "고증")
@@ -289,6 +291,7 @@
       desc: '나무집 사이로 김이 모락모락 올라와요. 노천탕마다 느긋한 손님이 앉아 있어요.',
       ground: ['#e6d8c8', '#f0e8dc', '#c8a888'], groundNight: '#2a2438', roofs: ['#6a4a3a', '#8a6a52', '#4a3a34', '#a88a6a'],
       parkChance: 0.3, splitChance: 0.55, height: [24, 70],
+      street: { road: '#b9aa96', curb: '#d9cdbb' }, // stone-paved lanes of an onsen town, no crosswalks
       small: [['bather', 150], ['bucket', 75], ['yukata', 60], ['pine', 70], ['monkey', 60], ['eggbasket', 50], ['geta', 60], ['milk', 30], ['stonelamp', 15], ['capybara', 25], ['raccoon', 20], ['pingpong', 10], ['ashiyu', 10], ['manju', 25]],
       parkItems: [['pine', 6], ['bucket', 3]], carsPerRoad: 1, giants: [['bigpine', 1]],
       // Hot springs (tester: "where steam rises there should be a spring, with people bathing in it"): a stone-ringed
@@ -329,6 +332,7 @@
       desc: '해가 지평선 가까이 낮게 떠서 그림자가 아주 길어요. 북극곰과 개썰매가 다니는 얼음 마을이에요.',
       ground: ['#f2f7fb', '#fafcfe', '#cfe4f2'], groundNight: '#1c2848', roofs: ['#c84a3a', '#3a6a9a', '#f4f6fa', '#e8a03a'],
       parkChance: 0.3, splitChance: 0.4, height: [20, 55], sunMax: 25 * Math.PI / 180, streetFill: 0,
+      street: { road: '#dfe8f0', curb: '#f4f8fc' }, // packed-snow tracks: no asphalt, lane paint, crosswalks or street lamps on the ice
       small: [['parka', 120], ['husky', 60], ['iceblock', 70], ['igloo', 30], ['arcticfox', 35], ['snowowl', 25], ['harpseal', 35], ['walrus', 20],
         ['polarbear', 15], ['kayak', 15], ['icefishing', 15]],
       parkItems: [['igloo', 0.6, 'center'], ['iceblock', 4], ['husky', 2]], carsPerRoad: 2, vehicle: 'dogsled', giants: [['bigigloo', 1]],
@@ -339,6 +343,7 @@
       desc: '빨간 연구동이 늘어선 남극 기지예요. 황제펭귄이 줄지어 지나가고, 해는 하루 종일 낮게 맴돌아요.',
       ground: ['#eef4fa', '#f8fbfe', '#c4dcee'], groundNight: '#18243e', roofs: ['#d9472f', '#e8a03a', '#f4f6fa', '#4a6a8a'],
       parkChance: 0.28, splitChance: 0.45, height: [20, 60], sunMax: 22 * Math.PI / 180, streetFill: 0,
+      street: { road: '#d6e0ea', curb: '#eef3f8' }, // snowcat tracks between the station huts, not city streets
       small: [['researcher', 120], ['emperor', 90], ['penguinchick', 45], ['supplybox', 60], ['skua', 25], ['leopardseal', 15], ['icecore', 15],
         ['weatherballoon', 20], ['meteorite', 20], ['iceblock', 20]],
       parkItems: [['supplybox', 4], ['emperor', 4], ['weatherballoon', 1]], carsPerRoad: 2, vehicle: 'snowcat', giants: [['bigsupply', 1]], // a stack of station supplies (bigbox is the harbor's)
@@ -362,6 +367,7 @@
       desc: '잿빛 모래 위에 기지가 서 있는 달이에요. 계수나무 아래에서 달토끼가 떡방아를 찧고, 해가 낮아 그림자가 길어요.',
       ground: ['#b8b8c0', '#cfcfd6', '#8e8e9a'], groundNight: '#14142a', roofs: ['#e8ecf5', '#c8d0e8', '#9aa4c0', '#f4f6fa'],
       parkChance: 0.3, splitChance: 0.45, height: [20, 70], sunMax: 30 * Math.PI / 180, streetTree: 'gyesu', streetFill: 0.2,
+      street: { road: '#a4a4ae', curb: '#b8b8c2' }, // rover tracks in the regolith: no crosswalks or street lamps on the moon
       small: [['astronaut', 110], ['moonrabbit', 90], ['jeolgu', 40], ['gyesu', 30], ['lunarmodule', 15], ['moonhab', 15], ['regolith', 50],
         ['radiodish', 12], ['oxytank', 40], ['ricecake', 45]],
       parkItems: [['gyesu', 0.7, 'center'], ['moonrabbit', 4], ['jeolgu', 2]], carsPerRoad: 1, vehicle: 'moonbuggy', giants: [['biggyesu', 1]],
