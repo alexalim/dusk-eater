@@ -1925,7 +1925,7 @@
       for (let k = 0; k < 4; k++) {
         const horiz = k < 2, at = k % 2 ? inner - inset : inset;
         for (let s = 22; s < inner - 14; s += stage.streetEvery || 60) {
-          if (rnd() > (stage.streetFill === undefined ? 0.55 : stage.streetFill)) continue; // 0: no street trees (the poles)
+          if (rnd() > (stage.streetFill === undefined ? 0.55 : stage.streetFill)) continue; // 0: no street trees (space, the aquarium)
           const x = horiz ? x0 + s : x0 + at, y = horiz ? y0 + at : y0 + s;
           if (y < waterY - 20 && !insideAnyBuilding(x, y, pad)) addObj(streetTree, x, y);
         }
