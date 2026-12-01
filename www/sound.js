@@ -114,12 +114,10 @@
     if (!ctx || ctx.state !== 'running') return;
     let file = EAT_FILE(type);
     if (file === 'eat_person') file = personFile(type);
-    // things (not people or animals) bubble (tools/audio/bubbles.py); a run of them in one sweep would pile up into a
-    // rattle (tester: "깽깽깽깽"), so a thing's bubble is skipped while the one before it has only just begun
-    if (!file || /^eat_(pop|soft|plant|wood|metal|stone|balloon|bicycle|car|bus|boat|building|fountain)$/.test(file)) {
-      if (ctx.currentTime - lastBubble < 0.07) return;
-      lastBubble = ctx.currentTime;
-    }
+    // every eat sound is a little bubble tune (tools/audio/bubbles.py: things, people and animals alike); a run of them
+    // in one sweep would pile up into a rattle (tester: "깽깽깽깽"), so one is skipped while the last has only just begun
+    if (ctx.currentTime - lastBubble < 0.07) return;
+    lastBubble = ctx.currentTime;
     sample(file || 'eat_pop', { vol: 0.6, rate: R(0.94, 1.06) }); // anything without its own sound: a pop
   }
 

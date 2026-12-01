@@ -36,6 +36,19 @@ MATERIALS = {
     'combo':        (1, 880, 0.05, 0.000, 0.08, 0.5),
     'dash':         (1, 1050, 0.10, 0.000, 0.035, 0.4),
     'sunlight':     (2, 520, 0.05, 0.090, 0.18, -0.35),
+    # people and animals (tester, build 136: "먹을 때 훼익 히익 헤엑 쉐엑 … 귀여운 소리로"): no more cries, hisses or
+    # bleats; each is a little tune of bubbles in its own register: people a quick bright "뾰롱", small creatures higher
+    # and quicker, big ones low and slow, and a zombie (and its 으엑) a pair that sinks instead of rising
+    'eat_person_high': (2, 1150, 0.05, 0.065, 0.07, 0.7),
+    'eat_person_low':  (2, 820, 0.05, 0.070, 0.08, 0.7),
+    'eat_cat':         (3, 1350, 0.08, 0.045, 0.045, 0.5),
+    'eat_chicken':     (3, 1050, 0.10, 0.050, 0.05, 0.6),
+    'eat_gull':        (2, 1250, 0.08, 0.060, 0.06, 0.6),
+    'eat_sheep':       (2, 700, 0.08, 0.080, 0.09, 0.6),
+    'eat_camel':       (2, 460, 0.08, 0.090, 0.11, 0.6),
+    'eat_cow':         (2, 340, 0.08, 0.100, 0.13, 0.6),
+    'eat_zombie':      (2, 380, 0.05, 0.110, 0.13, -0.3),
+    'yuck':            (3, 420, 0.05, 0.100, 0.12, -0.35),
 }
 
 

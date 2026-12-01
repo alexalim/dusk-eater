@@ -32,6 +32,8 @@ procedural audio softened with FFmpeg (high shelf, low-pass, soft start, short e
 Bubble pass (same day): the eat sounds for things (eat_pop, eat_soft, eat_plant, eat_wood, eat_metal, eat_stone, eat_balloon,
 eat_bicycle, eat_car, eat_bus, eat_boat, eat_building, eat_fountain) are new: little clusters of synthesized bubbles
 written by `tools/audio/bubbles.py` (plain sine chirps, no source audio), then low-passed, echoed and levelled with FFmpeg.
+Later the same way: gulp_small, gulp_big, combo, dash, sunlight, the people and animal eat sounds (eat_person_high/low,
+eat_cat, eat_chicken, eat_gull, eat_sheep, eat_camel, eat_cow, eat_zombie) and yuck.
 
 Christmas track (`bgm_xmas.m4a`): its two tunes are public-domain carols — "Jingle Bells" (James Lord Pierpont,
 published 1857) and "Deck the Halls" (traditional Welsh air "Nos Galan"; English words 1862). Only the melodies
