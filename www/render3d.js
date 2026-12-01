@@ -1256,6 +1256,18 @@
     const spitBlob = new T.InstancedMesh(unit.sphere, new T.MeshBasicMaterial({ color: 0x2a0b55 }), MAX_SPITS);
     const spitRim = new T.InstancedMesh(unit.sphere, new T.MeshBasicMaterial({ color: 0xb78cff, transparent: true, opacity: 0.45, depthWrite: false }), MAX_SPITS);
     spitBlob.count = spitRim.count = 0; spitBlob.frustumCulled = spitRim.frustumCulled = false; scene.add(spitBlob, spitRim);
+    // The tutorial's trail (f.guide): gold chevrons on the ground flowing from the body to where it should go, and a
+    // bobbing pin over the spot, like a navigation app's route (tester: "lead the moves like a navigation app").
+    const MAX_CHEV = 24, CHEV_GAP = 28;
+    const chevShape = new T.Shape([[-0.5, 0.8], [0, 0.8], [0.6, 0], [0, -0.8], [-0.5, -0.8], [0.1, 0]].map(([x, y]) => new T.Vector2(x, y)));
+    const chevGeo = new T.ShapeGeometry(chevShape); chevGeo.rotateX(-Math.PI / 2);
+    const guideMat = new T.MeshBasicMaterial({ color: 0xffd25c, transparent: true, opacity: 0.9, depthWrite: false, depthTest: false, side: T.DoubleSide }); // drawn over trees and roofs
+    const chevrons = new T.InstancedMesh(chevGeo, guideMat, MAX_CHEV);
+    chevrons.count = 0; chevrons.frustumCulled = false; chevrons.renderOrder = 9;
+    const pinRing = new T.Mesh(hintGeo, guideMat), pinGeo = new T.ConeGeometry(1, 2.2, 14); pinGeo.rotateX(Math.PI); // points down at the spot
+    const pin = new T.Mesh(pinGeo, new T.MeshBasicMaterial({ color: 0xffb32c, depthTest: false }));
+    pinRing.renderOrder = pin.renderOrder = 9; pinRing.visible = pin.visible = false;
+    scene.add(chevrons, pinRing, pin);
     const shardRing = new T.InstancedMesh(goldGeo, new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthWrite: false }), MAX_SHARDS);
     const shardBeam = new T.InstancedMesh(new T.CylinderGeometry(1, 1, 1, 10, 1, true),
       new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.2, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide }), MAX_SHARDS);
@@ -2284,6 +2296,20 @@
         dummy.scale.multiplyScalar(1.25); dummy.updateMatrix(); spitRim.setMatrixAt(i, dummy.matrix);
       });
       spitBlob.instanceMatrix.needsUpdate = spitRim.instanceMatrix.needsUpdate = true;
+      const g = f.guide;
+      chevrons.count = 0; pinRing.visible = pin.visible = !!g;
+      if (g) {
+        const px = f.player.x, py = f.player.y, dx = g.x - px, dy = g.y - py, d = Math.hypot(dx, dy), dir = Math.atan2(dy, dx);
+        const from = f.player.r + 10, to = d - 14, flow = (t * 45) % CHEV_GAP;
+        for (let s = from + flow; s < to && chevrons.count < MAX_CHEV; s += CHEV_GAP) {
+          dummy.position.set(px + dx / d * s, 1.4, py + dy / d * s); dummy.rotation.set(0, -dir, 0); dummy.scale.setScalar(8); dummy.updateMatrix();
+          chevrons.setMatrixAt(chevrons.count++, dummy.matrix);
+        }
+        chevrons.instanceMatrix.needsUpdate = true;
+        const bob = Math.sin(t * 4);
+        pinRing.position.set(g.x, 1.2, g.y); pinRing.scale.setScalar(12 + bob * 1.5);
+        pin.position.set(g.x, 26 + bob * 5, g.y); pin.scale.setScalar(6); pin.rotation.y = t * 2;
+      }
       goldBeam.count = goldRings.count;
       for (let i = 0; i < goldBeam.count; i++) {
         const w = Math.max(golden[i].r * 0.9, 8);
