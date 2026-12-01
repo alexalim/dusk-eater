@@ -62,3 +62,12 @@ test("Dusk's lines are babbled one syllable per Hangul syllable, on its own vowe
   DuskSound.sfx.speak('안녕?'); DuskSound.sfx.speak('abc');
   assert.equal(DuskSound.sfx.lastSpoken.at(-1), '안녕?'); // no Hangul, nothing to say
 });
+
+// Layer: Unit — bus levels (tester: "효과음 볼륨이 너무 커"): effects sit at half the old 0.6, and the on/off switch
+// restores the same level start-up uses (it once brought music back at 0.22 instead of 0.3).
+test('effects bus is halved and switches restore the start-up levels', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const src = fs.readFileSync(path.join(__dirname, '../www/sound.js'), 'utf8');
+  assert.ok(DuskSound.BUS.sfx <= 0.3, `effects bus ${DuskSound.BUS.sfx}`);
+  assert.ok(!/level = kind === 'sfx' \? 0\.6/.test(src) && /BUS\[kind\]/.test(src), 'setOn uses the shared levels');
+});

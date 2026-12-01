@@ -7,6 +7,9 @@
 
   let ctx = null, master = null, sfxBus = null, musicBus = null;
   const on = { sfx: true, music: true };
+  // Bus levels, shared by start-up and the on/off switches. Effects were halved (-6 dB, tester: "효과음 볼륨이 너무 커"):
+  // the eat bubbles are near-pure tones around 1 kHz, the range the ear hears loudest, and they come many to a second.
+  const BUS = { sfx: 0.3, music: 0.3 };
 
   function init() {
     if (ctx) return ctx;
@@ -14,8 +17,8 @@
     if (!AC) return null;
     ctx = new AC();
     master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
-    sfxBus = ctx.createGain(); sfxBus.gain.value = on.sfx ? 0.6 : 0; sfxBus.connect(master);
-    musicBus = ctx.createGain(); musicBus.gain.value = on.music ? 0.3 : 0; musicBus.connect(master);
+    sfxBus = ctx.createGain(); sfxBus.gain.value = on.sfx ? BUS.sfx : 0; sfxBus.connect(master);
+    musicBus = ctx.createGain(); musicBus.gain.value = on.music ? BUS.music : 0; musicBus.connect(master);
     for (const name of SFX_FILES) load(`audio/sfx/${name}.m4a`); // the effects are small: all of them, once
     return ctx;
   }
@@ -263,9 +266,9 @@
   function setOn(kind, v) {
     on[kind] = !!v;
     if (!ctx) return;
-    const bus = kind === 'sfx' ? sfxBus : musicBus, level = kind === 'sfx' ? 0.6 : 0.22;
-    bus.gain.setTargetAtTime(v ? level : 0, ctx.currentTime, 0.05);
+    const bus = kind === 'sfx' ? sfxBus : musicBus; // the same level it started at (turning music off and on made it quieter)
+    bus.gain.setTargetAtTime(v ? BUS[kind] : 0, ctx.currentTime, 0.05);
   }
 
-  root.DuskSound = { sfx, music, setOn, status, voice: { VOWELS, WORDS, syllables }, files: { SFX_FILES, BGM_LUFS, EAT_FILE }, get on() { return Object.assign({}, on); }, get ctx() { return ctx; } };
+  root.DuskSound = { sfx, music, setOn, status, BUS, voice: { VOWELS, WORDS, syllables }, files: { SFX_FILES, BGM_LUFS, EAT_FILE }, get on() { return Object.assign({}, on); }, get ctx() { return ctx; } };
 })(this);
