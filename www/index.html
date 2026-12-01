@@ -1956,6 +1956,7 @@
     const L = stage.lighthouse;
     lighthouse = L ? { x: WORLD * L.x, y: WORLD * L.y, range: L.range, half: L.half, speed: L.speed, dir: 0 } : null;
     casters = objects.filter(o => SHADE[o.type]);
+    rides = objects.filter(o => RIDE_CRY[o.type]).concat(buildings.filter(b => RIDE_CRY[b.ride])); rideCheck = 0;
     zombies = objects.filter(o => o.type === 'zombie');
     swimmers = objects.filter(o => SWIM[o.type]);
     // This run's event: when it comes, and pools for the kinds that need extra things (meshes are built once per map,
@@ -2295,6 +2296,7 @@
       else { const v = g.speed || 45; g.x += dx / d * v * dt; g.y += dy / d * v * dt; }
       g.dir = Math.atan2(dy, dx) + Math.sin(elapsed * 1.7 + g.tx) * 0.5;
     }
+    if (rides.length && elapsed >= rideCheck) { rideCheck = elapsed + 0.25; rideCries(); }
 
     // Light hurts: slow shrink in sunlight, fast in a beam.
     const beamed = inBeam(player.x, player.y);

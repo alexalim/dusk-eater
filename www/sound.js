@@ -198,6 +198,9 @@
     rain(dur) { sample('rain', { vol: 0.5, loopFor: dur }); }, // a shower for its length
     wind(dur) { sample('wind', { vol: 0.5, loopFor: dur }); }, // a cloud front rolling in
     parade() { sample('parade'); }, // a little march
+    // Riders screaming as the body passes a ride (tester: "꺄아아악~"): the high voice, raised and stacked a beat apart
+    // like a car full of people; `n` voices (a coaster screams longest, the wheel only gasps).
+    scream(n = 3) { for (let i = 0; i < n; i++) sample('eat_person_high', { vol: 0.3, rate: R(1.25, 1.45), at: i * 0.11 }); },
     combo(n) { sample('combo', { vol: 0.5, rate: semis(Math.min(12, n)) }); }, // each link a step higher
     win() { sample('win'); say('hehe', { at: 0.6 }); },
     lose() { sample('lose'); say('hing', { at: 0.55 }); },
