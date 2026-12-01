@@ -58,7 +58,7 @@
       ground: ['#f3dcb0', '#f4e6c8', '#efab78'], groundNight: '#2c2648',
       roofs: ['#ff9ec4', '#ffd25c', '#7fd1e8', '#b5e48c', '#c9a0ff'],
       parkChance: 0.3, splitChance: 0.7, height: [30, 80],
-      small: [['visitor', 250], ['balloon', 70], ['candy', 60], ['trash', 25], ['churro', 30], ['hotdog', 25], ['magician', 20]],
+      small: [['visitor', 250], ['balloon', 70], ['candy', 60], ['trash', 25], ['churro', 40], ['hotdog', 25], ['magician', 20], ['cottoncandy', 45], ['earband', 30], ['churrocart', 12], ['bumpercar', 15]],
       parkItems: [['carousel', 0.6, 'center'], ['balloon', 4], ['tree', 7], ['bench', 2]], carsPerRoad: 0,
       giants: [['wheel', 1], ['coaster', 1], ['swing', 1]], giantChance: 0.22, // a built lot now and then holds one big thing of the place instead
       towers: { n: 10, w: 18, h: [140, 200], color: '#ff7aa8', ride: 'drop' }, // drop towers
@@ -74,7 +74,7 @@
       ground: ['#eef3f8', '#f6f8fb', '#f1d9cf'], groundNight: '#2a3150',
       roofs: ['#f4f6fa', '#e9eef5', '#d9e2ec', '#c8763e'],
       parkChance: 0.22, splitChance: 0.4, height: [22, 70],
-      small: [['skier', 110], ['snowman', 50], ['sled', 45], ['pine', 45], ['snowboard', 20], ['igloo', 10], ['snowball', 25], ['mittens', 20], ['fox', 20]],
+      small: [['skier', 110], ['snowman', 50], ['sled', 45], ['pine', 45], ['snowboard', 20], ['snowball', 25], ['mittens', 20], ['fox', 20], ['cocoa', 25], ['firewood', 20]], // igloos live in the Arctic now
       parkItems: [['pine', 8], ['snowman', 2], ['sled', 2]], carsPerRoad: 2,
       giants: [['bigpine', 1]], giantChance: 0.22, // a built lot now and then holds one big thing of the place instead
       sunMax: 35 * Math.PI / 180,
@@ -105,7 +105,7 @@
       ground: ['#d9d4c8', '#e2ddd2', '#d7a27a'], groundNight: '#262640', lawn: '#7fbf6a',
       roofs: ['#9fb0c4', '#b4c2cf', '#8d9db0', '#c2b8a8'],
       parkChance: 0.35, splitChance: 0.5, height: [90, 200],
-      small: [['person', 125], ['parasol', 40], ['planter', 50], ['trash', 15], ['pigeon', 40], ['busker', 20], ['icecream', 25], ['cafetable', 20], ['lemonade', 20], ['sunhat', 20]],
+      small: [['person', 125], ['parasol', 40], ['planter', 50], ['trash', 15], ['pigeon', 40], ['busker', 20], ['icecream', 25], ['cafetable', 20], ['lemonade', 20], ['sunhat', 20], ['sprinkler', 20], ['gardener', 20], ['topiary', 25], ['bubbleman', 12], ['picnicmat', 20]],
       parkItems: [['fountain', 0.6, 'center'], ['parasol', 3], ['planter', 4], ['tree', 4], ['bench', 2], ['pigeon', 3]], carsPerRoad: 4,
       giants: [['bigparasol', 1]], giantChance: 0.22, // a built lot now and then holds one big thing of the place instead
       waterFrom: null, cranes: 0,
@@ -119,14 +119,17 @@
       sunMax: 45 * Math.PI / 180, // a low autumn sun: the houses are a quarter the height of a city block, so the day's shade would be all but gone
       theme: 'hanok',
       name: '한옥 마을',
-      desc: '낮은 기와집과 흙담 골목이에요. 담장 밑 그늘과 은행나무 아래가 쉼터고, 몸이 커지면 담장은 그냥 밀고 지나가요.',
+      desc: '조선 시대 기와집과 흙담 골목이에요. 담장 밑 그늘과 은행나무 아래가 쉼터고, 몸이 커지면 담장은 그냥 밀고 지나가요.',
       ground: ['#e6d6b8', '#ece2cc', '#e2ad7c'], groundNight: '#2a2740', lawn: '#d2bc92', // earthen courtyards, not lawns
       roofs: ['#5a5e6a', '#50545f', '#646876'], plainWalls: true, // charcoal tiles, light enough to show the ribs
       parkChance: 0.1, splitChance: 0.75, height: [24, 48],
       pavilion: { w: 42, h: 30 }, // a 정자 in every open lot (index.html buildWorld), so an open lot is not a sunny void
       streetTree: 'persimmon', streetAt: 2, streetEvery: 50, streetFill: 0.45, squareTrees: 'persimmon', // persimmon trees line the lanes and ring the square
-      small: [['hanbok', 150], ['jangdok', 100], ['persimmon', 50], ['magpie', 30], ['gat', 20], ['songpyeon', 25]],
-      parkItems: [['pagoda', 0.5], ['jangdok', 6], ['persimmon', 6]], carsPerRoad: 1,
+      // A Joseon village (tester: "고증"): villagers, 양반 and 머슴, a woman with a water jar, the 엿장수; a 가마 on the lanes,
+      // not a car; 장승 and 솟대 at the open lots, where a temple's stone pagoda only rarely stands.
+      small: [['hanbok', 130], ['yangban', 40], ['meosum', 40], ['anak', 30], ['yeotjang', 12], ['jangdok', 100], ['persimmon', 50],
+        ['magpie', 30], ['gat', 20], ['songpyeon', 25], ['memilmuk', 20], ['sotdae', 15]],
+      parkItems: [['jangseungpole', 0.6], ['sotdae', 1.5], ['pagoda', 0.2], ['jangdok', 6], ['persimmon', 6]], carsPerRoad: 1, vehicle: 'gama',
       giants: [['bigpersimmon', 1]], giantChance: 0.22, // a built lot now and then holds one big thing of the place instead
       waterFrom: null, cranes: 0,
       eat: [['hanbok', 10, 60], ['jangdok', 6, 40], ['persimmon', 2, 14]],
@@ -231,7 +234,9 @@
       ground: ['#ecd3a0', '#f2ddb2', '#eaa874'], groundNight: '#2c2742',
       roofs: ['#d9a86c', '#c9955a', '#e3bb84'], plainWalls: true,
       parkChance: 0.35, splitChance: 0.6, height: [26, 70],
-      small: [['traveler', 130], ['pot', 70], ['camel', 50], ['palm', 95], ['cactus', 40], ['carpet', 20], ['scorpion', 20], ['magiclamp', 15]],
+      // a Saharan / Arabian oasis (tester: "고증"): date palms, spices, a well; the cactus is American, so only a stray one is left
+      small: [['traveler', 130], ['pot', 70], ['camel', 50], ['palm', 95], ['cactus', 4], ['carpet', 20], ['scorpion', 20], ['magiclamp', 15],
+        ['dates', 30], ['spicesack', 20], ['oasiswell', 8], ['fennec', 20], ['falcon', 12], ['brasslamp', 15], ['tagine', 15]],
       parkItems: [['tent', 0.6, 'center'], ['palm', 9], ['tent', 1], ['camel', 1]], carsPerRoad: 1,
       giants: [['bigtent', 1], ['bigpalm', 1]], giantChance: 0.22, // a built lot now and then holds one big thing of the place instead
       sunMax: 80 * Math.PI / 180,
@@ -274,8 +279,9 @@
       desc: '커다란 수조와 펭귄 마당이 있는 수족관이에요. 물빛이 바닥까지 어른거려요.',
       ground: ['#bfe6f0', '#d8f1f6', '#7fc4d8'], groundNight: '#16304a', roofs: ['#4fb0c6', '#7fd6e8', '#e6f8ff', '#3a8fb0'],
       parkChance: 0.3, splitChance: 0.5, height: [25, 80],
-      small: [['visitor', 160], ['penguin', 70], ['tank', 50], ['bench', 35], ['jellyfish', 60], ['turtle', 40], ['seal', 40], ['starfish', 30], ['clownfish', 30], ['diver', 20], ['seahorse', 25], ['coral', 20]],
-      parkItems: [['tank', 0.6, 'center'], ['penguin', 5], ['bench', 2]], carsPerRoad: 1, giants: [['bigtree', 1]], giantChance: 0.1,
+      small: [['visitor', 160], ['penguin', 70], ['tank', 50], ['bench', 35], ['jellyfish', 60], ['turtle', 40], ['seal', 40], ['starfish', 30], ['clownfish', 30], ['diver', 20], ['seahorse', 25], ['coral', 20],
+        ['beluga', 10], ['stingray', 20], ['otter', 20], ['aquakeeper', 15], ['touchpool', 8]],
+      parkItems: [['tank', 0.6, 'center'], ['penguin', 5], ['bench', 2], ['touchpool', 1]], carsPerRoad: 1, // no village tree indoors (tester: "고증")
       eat: [['visitor', 10, 70], ['penguin', 4, 26], ['tank', 2, 14]],
     }),
     onsen: more({
@@ -283,12 +289,12 @@
       desc: '나무집 사이로 김이 모락모락 올라와요. 노천탕마다 느긋한 손님이 앉아 있어요.',
       ground: ['#e6d8c8', '#f0e8dc', '#c8a888'], groundNight: '#2a2438', roofs: ['#6a4a3a', '#8a6a52', '#4a3a34', '#a88a6a'],
       parkChance: 0.3, splitChance: 0.55, height: [24, 70],
-      small: [['bather', 150], ['bucket', 75], ['jangdok', 60], ['pine', 70], ['monkey', 60], ['eggbasket', 50], ['geta', 60], ['milk', 30], ['stonelamp', 15], ['capybara', 25], ['raccoon', 20], ['pingpong', 10]],
+      small: [['bather', 150], ['bucket', 75], ['yukata', 60], ['pine', 70], ['monkey', 60], ['eggbasket', 50], ['geta', 60], ['milk', 30], ['stonelamp', 15], ['capybara', 25], ['raccoon', 20], ['pingpong', 10], ['ashiyu', 10], ['manju', 25]],
       parkItems: [['pine', 6], ['bucket', 3]], carsPerRoad: 1, giants: [['bigpine', 1]],
       // Hot springs (tester: "where steam rises there should be a spring, with people bathing in it"): a stone-ringed
       // pool in up to `n` open lots, `per` bathers sitting in each; the map's steam (RULES.onsen, mist) rises from them.
       springs: { n: 8, per: 4 },
-      eat: [['bather', 10, 60], ['bucket', 5, 36], ['jangdok', 3, 20]],
+      eat: [['bather', 10, 60], ['bucket', 5, 36], ['eggbasket', 3, 20]], // a Japanese onsen town: no Korean soy jars
     }),
     nightmarket: more({
       look: { wall: 'brick', roof: 'flat' }, theme: 'nightmarket', name: '야시장',
@@ -316,6 +322,39 @@
       small: [['kid', 180], ['ball', 90], ['slide', 50], ['balloon', 55], ['tree', 45], ['sandpail', 70], ['tricycle', 25], ['paperkite', 25], ['teddy', 30], ['skateboard', 20], ['hulahoop', 20]],
       parkItems: [['slide', 0.7, 'center'], ['tree', 5], ['bench', 2], ['ball', 3], ['seesaw', 1], ['junglegym', 0.5]], carsPerRoad: 2, giants: [['bigtree', 1]],
       eat: [['kid', 12, 80], ['ball', 5, 34], ['slide', 2, 12]],
+    }),
+    // The poles and the savanna (tester: "초원, 남극, 북극"), slipped into the ladder next to the maps they are like.
+    arctic: more({
+      look: { wall: 'planks', roof: 'gable', rise: 0.5, snow: true }, theme: 'arctic', name: '북극',
+      desc: '해가 지평선 가까이 낮게 떠서 그림자가 아주 길어요. 북극곰과 개썰매가 다니는 얼음 마을이에요.',
+      ground: ['#f2f7fb', '#fafcfe', '#cfe4f2'], groundNight: '#1c2848', roofs: ['#c84a3a', '#3a6a9a', '#f4f6fa', '#e8a03a'],
+      parkChance: 0.3, splitChance: 0.4, height: [20, 55], sunMax: 25 * Math.PI / 180, streetFill: 0,
+      small: [['parka', 120], ['husky', 60], ['iceblock', 70], ['igloo', 30], ['arcticfox', 35], ['snowowl', 25], ['harpseal', 35], ['walrus', 20],
+        ['polarbear', 15], ['kayak', 15], ['icefishing', 15]],
+      parkItems: [['igloo', 0.6, 'center'], ['iceblock', 4], ['husky', 2]], carsPerRoad: 2, vehicle: 'dogsled', giants: [['bigigloo', 1]],
+      eat: [['parka', 8, 50], ['husky', 3, 24], ['iceblock', 3, 22]],
+    }),
+    antarctic: more({
+      look: { wall: 'corrugated', roof: 'flat' }, theme: 'antarctic', name: '남극 기지',
+      desc: '빨간 연구동이 늘어선 남극 기지예요. 황제펭귄이 줄지어 지나가고, 해는 하루 종일 낮게 맴돌아요.',
+      ground: ['#eef4fa', '#f8fbfe', '#c4dcee'], groundNight: '#18243e', roofs: ['#d9472f', '#e8a03a', '#f4f6fa', '#4a6a8a'],
+      parkChance: 0.28, splitChance: 0.45, height: [20, 60], sunMax: 22 * Math.PI / 180, streetFill: 0,
+      small: [['researcher', 120], ['emperor', 90], ['penguinchick', 45], ['supplybox', 60], ['skua', 25], ['leopardseal', 15], ['icecore', 15],
+        ['weatherballoon', 20], ['meteorite', 20], ['iceblock', 20]],
+      parkItems: [['supplybox', 4], ['emperor', 4], ['weatherballoon', 1]], carsPerRoad: 2, vehicle: 'snowcat', giants: [['bigsupply', 1]], // a stack of station supplies (bigbox is the harbor's)
+      eat: [['researcher', 8, 50], ['emperor', 5, 34], ['supplybox', 3, 22]],
+    }),
+    savanna: more({
+      look: { wall: 'adobe', roof: 'hip' }, theme: 'savanna', name: '사바나 초원',
+      desc: '끝없는 풀밭에 우산 모양 아카시아가 드문드문 서 있어요. 기린과 얼룩말이 그 그늘에서 쉬어요.',
+      ground: ['#e8d088', '#f0dca0', '#d8a868'], groundNight: '#2c2a40', roofs: ['#c9a05a', '#b8904a', '#d8b070'], plainWalls: true,
+      street: { road: '#c9a070', curb: '#b89060' },
+      parkChance: 0.45, splitChance: 0.6, height: [18, 45], streetTree: 'acacia', streetFill: 0.25,
+      small: [['ranger', 120], ['zebra', 60], ['giraffe', 30], ['elephant', 15], ['lion', 20], ['meerkat', 45], ['wildebeest', 50], ['ostrich', 30],
+        ['acacia', 50], ['baobab', 10], ['termite', 20]],
+      parkItems: [['acacia', 0.6, 'center'], ['acacia', 4], ['zebra', 3], ['meerkat', 3]], carsPerRoad: 1, vehicle: 'safarijeep',
+      giants: [['bigacacia', 1]],
+      eat: [['ranger', 8, 50], ['zebra', 4, 30], ['acacia', 2, 14]],
     }),
   });
 
@@ -359,7 +398,7 @@
   }
   const activeEvents = date => EVENTS.filter(ev => eventActive(ev, date));
 
-  const COUNT = 210; // 21 regions of ten
+  // COUNT: every region of ten (defined below REGIONS)
   const CURVE = 150; // the difficulty curve tops out at level 150 (the first fifteen maps): later levels hold that
   // The ladder is six regions of 25 levels, easiest map first. `score` is the first-star target at
   // the region's first and last level (tuned with the novice/full bots).
@@ -371,6 +410,8 @@
     { theme: 'hanok', score: [700, 1000] },
     { theme: 'campus', score: [1300, 2300] },
     { theme: 'snow', score: [2000, 4900] },
+    { theme: 'arctic', score: [1500, 3500], key: 'AR' }, // the poles and the savanna came later and sit where they belong
+    { theme: 'antarctic', score: [1500, 3500], key: 'AN' }, // (tester: "초원, 남극, 북극"); `key` gives their levels ids of their own
     { theme: 'market', score: [700, 1000] },
     { theme: 'crossing', score: [2000, 5000] },
     { theme: 'stadium', score: [500, 800] },
@@ -379,6 +420,7 @@
     { theme: 'park', score: [900, 2200] },
     { theme: 'beach', score: [1200, 3000] },
     { theme: 'desert', score: [1100, 1800] },
+    { theme: 'savanna', score: [1100, 2000], key: 'SV' },
     { theme: 'farm', score: [800, 1300] },
     { theme: 'playground', score: [900, 1800] },
     { theme: 'aquarium', score: [1000, 2000] },
@@ -387,6 +429,14 @@
     { theme: 'airport', score: [800, 1500] },
     { theme: 'space', score: [1000, 2200] },
   ];
+  const COUNT = 240; // 24 regions of ten
+  // Level ids stay what they were when a region is slipped in between (saved stars and best scores are kept by id): the
+  // first 21 regions keep L1..L210 in their old order, an added region's levels are its `key` and number (AR1..AR10).
+  const levelId = n => {
+    const r = regionOf(n), reg = REGIONS[r], local = (n - 1) % REGION_SIZE;
+    if (reg.key) return reg.key + (local + 1);
+    return 'L' + (REGIONS.slice(0, r).filter(x => !x.key).length * REGION_SIZE + local + 1);
+  };
   const EVENT_SCORE = { xmas: [700, 16000] }; // events borrow a ladder level's difficulty instead
   // A map's own rule: something about its shade that only this map does, on every level of it (index.html ruleStart).
   // The twists below are the same on every map; this is what tells the maps apart in play, not only in looks.
@@ -419,6 +469,9 @@
     nightmarket: { kind: 'awning', icon: 'lantern', name: '천막과 연등', text: '가게 천막이 펼쳐졌다 접혔다 해요. 연등 아래 천막 그늘로 옮겨 다녀요!' },
     airport: { kind: 'caravan', icon: 'plane', sky: true, v: 70, name: '비행기 그림자', text: '비행기가 줄지어 낮게 날아가요. 빠르게 지나가는 그림자를 놓치지 말아요!' },
     space: { kind: 'kite', icon: 'ufo', sky: true, name: '떠도는 위성', text: '위성이 8자를 그리며 정거장 위를 돌아요. 위성 그림자를 따라 움직여요!' },
+    arctic: { kind: 'blizzard', name: '눈폭풍', text: '가끔 눈폭풍이 몰아쳐 해를 가려요. 그동안은 어디든 갈 수 있어요!' },
+    antarctic: { kind: 'caravan', icon: 'penguin', name: '펭귄 행렬', text: '황제펭귄 무리가 줄지어 얼음판을 건너가요. 펭귄 그림자를 따라 걸어요!' },
+    savanna: { kind: 'blimp', icon: 'hotair', sky: true, name: '사파리 열기구', text: '커다란 열기구가 초원 위를 천천히 떠다녀요. 열기구 그림자는 넓고 느긋해요!' },
     harbor: { kind: 'beam', name: '등대와 크레인', text: '크레인의 긴 그림자가 다리가 되고, 등대 불빛은 밤에도 돌아요. 불빛을 피해 그림자를 건너요!' },
   };
   // Stage specials (Katamari-style): the 3rd, 6th and 9th level of every region, which have no twist, each change
@@ -454,8 +507,8 @@
   const BOSSES = {
     town: { id: 'keeper', name: '거대 등불지기', color: '#5a2a6e', text: '거대 등불지기가 큰 불빛을 비추며 돌아다녀요. 충분히 커진 뒤 그늘에서 삼켜요!', tip: '불빛이 아주 넓으니 뒤나 옆으로 다가가요.' },
     city: { id: 'robot', name: '네온 로봇', color: '#3a4a6a', text: '빌딩숲을 순찰하는 네온 로봇이에요. 전조등이 닿는 곳은 전부 밝아요.', tip: '로봇은 느리지만 전조등이 넓어요. 등 뒤로 돌아가요.' },
-    oasis: { id: 'genie', name: '램프의 지니', color: '#3fb3e0', text: '램프에서 나온 지니가 빛을 뿌리며 떠다녀요. 커지면 지니도 꿀꺽!', tip: '지니의 빛은 앞쪽으로만 뻗어요. 옆에서 다가가요.' },
-    hanok: { id: 'dokkaebi', name: '도깨비', color: '#c0392b', text: '방망이를 든 도깨비가 마을을 돌아다녀요. 도깨비불이 비추는 곳은 그늘이 아니에요!', tip: '도깨비불은 앞을 비춰요. 담장 뒤에 숨었다가 뒤에서 덮쳐요.' },
+    oasis: { id: 'gardenking', name: '정원 거인', color: '#7a9a4a', text: '밀짚모자를 쓴 거대 정원사가 큰 물뿌리개를 들고 정원을 돌봐요. 물안개에 비친 빛이 닿는 곳은 그늘이 아니에요!', tip: '정원사는 앞쪽 꽃밭만 봐요. 토피어리 그늘로 돌아서 뒤로 가요.' },
+    hanok: { id: 'dokkaebi', name: '도깨비', color: '#8a8270', text: '방망이를 든 도깨비가 "금 나와라 뚝딱!" 하며 마을을 돌아다녀요. 푸른 도깨비불이 비추는 곳은 그늘이 아니에요!', tip: '도깨비는 메밀묵을 좋아해요. 담장 뒤에 숨었다가 뒤에서 덮쳐요.' },
     campus: { id: 'tiger', name: '호랑이 선생님', color: '#f39c3a', text: '손전등을 든 호랑이 선생님이 캠퍼스를 순찰해요. 걸리면 혼나요!', tip: '손전등은 앞만 비춰요. 건물 그늘로 돌아서 뒤에서 다가가요.' },
     snow: { id: 'snowman', name: '무서운 눈사람', color: '#f4f7fb', text: '눈이 빨갛게 빛나는 거대 눈사람이 마을을 어슬렁거려요. 커진 뒤 그늘에서 삼켜요!', tip: '빨간 눈빛이 닿는 곳은 피해요. 긴 겨울 그림자를 타고 옆으로 가요.' },
     market: { id: 'jangseung', name: '장승 거인', color: '#8b5a2b', text: '장터 입구의 장승이 살아나 눈에서 빛을 뿜어요. 충분히 커지면 삼킬 수 있어요.', tip: '장승은 느려요. 눈빛이 돌아간 틈에 뒤로 가요.' },
@@ -465,9 +518,12 @@
     construction: { id: 'crane', name: '크레인 로봇', color: '#f1c40f', text: '공사장 크레인이 로봇이 되어 경광등을 번쩍여요. 커진 뒤 그늘에서 삼켜요!', tip: '경광등은 앞을 비춰요. 컨테이너 그늘에서 기다렸다가 뒤를 노려요.' },
     park: { id: 'clown', name: '풍선 광대', color: '#fff6f0', text: '풍선을 든 거대 광대가 손전등을 흔들며 돌아다녀요. 웃는 얼굴에 속지 마요!', tip: '광대의 불빛은 앞만 비춰요. 놀이기구 그늘로 돌아가요.' },
     beach: { id: 'crab', name: '거대 게', color: '#ff6a3d', text: '모래 속에서 나온 거대 게가 눈에서 빛을 뿜어요. 옆걸음이지만 빛은 넓어요.', tip: '게의 눈빛은 앞쪽이에요. 파라솔 그늘로 돌아서 뒤로 가요.' },
-    desert: { id: 'mummy', name: '사막 미라', color: '#e8dcc0', text: '횃불을 든 미라가 사막을 어슬렁거려요. 횃불 빛이 닿는 곳은 그늘이 아니에요.', tip: '미라는 느려요. 횃불이 비추지 않는 뒤쪽으로 다가가요.' },
+    desert: { id: 'mummy', name: '사막 미라', color: '#e8dcc0', text: '피라미드에서 나온 미라가 횃불을 들고 사막을 어슬렁거려요. 횃불 빛이 닿는 곳은 그늘이 아니에요.', tip: '미라는 느려요. 횃불이 비추지 않는 뒤쪽으로 다가가요.' },
     // the six later maps: each its own figure by name and color; they are drawn as the keeper (render3d has no model of their own yet)
     playground: { id: 'captain', name: '골목대장', color: '#5a8ad8', text: '놀이터를 주름잡는 골목대장이 손전등을 들고 돌아다녀요. 충분히 커진 뒤 그늘에서 삼켜요!', tip: '골목대장은 미끄럼틀 근처를 맴돌아요. 나무 그늘에서 뒤를 노려요.' },
+    arctic: { id: 'polarking', name: '거대 북극곰', color: '#f4f1ea', text: '머리에 등불을 단 거대 북극곰이 얼음 마을을 어슬렁거려요. 등불이 비추는 곳은 그늘이 아니에요!', tip: '북극곰은 앞만 비춰요. 이글루 그늘에 숨었다가 뒤로 돌아가요.' },
+    antarctic: { id: 'emperorking', name: '거대 황제펭귄', color: '#26262e', text: '헤드랜턴을 쓴 거대 황제펭귄이 뒤뚱뒤뚱 기지를 순찰해요. 랜턴 빛이 닿는 곳은 피해요!', tip: '펭귄은 느려요. 보급 상자 그늘에서 기다렸다가 뒤를 노려요.' },
+    savanna: { id: 'bigtusk', name: '대장 코끼리', color: '#8a8a92', text: '코에 등불을 감아 든 대장 코끼리가 초원을 걸어 다녀요. 등불 빛이 닿는 곳은 그늘이 아니에요!', tip: '코끼리는 코 앞쪽만 비춰요. 아카시아 그늘로 돌아서 옆으로 가요.' },
     aquarium: { id: 'squid', name: '대왕 오징어', color: '#d8647a', text: '수조에서 나온 대왕 오징어가 빛을 내며 떠다녀요. 커지면 오징어도 꿀꺽!', tip: '오징어의 빛은 앞쪽으로 뻗어요. 고래 그림자에 숨어 다가가요.' },
     onsen: { id: 'tanuki', name: '온천 너구리', color: '#8a6a4a', text: '등불을 든 너구리가 온천 골목을 순찰해요. 충분히 커진 뒤 그늘에서 삼켜요!', tip: '김이 짙게 피어오를 때가 다가갈 기회예요.' },
     nightmarket: { id: 'hawker', name: '야시장 대장', color: '#b83a2a', text: '야시장 대장이 커다란 등불을 들고 가게를 돌아요. 커진 뒤 그늘에서 삼켜요!', tip: '펼쳐진 천막 아래로 옮겨 다니며 뒤를 잡아요.' },
@@ -532,7 +588,7 @@
       goals[2] = { kind: 'size', n: Math.max(5, sizeFor(score * STAR3)) };
     }
     return Object.assign({}, t, {
-      id: 'L' + n, n, name: `${n}. ${t.name}`, goals, guards, twist, boss, hard, special, rule: RULES[t.theme] || null,
+      id: levelId(n), n, name: `${n}. ${t.name}`, goals, guards, twist, boss, hard, special, rule: RULES[t.theme] || null,
       sunDrain: lerp(0.4, 1.6, ramp), beamDrain: lerp(3, 7, ramp),
       lighthouse: t.theme === 'harbor' ? { x: 0.5, y: 0.87, range: lerp(380, 560, ramp), half: 0.16, speed: lerp(0.35, 0.55, ramp) } : null,
     });
@@ -543,12 +599,16 @@
     person: ['사람', '명'], cat: ['고양이', '마리'], tree: ['나무', '그루'], car: ['자동차', '대'],
     astronaut: ['우주인', '명'], rocket: ['로켓', '대'], tank: ['수조', '개'], penguin: ['펭귄', '마리'], bather: ['온천 손님', '명'], bucket: ['나무통', '개'],
     lantern: ['연등', '개'], suitcase: ['여행 가방', '개'], pilot: ['조종사', '명'], kid: ['아이', '명'], slide: ['미끄럼틀', '개'],
-    satellite: ['인공위성', '개'], alien: ['외계인', '명'], moonrock: ['월석', '개'], jellyfish: ['해파리', '마리'], turtle: ['바다거북', '마리'], seal: ['물범', '마리'],
+    satellite: ['인공위성', '개'], alien: ['외계인', '명'], moonrock: ['월석', '개'], jellyfish: ['보름달물해파리', '마리'], turtle: ['바다거북', '마리'], seal: ['물범', '마리'],
     monkey: ['온천 원숭이', '마리'], eggbasket: ['온천 달걀', '바구니'], geta: ['나막신', '켤레'], skewer: ['떡꼬치', '개'], fishbread: ['붕어빵', '개'], hotteok: ['호떡', '개'],
     passenger: ['승객', '명'], bagcart: ['수하물 카트', '대'], dutybag: ['면세 쇼핑백', '개'], seesaw: ['시소', '개'], sandpail: ['모래 양동이', '개'], junglegym: ['정글짐', '개'],
     mailbox: ['우체통', '개'], kickboard: ['전동 킥보드', '대'], pigeon: ['비둘기', '마리'], books: ['책 더미', '개'], professor: ['교수님', '명'],
     stroller: ['유모차', '대'], dog: ['산책하는 강아지', '마리'], hydrant: ['소화전', '개'], mascot: ['마스코트', '명'], drum: ['응원 북', '개'],
     wheelbarrow: ['외바퀴 수레', '대'], tteokbokki: ['떡볶이', '접시'],
+    parka: ['북극 탐험가', '명'], husky: ['허스키', '마리'], iceblock: ['얼음 덩어리', '개'], arcticfox: ['북극여우', '마리'], snowowl: ['흰올빼미', '마리'], harpseal: ['아기 하프물범', '마리'], walrus: ['바다코끼리', '마리'], polarbear: ['북극곰', '마리'], kayak: ['카약', '척'], icefishing: ['얼음낚시 구멍', '개'], dogsled: ['개썰매', '대'], researcher: ['월동대원', '명'], emperor: ['황제펭귄', '마리'], penguinchick: ['아기 펭귄', '마리'], supplybox: ['보급 상자', '개'], skua: ['도둑갈매기', '마리'], leopardseal: ['얼룩무늬물범', '마리'], icecore: ['얼음 시추기', '대'], weatherballoon: ['기상 관측 풍선', '개'], meteorite: ['운석', '개'], snowcat: ['설상차', '대'], ranger: ['사파리 가이드', '명'], zebra: ['얼룩말', '마리'], giraffe: ['기린', '마리'], elephant: ['코끼리', '마리'], lion: ['사자', '마리'], meerkat: ['미어캣', '마리'], wildebeest: ['누', '마리'], ostrich: ['타조', '마리'], acacia: ['아카시아', '그루'], baobab: ['바오밥나무', '그루'], termite: ['흰개미 둑', '개'], safarijeep: ['사파리 지프', '대'], cocoa: ['핫초코', '잔'], firewood: ['장작더미', '더미'],
+    sprinkler: ['스프링클러', '개'], gardener: ['정원사', '명'], topiary: ['토피어리', '개'], bubbleman: ['비눗방울 공연자', '명'], picnicmat: ['돗자리', '장'], dates: ['대추야자 바구니', '바구니'], spicesack: ['향신료 자루', '자루'], oasiswell: ['오아시스 우물', '개'], fennec: ['사막여우', '마리'], falcon: ['매', '마리'], brasslamp: ['모로코 등불', '개'], tagine: ['타진 냄비', '개'], beluga: ['벨루가', '마리'], stingray: ['가오리', '마리'], otter: ['해달', '마리'], aquakeeper: ['사육사', '명'], touchpool: ['터치풀', '개'], yukata: ['유카타 손님', '명'], ashiyu: ['족욕탕', '개'], manju: ['온천 만주', '상자'],
+    cottoncandy: ['솜사탕', '개'], churrocart: ['츄러스 수레', '대'], earband: ['동물 귀 머리띠', '개'], bumpercar: ['범퍼카', '대'],
+    yangban: ['양반', '명'], meosum: ['머슴', '명'], anak: ['물동이 인 아낙', '명'], yeotjang: ['엿장수', '명'], memilmuk: ['메밀묵', '모'], sotdae: ['솟대', '개'], jangseungpole: ['장승', '쌍'], gama: ['가마', '채'],
     briefcase: ['서류 가방', '개'], phonebooth: ['공중전화', '대'], busstop: ['버스 정류장', '개'], busker: ['거리 악사', '명'], icecream: ['아이스크림', '개'],
     cafetable: ['카페 테이블', '개'], magpie: ['까치', '마리'], backpack: ['책가방', '개'], laptop: ['노트북', '대'], globe: ['지구본', '개'],
     snowboard: ['스노보드', '개'], igloo: ['이글루', '개'], snowball: ['눈덩이', '개'], cabbage: ['배추', '포기'], mackerel: ['고등어', '손'],
@@ -561,7 +621,7 @@
     toyplane: ['장난감 비행기', '대'], rover: ['탐사 로버', '대'], saucer: ['비행접시', '대'], spacefood: ['우주 식량', '봉지'], gingerbread: ['진저브레드 쿠키', '개'],
     candycane: ['지팡이 사탕', '개'],
     newspaper: ['신문 뭉치', '개'], shoppingbag: ['쇼핑백', '개'], lemonade: ['레몬에이드', '잔'], sunhat: ['밀짚모자', '개'], gat: ['갓', '개'],
-    songpyeon: ['송편', '접시'], graduate: ['졸업생', '명'], pizza: ['피자 박스', '판'], mittens: ['벙어리장갑', '켤레'], fox: ['북극여우', '마리'],
+    songpyeon: ['송편', '접시'], graduate: ['졸업생', '명'], pizza: ['피자 박스', '판'], mittens: ['벙어리장갑', '켤레'], fox: ['붉은여우', '마리'],
     radish: ['무', '개'], shopcart: ['장바구니 카트', '대'], jogger: ['조깅하는 사람', '명'], manhole: ['맨홀 뚜껑', '개'], referee: ['심판', '명'],
     megaphone: ['메가폰', '개'], ladder: ['사다리', '개'], cementbag: ['시멘트 포대', '개'], hotdog: ['핫도그', '개'], magician: ['마술사', '명'],
     fishnet: ['그물', '개'], sailor: ['선원', '명'], scorpion: ['전갈', '마리'], magiclamp: ['요술 램프', '개'], duck: ['오리', '마리'],
@@ -570,10 +630,10 @@
     backpacker: ['배낭여행객', '명'], spaceflag: ['깃발', '개'], spacebot: ['꼬마 로봇', '대'], elf: ['꼬마 요정', '명'], wreath: ['리스', '개'],
     worker: ['일꾼', '명'], crate: ['상자', '개'], container: ['컨테이너', '개'], gull: ['갈매기', '마리'],
     officer: ['직장인', '명'], vending: ['자판기', '대'], taxi: ['택시', '대'],
-    visitor: ['관람객', '명'], balloon: ['풍선', '개'], candy: ['솜사탕 가판', '개'],
+    visitor: ['관람객', '명'], balloon: ['풍선', '개'], candy: ['솜사탕 수레', '개'],
     skier: ['스키어', '명'], snowman: ['눈사람', '개'], sled: ['썰매', '개'], pine: ['전나무', '그루'],
     chicken: ['닭', '마리'], sheep: ['양', '마리'], cow: ['소', '마리'],
-    parasol: ['파라솔', '개'], planter: ['화분', '개'], hanbok: ['한복 관광객', '명'], jangdok: ['장독', '개'],
+    parasol: ['파라솔', '개'], planter: ['화분', '개'], hanbok: ['마을 사람', '명'], jangdok: ['장독', '개'],
     persimmon: ['감나무', '그루'], student: ['학생', '명'], bicycle: ['자전거', '대'], bench: ['벤치', '개'],
     grandma: ['장보는 할머니', '명'], fruit: ['과일 상자', '개'], stall: ['노점', '개'], commuter: ['행인', '명'],
     umbrella: ['우산 쓴 사람', '명'], fan: ['응원하는 팬', '명'], ball: ['공', '개'],
@@ -583,7 +643,7 @@
     shell: ['조개', '개'], crab: ['꽃게', '마리'], fish: ['물고기', '마리'], jelly: ['해파리', '마리'], octopus: ['문어', '마리'],
     dolphin: ['돌고래', '마리'], shark: ['상어', '마리'],
     bigtree: ['동네 큰 나무', '그루'], bigbox: ['컨테이너 탑', '개'], bigpine: ['거대 전나무', '그루'], bighay: ['큰 건초더미', '개'],
-    bigparasol: ['대형 파라솔', '개'], bigpersimmon: ['큰 감나무', '그루'], bigstall: ['대형 천막 노점', '개'], bigpalm: ['대형 야자수', '그루'],
+    bigparasol: ['대형 파라솔', '개'], bigpersimmon: ['큰 감나무', '그루'], bigstall: ['대형 천막 노점', '개'], bigacacia: ['큰 아카시아', '그루'], bigsupply: ['보급품 더미', '더미'], bigigloo: ['큰 이글루', '채'], bigpalm: ['대형 야자수', '그루'],
     bigtent: ['대형 텐트', '개'], biggift: ['거대 선물 상자', '개'], wheel: ['관람차', '대'], coaster: ['롤러코스터', '대'], swing: ['회전그네', '대'],
     guard: ['경비원', '명'], boss: ['보스', '명'], // a level's boss goal carries its own `name` (BOSSES)
   };

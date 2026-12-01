@@ -262,7 +262,8 @@
   }
 
   function isUnlocked(stageIds, index, bestStars) {
-    return index === 0 || (bestStars[stageIds[index - 1]] || 0) >= 1;
+    // or a level already played: a region slipped in before it never locks what was reached (stages.js levelId)
+    return index === 0 || (bestStars[stageIds[index - 1]] || 0) >= 1 || (bestStars[stageIds[index]] || 0) >= 1;
   }
 
   const api = {

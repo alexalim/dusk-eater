@@ -490,7 +490,7 @@
   .node { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     border: 0; padding: 0; font: inherit; cursor: pointer; color: #2a1a05; background: var(--node); }
   .node.harbor { background: #8fc3e0; }
-  .node.space { background: #9fb0d8; } .node.aquarium { background: #7fd6e8; } .node.onsen { background: #c8a888; } .node.nightmarket { background: #e8a03a; } .node.airport { background: #c8d0dc; } .node.playground { background: #ffd25c; }
+  .node.space { background: #9fb0d8; } .node.arctic { background: #bcd8ec; } .node.antarctic { background: #a8c4dc; } .node.savanna { background: #e0c070; } .node.aquarium { background: #7fd6e8; } .node.onsen { background: #c8a888; } .node.nightmarket { background: #e8a03a; } .node.airport { background: #c8d0dc; } .node.playground { background: #ffd25c; }
   .node.city { background: #a9b8d6; } .node.park { background: #ff9ec4; } .node.snow { background: #e3eef9; } .node.farm { background: #b6d98a; }
   .node .num { font-size: 18px; font-weight: 900; line-height: 1; }
   .node .stars { font-size: 10px; letter-spacing: 0; color: #2a1a05; }
@@ -1125,7 +1125,7 @@
     helmet:    { r: 3,  color: '#f2c14e', colors: ['#f2c14e', '#f4f1ea', '#e5533d'] },
     bricks:    { r: 4,  color: '#c8664a' },
     toolbox:   { r: 3,  color: '#d9342b' },
-    churro:    { r: 3,  color: '#c98a3a' },
+    churro:    { r: 4,  color: '#c98a3a' },
     anchor:    { r: 4,  color: '#4a5260' },
     cactus:    { r: 4,  color: '#4f9b4f' },
     carpet:    { r: 5,  color: '#b8324a' },
@@ -1156,11 +1156,78 @@
     lemonade:  { r: 3,  color: '#ffe66b' },
     sunhat:    { r: 3,  color: '#e8c87a' },
     gat:       { r: 3,  color: '#22222a' },
+    parka: { r: 5,  color: '#c84a3a', colors: ['#c84a3a', '#2f6fb0', '#f2a03a', '#3f8f4f'] },
+    husky: { r: 5,  color: '#6a7280' },
+    iceblock: { r: 6,  color: '#bfe2f2' },
+    arcticfox: { r: 4,  color: '#f4f6fa' },
+    snowowl: { r: 4,  color: '#f8f8f4' },
+    harpseal: { r: 5,  color: '#fbfbf6' },
+    walrus: { r: 10, color: '#a0765a' },
+    polarbear: { r: 12, color: '#f6f2e6' },
+    kayak: { r: 9,  color: '#d9472f', colors: ['#d9472f', '#f2c14e', '#2f6fb0'] },
+    icefishing: { r: 6,  color: '#cfe4f2' },
+    dogsled: { r: 14, color: '#8a5a3a' },
+    researcher: { r: 5,  color: '#d9472f', colors: ['#d9472f', '#e8a03a'] },
+    emperor: { r: 5,  color: '#26262e' },
+    penguinchick: { r: 3,  color: '#b8bcc4' },
+    supplybox: { r: 6,  color: '#e8a03a', colors: ['#e8a03a', '#d9472f', '#3f8f4f'] },
+    skua: { r: 4,  color: '#7a6a5a' },
+    leopardseal: { r: 10, color: '#9aa2ac' },
+    icecore: { r: 8,  color: '#bfe2f2' },
+    weatherballoon: { r: 6,  color: '#f4f6fa' },
+    meteorite: { r: 5,  color: '#4a3e3a' },
+    snowcat: { r: 14, color: '#d9472f' },
+    ranger: { r: 5,  color: '#a8a070', colors: ['#a8a070', '#c9b080', '#8a9a6a'] },
+    zebra: { r: 8,  color: '#f4f1ea' },
+    giraffe: { r: 12, color: '#e8b860' },
+    elephant: { r: 16, color: '#8a8a92' },
+    lion: { r: 8,  color: '#e0aa5a' },
+    meerkat: { r: 3,  color: '#c9a070' },
+    wildebeest: { r: 8,  color: '#6a6a72' },
+    ostrich: { r: 6,  color: '#3a3238' },
+    acacia: { r: 12, color: '#6f9a3a' },
+    baobab: { r: 14, color: '#6f9a3a' },
+    termite: { r: 7,  color: '#b8724a' },
+    safarijeep: { r: 14, color: '#c9b080' },
+    cocoa: { r: 3,  color: '#d9472f', colors: ['#d9472f', '#f4f1ea', '#2f6fb0'] },
+    firewood: { r: 6,  color: '#8a5a3a' },
+    sprinkler: { r: 3,  color: '#bfe8ff' },
+    gardener: { r: 5,  color: '#8fb86a', colors: ['#8fb86a', '#c9a86a'] },
+    topiary: { r: 7,  color: '#4f9a4a' },
+    bubbleman: { r: 5,  color: '#ff9ec4', colors: ['#ff9ec4', '#5bc0eb', '#ffd25c'] },
+    picnicmat: { r: 7,  color: '#5bc0eb', colors: ['#5bc0eb', '#ff8fb1', '#9bc53d'] },
+    dates: { r: 4,  color: '#7a3e1e' },
+    spicesack: { r: 5,  color: '#e2674f' },
+    oasiswell: { r: 10, color: '#d9c09a' },
+    fennec: { r: 4,  color: '#e8cf9a' },
+    falcon: { r: 4,  color: '#8a6a4a' },
+    brasslamp: { r: 5,  color: '#c9a03a' },
+    tagine: { r: 4,  color: '#c8643a' },
+    beluga: { r: 10, color: '#eef3f6' },
+    stingray: { r: 7,  color: '#7a8a9a' },
+    otter: { r: 5,  color: '#7a5a3a' },
+    aquakeeper: { r: 5,  color: '#2f6fb0', colors: ['#2f6fb0', '#3f9b8a'] },
+    touchpool: { r: 12, color: '#d9e2e8' },
+    yukata: { r: 5,  color: '#e8eef6', colors: ['#e8eef6', '#f6e8ee', '#e8f4e8'] },
+    ashiyu: { r: 10, color: '#8a6a4a' },
+    manju: { r: 4,  color: '#a0663a' },
+    cottoncandy: { r: 4,  color: '#ffb3d1', colors: ['#ffb3d1', '#bfe8ff', '#e8c8ff'] },
+    churrocart: { r: 9,  color: '#ff7aa8', colors: ['#ff7aa8', '#5bc0eb', '#9bc53d'] },
+    earband: { r: 3,  color: '#ff8fb1', colors: ['#ff8fb1', '#26262e', '#f4f1ea', '#c98a3a'] },
+    bumpercar: { r: 8,  color: '#ff5d73', colors: ['#ff5d73', '#5bc0eb', '#ffd25c', '#9bc53d'] },
+    yangban: { r: 5,  color: '#f1ede2', colors: ['#f1ede2', '#dfe8f0', '#e8e0f0'] },
+    meosum: { r: 5,  color: '#cbb994', colors: ['#cbb994', '#b8a57e', '#d8c9a4'] },
+    anak: { r: 5,  color: '#f4f1ea', colors: ['#f4f1ea', '#e8d9c0', '#f0d8d8'] },
+    yeotjang: { r: 5,  color: '#e8dcc0', colors: ['#e8dcc0', '#d8ccb0'] },
+    memilmuk: { r: 4,  color: '#8a7a6a' },
+    sotdae: { r: 6,  color: '#c9a070' },
+    jangseungpole: { r: 9,  color: '#9a6a3a' },
+    gama: { r: 10, color: '#8a3a2a' },
     songpyeon: { r: 4,  color: '#f4f1ea' },
     graduate:  { r: 5,  color: '#22222a' },
     pizza:     { r: 4,  color: '#e8c88a' },
     mittens:   { r: 3,  color: '#e5533d', colors: ['#e5533d', '#2f6fd6', '#3f9b4f'] },
-    fox:       { r: 4,  color: '#f4f6fa' },
+    fox:       { r: 4,  color: '#d9772f' }, // a red fox: the arctic one lives on the Arctic map (arcticfox)
     radish:    { r: 3,  color: '#f4f1ea' },
     shopcart:  { r: 4,  color: '#3f8fd6', colors: ['#3f8fd6', '#e5533d', '#8e5fbf'] },
     jogger:    { r: 5,  color: '#ff5d73', colors: ['#ff5d73', '#5bc0eb', '#9bc53d'] },
@@ -1246,6 +1313,9 @@
     bigpersimmon: { r: 32, color: '#3f7d3f', giant: true },
     bigstall:  { r: 30, color: '#e05a4f', colors: ['#e05a4f', '#3f8fd6', '#f2c14e'], giant: true },
     bigpalm:   { r: 34, color: '#3f8f4f', giant: true },
+    bigacacia: { r: 34, color: '#6f9a3a', giant: true },
+    bigigloo:  { r: 30, color: '#f4f8fc', giant: true },
+    bigsupply: { r: 30, color: '#e8a03a', giant: true },
     bigtent:   { r: 34, color: '#f4f1ea', colors: ['#f4f1ea', '#e05a4f'], giant: true },
     biggift:   { r: 26, color: '#d62c3a', colors: ['#d62c3a', '#2f9e5a', '#3a6fd6'], giant: true },
     wheel:     { r: 34, color: '#ff7aa8', giant: true },
@@ -1264,6 +1334,9 @@
     parasol:   { discs: [[1.7, 1.1], [2.1, 0.05]] },
     tent:      { discs: [[0, 1.1], [1.3, 0.05]] },
     haystack:  { discs: [[0, 1.0], [1.1, 1.02], [1.5, 0.05]] },
+    acacia:    { discs: [[2.2, 1.4], [2.55, 1.2]] }, // a flat umbrella crown high up
+    igloo:     { discs: [[0, 1.0], [0.4, 0.92], [0.7, 0.5], [0.8, 0.05]] }, // the dome
+    supplybox: { box: [0.9, 1.2, 0.9] },
     stall:     { box: [1.45, 1.8, 1.3] },
     container: { box: [1.24, 2.64, 1.24] },
     biggift:   { box: [1.26, 1.46, 1.46] },
@@ -1272,7 +1345,7 @@
     swing:     { discs: [[2.0, 1.4], [2.6, 0.05]] }, // the canopy
   };
   Object.assign(SHADE, { bigtree: SHADE.tree, bigpine: SHADE.pine, bighay: SHADE.haystack, bigparasol: SHADE.parasol, bigpersimmon: SHADE.persimmon,
-    bigstall: SHADE.stall, bigpalm: SHADE.palm, bigtent: SHADE.tent, bigbox: SHADE.container });
+    bigstall: SHADE.stall, bigpalm: SHADE.palm, bigtent: SHADE.tent, bigbox: SHADE.container, bigacacia: SHADE.acacia, bigigloo: SHADE.igloo, bigsupply: SHADE.supplybox });
   const CAR_COLORS = ['#e2574c', '#f2c14e', '#4fb0c6', '#f4f1ea', '#7b68ee'];
   const CONTAINER_COLORS = ['#4f86c6', '#d9534f', '#5cb85c', '#f0ad4e', '#8e6fc1'];
 
@@ -1569,7 +1642,22 @@
   const BOSS_END_S = 1.6;
   // Mid-run event (core EVENTS): what is on, when it ends, when this run's one event is due, and the pools it uses
   let mapEvent = null, eventDone = false, eventFrac = 0.5, runners = [], paradePool = [], guardPool = [];
-  const PEOPLE = new Set(['person', 'worker', 'officer', 'visitor', 'skier', 'hanbok', 'student', 'grandma', 'commuter', 'umbrella', 'fan', 'sunbather', 'traveler', 'caroler', 'surfer', 'professor', 'mascot', 'busker', 'courier', 'cheerleader', 'diver', 'attendant', 'graduate', 'jogger', 'referee', 'magician', 'sailor', 'backpacker', 'elf']);
+  // Rides scream (tester: "놀이기구 바로 옆을 지나가면 꺄아아악~"): passing close to a ride, its riders cry out, a word
+  // and a stacked voice (Sound.sfx.scream). [word, voices]; each ride rests RIDE_REST s before it cries again.
+  const RIDE_CRY = { coaster: ['꺄아아아악~!', 4], drop: ['꺄아아악~!', 4], swing: ['우와아아~!', 3], carousel: ['꺄르르~', 2], wheel: ['와, 높다!', 1] };
+  const RIDE_REST = 7;
+  let rides = [], rideCheck = 0;
+  function rideCries() {
+    for (const o of rides) {
+      if (o.state !== 0 || elapsed < (o.cryAt || -99) + RIDE_REST) continue;
+      const c = o.type === 'building' ? centerOf(o) : o, r = o.type === 'building' ? Math.hypot(o.w, o.d) / 2 : o.r;
+      if (Math.hypot(c.x - player.x, c.y - player.y) > r * 1.2 + player.r) continue;
+      const [word, n] = RIDE_CRY[o.ride || o.type];
+      o.cryAt = elapsed; yum(word, true); Sound.sfx.scream(n);
+      return; // one ride at a time
+    }
+  }
+  const PEOPLE = new Set(['person', 'worker', 'officer', 'visitor', 'skier', 'hanbok', 'student', 'grandma', 'commuter', 'umbrella', 'fan', 'sunbather', 'traveler', 'caroler', 'surfer', 'professor', 'mascot', 'busker', 'courier', 'cheerleader', 'diver', 'attendant', 'graduate', 'jogger', 'referee', 'magician', 'sailor', 'backpacker', 'elf', 'yangban', 'meosum', 'anak', 'yeotjang', 'gardener', 'bubbleman', 'aquakeeper', 'yukata', 'parka', 'researcher', 'ranger']);
   // Light shards (core SHARD): the pickups on the map and the three timed effects they give
   let shards = [], nextShard = 0, lastShardKind = null, fastUntil = 0, bubbleUntil = 0, magnetUntil = 0, dashTick = 0;
   const bubbleR = () => player.r * 2.2 + 40; // the cloud shard's own shade around the body
@@ -1638,7 +1726,7 @@
   // flat tops at the same height and flicker (TestFlight: "items overlap and blink", 전통시장 stalls and fruit boxes).
   // People may still stand under a tree crown or a parasol: that shade is the game. Hard limits, never a lost item:
   // a spot that stays crowded through most of the tries falls back to the old free placement.
-  const CANOPY = new Set(['tree', 'pine', 'persimmon', 'ginkgo', 'palm', 'xtree', 'parasol', 'tent', 'bigtree', 'bigpine', 'bigpersimmon', 'bigpalm', 'bigparasol', 'bigtent', 'swing']);
+  const CANOPY = new Set(['tree', 'pine', 'persimmon', 'ginkgo', 'palm', 'xtree', 'parasol', 'tent', 'bigtree', 'bigpine', 'bigpersimmon', 'bigpalm', 'bigparasol', 'bigtent', 'acacia', 'bigacacia', 'swing']);
   function crowded(type, x, y) {
     const r = TYPES[type].r, person = PEOPLE.has(type);
     for (const o of objects) {
@@ -1787,7 +1875,7 @@
       for (let k = 0; k < 4; k++) {
         const horiz = k < 2, at = k % 2 ? inner - inset : inset;
         for (let s = 22; s < inner - 14; s += stage.streetEvery || 60) {
-          if (rnd() > (stage.streetFill || 0.55)) continue;
+          if (rnd() > (stage.streetFill === undefined ? 0.55 : stage.streetFill)) continue; // 0: no street trees (the poles)
           const x = horiz ? x0 + s : x0 + at, y = horiz ? y0 + at : y0 + s;
           if (y < waterY - 20 && !insideAnyBuilding(x, y, pad)) addObj(streetTree, x, y);
         }

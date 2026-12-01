@@ -42,6 +42,9 @@ const T = {
   airport:      { bpm: 90, m: 4, key: 58, mode: 'maj', lead: 'piano', counter: 'clarinet', drive: 1, seed: 21 },
   space:        { bpm: 72, m: 4, key: 60, mode: 'min', lead: 'piano', counter: 'flute', choir: 1, seed: 22 },
   xmas:         { bpm: 84, m: 3, key: 65, mode: 'maj', lead: 'piano', counter: 'flute', choir: 1, seed: 23 },
+  arctic:       { bpm: 70, m: 3, key: 64, mode: 'min', lead: 'piano', counter: 'flute', arp: 'harp', choir: 1, seed: 26 },
+  antarctic:    { bpm: 72, m: 4, key: 61, mode: 'maj', lead: 'clarinet', counter: 'flute', choir: 1, seed: 27 },
+  savanna:      { bpm: 90, m: 4, key: 65, mode: 'maj', lead: 'flute', counter: 'oboe', arp: 'nylon', drive: 1, seed: 28 },
   night:        { bpm: 72, m: 4, key: 62, mode: 'min', lead: 'piano', counter: 'horn', drive: 1, seed: 24 },
   boss:         { bpm: 98, m: 4, key: 64, mode: 'min', lead: 'horn', counter: 'violins', drive: 2, seed: 25 },
 };
