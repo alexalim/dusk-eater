@@ -2121,6 +2121,7 @@
     runDuration = C.DURATION + used.reduce((a, b) => a + (b.extraTime || 0), 0);
     stats = { score: 0, eaten: {}, beamHit: false, total: 0, lit: false, night: 0, maxR: 0, playT: 0, shadeT: 0, rushDone: false };
     Sound.music.tune(stage.theme); Sound.music.mode(stage.boss ? 'boss' : 'play'); // every region has its own tune
+    if (stage.special) Sound.music.tune(stage.theme + '_pd'); // a special stage (3rd, 6th, 9th) plays a public-domain tune that fits the map, where it has one (a map without one keeps its own)
     phase = C.dayPhase(0); sun = C.sunState(phase.dayT, stage.sunMax);
     setShadows(shadeCasts()); shadeAt = phase.dayT; shadeDark = false; shadeStale = false;
     const spawn = pickSpawn();

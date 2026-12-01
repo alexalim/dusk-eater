@@ -40,6 +40,12 @@ published 1857) and "Deck the Halls" (traditional Welsh air "Nos Galan"; English
 are taken from them, written out as notes in `tools/audio/score.mjs`; the harmony and arrangement are new. No
 recording or later arrangement of either carol was used.
 
+Special-stage tracks (`bgm_*_pd.m4a`, levels 3, 6 and 9 of a map): public-domain melodies written out as notes in
+`tools/audio/score.mjs`, newly harmonized and arranged — Dvořák "Going Home" (Symphony No. 9, 1893; d. 1904), 아리랑
+(Korean folk song), "Drunken Sailor" (sea shanty), Joplin "The Entertainer" (1902; d. 1917), "Old MacDonald Had a Farm"
+(folk song), "Twinkle, Twinkle, Little Star" (French folk tune), "Sakura Sakura" (Japanese folk song), "Take Me Out to
+the Ball Game" (1908; Norworth d. 1959, Von Tilzer d. 1956), Beethoven "Ode to Joy" (Symphony No. 9, 1824).
+
 FluidR3_GM — Copyright © 2000-2002, 2008 Frank Wen; Copyright © 2008 Toby Smithe. Released under the MIT license:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated

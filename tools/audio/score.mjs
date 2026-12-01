@@ -57,6 +57,53 @@ const T = {
   antarctic:    { bpm: 72, m: 4, key: 61, mode: 'maj', lead: 'clarinet', counter: 'flute', choir: 1, seed: 27 },
   savanna:      { bpm: 90, m: 4, key: 65, mode: 'maj', lead: 'flute', counter: 'oboe', arp: 'nylon', drive: 1, seed: 28 },
   lunar:        { bpm: 70, m: 3, key: 66, mode: 'maj', lead: 'piano', counter: 'flute', arp: 'harp', choir: 1, seed: 29 },
+  // Public-domain tunes for a map's special stages (tester: "스테이지 중 몇 개만 저 음악으로, 기본은 원래 했던 거"):
+  // <map>_pd plays on levels 3, 6 and 9 of that map (index.html); every other level keeps the map's own track. Only the
+  // melodies are borrowed (folk songs, or composers dead well over seventy years); harmony and arrangement are new.
+  // Notes are [scale degree (0 = do), beats, sharpen?] per bar; -1 is the ti below, 7 the do above.
+  town_pd: { bpm: 75, m: 4, key: 61, mode: 'maj', lead: 'piano', counter: 'oboe', seed: 102, // Dvořák, "Going Home" (Symphony No. 9, Largo, 1893)
+    prog: { A: [1, [4, 1], [5, 1], 5, 1, [4, 1], 5, 1], END: [1, [4, 1], [5, 1], 5, 1, [4, 1], 4, 5] },
+    melA: [[[2, 1.5], [4, 0.5], [4, 2]], [[2, 1.5], [1, 0.5], [0, 2]], [[1, 1], [2, 1], [4, 1], [2, 1]], [[1, 4]],
+      [[2, 1.5], [4, 0.5], [4, 2]], [[2, 1.5], [1, 0.5], [0, 2]], [[1, 1], [2, 1], [1, 1], [0, 1]], [[0, 4]]] },
+  hanok_pd: { bpm: 72, m: 3, key: 67, mode: 'maj', lead: 'flute', counter: 'shaku', arp: 'harp', seed: 105, // 아리랑 (Korean folk song)
+    prog: { A: [1, 1, [4, 6], [5, 1], 1, 1, [4, 6], [5, 1]], END: [1, 1, [4, 6], [5, 1], 1, 1, 4, 5] },
+    melA: [[[-3, 1.5], [-2, 0.5], [-3, 0.5], [-2, 0.5]], [[0, 1.5], [1, 0.5], [0, 0.5], [1, 0.5]],
+      [[2, 0.5], [1, 0.5], [0, 0.5], [-2, 0.5], [-3, 0.5], [-2, 0.5]], [[0, 1.5], [1, 0.5], [0, 1]],
+      [[-3, 1.5], [-2, 0.5], [-3, 0.5], [-2, 0.5]], [[0, 1.5], [1, 0.5], [0, 0.5], [1, 0.5]],
+      [[2, 0.5], [1, 0.5], [0, 0.5], [-2, 0.5], [-3, 0.5], [-2, 0.5]], [[0, 3]]] },
+  harbor_pd: { bpm: 75, m: 4, key: 62, mode: 'min', lead: 'oboe', counter: 'flute', arp: 'harp', seed: 111, // "Drunken Sailor" (sea shanty)
+    prog: { A: [1, 1, 7, 7, 1, 1, 7, [5, 1]], END: [1, 1, 7, 7, 1, 1, 5, 5] },
+    melA: [[[4, 1], [4, 0.5], [4, 0.5], [4, 1], [4, 0.5], [4, 0.5]], [[4, 1], [0, 1], [2, 1], [4, 1]],
+      [[3, 1], [3, 0.5], [3, 0.5], [3, 1], [3, 0.5], [3, 0.5]], [[3, 1], [-1, 1], [1, 1], [3, 1]],
+      [[4, 1], [4, 0.5], [4, 0.5], [4, 1], [4, 0.5], [4, 0.5]], [[4, 1], [5, 1, 1], [6, 1], [7, 1]],
+      [[6, 1], [4, 1], [3, 1], [1, 1]], [[0, 2], [0, 2]]] },
+  park_pd: { bpm: 84, m: 4, key: 60, mode: 'maj', lead: 'piano', counter: 'clarinet', seed: 113, // Joplin, "The Entertainer" (1902)
+    prog: { A: [1, 1, [1, 5], [5, 1], 1, 1, [1, 5], [5, 1]], END: [1, 1, [1, 5], [5, 1], 1, 1, 4, 5] },
+    melA: [[[1, 0.5], [1, 0.5, 1], [2, 0.5], [7, 1], [2, 0.5], [7, 1]], [[2, 0.5], [7, 3.5]],
+      [[7, 0.5], [8, 0.5], [8, 0.5, 1], [9, 0.5], [7, 0.5], [8, 0.5], [9, 1]], [[6, 0.5], [8, 1], [7, 2.5]],
+      [[1, 0.5], [1, 0.5, 1], [2, 0.5], [7, 1], [2, 0.5], [7, 1]], [[2, 0.5], [7, 3.5]],
+      [[7, 0.5], [8, 0.5], [8, 0.5, 1], [9, 0.5], [7, 0.5], [8, 0.5], [9, 1]], [[6, 0.5], [8, 1], [7, 2.5]]] },
+  farm_pd: { bpm: 84, m: 4, key: 67, mode: 'maj', lead: 'clarinet', counter: 'flute', seed: 116, // "Old MacDonald Had a Farm" (folk song)
+    prog: { A: [1, [4, 1], [1, 5], 1, 1, [4, 1], [1, 5], 1], END: [1, [4, 1], [1, 5], 1, 1, [4, 1], 4, 5] },
+    melA: [[[0, 1], [0, 1], [0, 1], [-3, 1]], [[-2, 1], [-2, 1], [-3, 2]], [[2, 1], [2, 1], [1, 1], [1, 1]], [[0, 3], [-3, 1]],
+      [[0, 1], [0, 1], [0, 1], [-3, 1]], [[-2, 1], [-2, 1], [-3, 2]], [[2, 1], [2, 1], [1, 1], [1, 1]], [[0, 4]]] },
+  playground_pd: { bpm: 90, m: 4, key: 60, mode: 'maj', lead: 'piano', counter: 'flute', seed: 117, // "Twinkle, Twinkle, Little Star" (French folk tune)
+    prog: { A: [1, [4, 1], [4, 1], [5, 1], [1, 4], [1, 5], [1, 4], [1, 5]], END: [1, [4, 1], [4, 1], [5, 1], [1, 4], [1, 5], 4, 5] },
+    melA: [[[0, 1], [0, 1], [4, 1], [4, 1]], [[5, 1], [5, 1], [4, 2]], [[3, 1], [3, 1], [2, 1], [2, 1]], [[1, 1], [1, 1], [0, 2]],
+      [[4, 1], [4, 1], [3, 1], [3, 1]], [[2, 1], [2, 1], [1, 2]], [[4, 1], [4, 1], [3, 1], [3, 1]], [[2, 1], [2, 1], [1, 2]]] },
+  onsen_pd: { bpm: 70, m: 4, key: 69, mode: 'min', lead: 'shaku', counter: 'flute', arp: 'harp', seed: 119, // "Sakura Sakura" (Japanese folk song)
+    prog: { A: [1, 1, 1, [1, 6], 4, [4, 5], 1, 1], END: [1, 1, 1, [1, 6], 4, [4, 5], 4, 5] },
+    melA: [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [1, 2]], [[0, 1], [1, 1], [2, 1], [1, 1]], [[0, 1], [1, 0.5], [0, 0.5], [-2, 2]],
+      [[-3, 1], [-5, 1], [-3, 1], [-2, 1]], [[-3, 1], [-3, 0.5], [-5, 0.5], [-6, 2]], [[0, 1], [1, 1], [2, 1], [1, 1]], [[0, 4]]] },
+  stadium_pd: { bpm: 98, m: 3, key: 60, mode: 'maj', lead: 'piano', counter: 'horn', seed: 110, // "Take Me Out to the Ball Game" (1908)
+    prog: { A: [1, 1, 1, 5, 1, 1, 1, 5], END: [1, 1, 1, 5, 1, 1, 4, 5] },
+    melA: [[[7, 2], [7, 1]], [[5, 1], [4, 1], [2, 1]], [[4, 3]], [[1, 3]], [[7, 2], [7, 1]], [[5, 1], [4, 1], [2, 1]], [[4, 3]], [[4, 3]]] },
+  space_pd: { bpm: 72, m: 4, key: 60, mode: 'maj', lead: 'piano', counter: 'flute', choir: 1, seed: 122, // Beethoven, "Ode to Joy" (Symphony No. 9, 1824)
+    prog: { A: [1, [1, 5], 1, 5, 1, [1, 5], 1, [5, 1]], B: [5, 1, 5, [1, 5], 1, [1, 5], 1, [5, 1]], END: [1, [1, 5], 1, 5, 1, [1, 5], 4, 5] },
+    melA: [[[2, 1], [2, 1], [3, 1], [4, 1]], [[4, 1], [3, 1], [2, 1], [1, 1]], [[0, 1], [0, 1], [1, 1], [2, 1]], [[2, 1.5], [1, 0.5], [1, 2]],
+      [[2, 1], [2, 1], [3, 1], [4, 1]], [[4, 1], [3, 1], [2, 1], [1, 1]], [[0, 1], [0, 1], [1, 1], [2, 1]], [[1, 1.5], [0, 0.5], [0, 2]]],
+    melB: [[[1, 1], [1, 1], [2, 1], [0, 1]], [[1, 1], [2, 0.5], [3, 0.5], [2, 1], [0, 1]], [[1, 1], [2, 0.5], [3, 0.5], [2, 1], [1, 1]], [[0, 1], [1, 1], [-3, 2]],
+      [[2, 1], [2, 1], [3, 1], [4, 1]], [[4, 1], [3, 1], [2, 1], [1, 1]], [[0, 1], [0, 1], [1, 1], [2, 1]], [[1, 1.5], [0, 0.5], [0, 2]]] },
   night:        { bpm: 72, m: 4, key: 62, mode: 'min', lead: 'piano', counter: 'horn', drive: 1, seed: 24 },
   boss:         { bpm: 98, m: 4, key: 64, mode: 'min', lead: 'horn', counter: 'violins', drive: 2, seed: 25 },
 };
@@ -115,7 +162,7 @@ function compose(name, t0) {
   const play = (prog, bar0, mel, v, shift = 0, contour = true) => mel.forEach(n =>
     note(prog, bar0 * BAR + n.at, pitch(n.k) + (n.acc || 0) + shift, n.len, v + (contour ? 10 * Math.sin(Math.PI * n.at / (8 * BAR)) : 0)));
 
-  const P = t.prog || PROG[t.mode], lead = G[t.lead], counter = G[t.counter], arpP = G[t.arp || 'piano'];
+  const P = t.prog ? Object.assign({ A2: t.prog.A, B: t.prog.A }, t.prog) : PROG[t.mode], lead = G[t.lead], counter = G[t.counter], arpP = G[t.arp || 'piano'];
   const bassBase = t.key - 24 - (t.key > 64 ? 12 : 0), padBase = t.key - 12;
   // A bed for 8 bars: a sustained string pad (closed voicing around the lead's lower octave), bass on each bar,
   // and a broken chord in gentle eighths (harp or piano) at low velocity.
@@ -155,7 +202,7 @@ function compose(name, t0) {
 
   // a written tune (melA/melB: bars of [degree, beats, sharpen]) or one made by the rules above
   const fixed = bars8 => bars8.flatMap((bar, b) => { let pos = 0; return bar.map(([d, len, acc]) => { const n = { k: 7 + d, at: b * BAR + pos * PPQ, len: len * PPQ, acc: acc || 0 }; pos += len; return n; }); });
-  const mA = t.melA ? fixed(t.melA) : melody(P.A, 0), mB = t.melB ? fixed(t.melB) : melody(P.B, 2);
+  const mA = t.melA ? fixed(t.melA) : melody(P.A, 0), mB = t.melB ? fixed(t.melB) : t.melA ? mA : melody(P.B, 2); // a written tune with one part sings it again at the climax
   const leadShift = t.lead === 'horn' ? -12 : 0;
   // A (0-7): the lead alone over a soft bed
   play(lead, 0, mA, 56, leadShift); bed(0, P.A, 48, { arp: true, pad: true });

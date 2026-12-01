@@ -218,7 +218,9 @@
   // mode: 'title' (menus), 'play', 'night' (the dark stretch) or 'boss' picks the track with the region's tune name.
   const BGM_LUFS = { title: -16, night: -16, boss: -16, town: -16, city: -16, oasis: -16, hanok: -16, campus: -16, snow: -16,
     market: -16, crossing: -16, stadium: -16, harbor: -16, construction: -16, park: -16, beach: -16, desert: -16, farm: -16,
-    playground: -16, aquarium: -16, onsen: -16, nightmarket: -16, airport: -16, space: -16, xmas: -16, arctic: -16, antarctic: -16, savanna: -16, lunar: -16 };
+    playground: -16, aquarium: -16, onsen: -16, nightmarket: -16, airport: -16, space: -16, xmas: -16, arctic: -16, antarctic: -16, savanna: -16, lunar: -16,
+    // public-domain tunes for a map's special stages (levels 3, 6, 9; tools/audio/score.mjs *_pd)
+    town_pd: -16, hanok_pd: -16, harbor_pd: -16, park_pd: -16, farm_pd: -16, playground_pd: -16, onsen_pd: -16, stadium_pd: -16, space_pd: -16 };
   let tuneName = 'town', track = null, mode = 'title', rushOn = false, timer = null; // track: { name, src, g } while a file plays (or { name } while it loads)
   const trackFor = () => mode === 'title' ? 'title' : mode === 'night' ? 'night' : mode === 'boss' ? 'boss' : BGM_LUFS[tuneName] !== undefined ? tuneName : 'town';
   function syncTrack() {

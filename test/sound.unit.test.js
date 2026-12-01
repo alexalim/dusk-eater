@@ -9,6 +9,13 @@ test('every map theme has its own background track (a season map plays the track
   for (const [theme, t] of Object.entries(St.THEMES)) assert.ok(BGM_LUFS[t.base || theme] !== undefined, theme);
 });
 
+test('a special-stage tune (<map>_pd) belongs to a ladder map, which also keeps its own track', () => {
+  const { BGM_LUFS } = DuskSound.files;
+  const pd = Object.keys(BGM_LUFS).filter(n => n.endsWith('_pd'));
+  assert.ok(pd.length >= 9);
+  for (const n of pd) { const map = n.slice(0, -3); assert.ok(St.REGIONS.some(r => r.theme === map), n); assert.ok(BGM_LUFS[map] !== undefined, map); }
+});
+
 test('the character voice: every word is syllables of a known vowel (or a short nasal hum), each a short, rising or falling pitch', () => {
   const { VOWELS, WORDS } = DuskSound.voice;
   for (const [name, w] of Object.entries(WORDS)) {
