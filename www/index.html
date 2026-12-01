@@ -2337,11 +2337,13 @@
       if (stage.special && stage.special.kind === 'only' && o.type !== stage.special.what) continue; // a picky stage rings only its kind
       if (looms(o) || isShaded(o, o) || o.goldUntil > elapsed) hints.push({ x: o.x, y: o.y, r: o.r + 2, steady: !!TYPES[o.type].giant }); // a big thing's ring is still, like a building's
     }
+    const picky = stage.special && stage.special.kind === 'only' ? stage.special.what : null;
     for (const g of guards) {
+      if (picky && g.type !== picky) continue; // a picky stage rings only its kind: tryEat won't take a keeper there (tester: ringed but never swallowed)
       if (g.state === 0 && g.r < player.r * C.EAT_RATIO && isShaded(g, g)) hints.push({ x: g.x, y: g.y, r: g.r + 3 });
     }
     for (const b of buildings) {
-      if (b.state !== 0 || b.r >= player.r * C.EAT_RATIO) continue;
+      if (b.state !== 0 || b.r >= player.r * C.EAT_RATIO || (picky && b.type !== picky)) continue;
       const c = centerOf(b);
       // a courtyard wall gets a small ring, and only close by: hundreds of segments all ringed at once is noise
       if (b.wall && Math.hypot(c.x - player.x, c.y - player.y) > 110 + player.r) continue;
