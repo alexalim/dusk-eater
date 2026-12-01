@@ -11,32 +11,35 @@ const SR = 44100, PPQ = 480, BPM = 120, sec = s => Math.round(s * PPQ * BPM / 60
 // GM programs (0-based): 8 celesta, 9 glockenspiel, 10 music box, 11 vibraphone, 12 marimba, 13 xylophone,
 // 45 pizzicato strings, 46 harp, 115 woodblock. Channel 9 is drums (36 kick, 38 snare, 54 tambourine, 81 triangle).
 // Each note: [time s, midi note, length s, velocity, channel]; `prog` gives each channel its instrument.
+// Healing pass (tester: "힐링 스타일 ... 효과음으로 바꿔줘 전부"): no bells, mallets, woodblock or drums any more — a harp,
+// a soft piano, nylon guitar, pizzicato and bowed strings, a flute and a warm pad (GM 0 piano, 24 nylon, 42 cello,
+// 45 pizzicato, 46 harp, 48 strings, 73 flute, 89 warm pad), played softly and a little lower.
 const CUES = {
-  tap: { prog: { 0: 115 }, len: 0.25, notes: [[0, 84, 0.05, 70]] },
-  tick: { prog: { 0: 115 }, len: 0.2, notes: [[0, 91, 0.04, 60]] },
-  coin: { prog: { 0: 9 }, len: 0.6, notes: [[0, 88, 0.08, 95], [0.07, 95, 0.3, 105]] },
-  combo: { prog: { 0: 8 }, len: 0.45, notes: [[0, 79, 0.12, 100]] },
-  star: { prog: { 0: 9 }, len: 0.9, notes: [72, 76, 79, 84].map((n, i) => [i * 0.07, n, 0.3, 95 + i * 5]) },
-  level_up: { prog: { 0: 13, 1: 9 }, len: 1.2, notes: [67, 72, 76, 79, 84].map((n, i) => [i * 0.09, n, 0.25, 100])
-    .concat([[0.36, 96, 0.5, 70, 1]]) },
-  win: { prog: { 0: 12, 1: 9 }, len: 1.7, notes: [60, 64, 67, 72].map((n, i) => [i * 0.1, n, 0.3, 105])
-    .concat([[0.4, 76, 0.9, 110], [0.4, 72, 0.9, 90], [0.4, 67, 0.9, 85], [0.4, 88, 0.9, 80, 1], [0.4, 81, 0.9, 70, 9]]) },
-  lose: { prog: { 0: 45, 1: 12 }, len: 1.3, notes: [[0, 67, 0.2, 100], [0.16, 63, 0.2, 95], [0.32, 60, 0.6, 100], [0.32, 48, 0.6, 80, 1]] },
-  night: { prog: { 0: 8, 1: 11 }, len: 1.9, notes: [84, 79, 76, 72, 67].map((n, i) => [i * 0.12, n, 0.6, 85])
-    .concat([[0.6, 55, 1.2, 60, 1], [0.6, 62, 1.2, 55, 1]]) },
-  parade: { prog: { 0: 13 }, len: 1.4, notes: [67, 71, 74, 79, 74, 79].map((n, i) => [i * 0.12, n, 0.1, 100])
-    .concat([0, 0.24, 0.48, 0.6].map(t => [t, 38, 0.05, 80, 9]), [[0.6, 81, 0.6, 70, 9]]) },
-  shard: { prog: { 0: 10 }, len: 0.6, notes: [[0, 96, 0.15, 90], [0.05, 100, 0.15, 85], [0.1, 103, 0.3, 80]] },
-  hit: { prog: { 0: 13 }, len: 0.75, notes: [[0, 36, 0.1, 110, 9], [0.1, 84, 0.15, 100], [0.18, 91, 0.35, 105]] },
-  grow: { prog: { 0: 46, 1: 9 }, len: 1.0, notes: [60, 64, 67, 72, 76, 79, 84].map((n, i) => [i * 0.04, n, 0.4, 85])
-    .concat([[0.3, 91, 0.5, 70, 1], [0.38, 96, 0.5, 65, 1]]) },
-  eat_carousel: { prog: { 0: 10 }, len: 0.8, notes: [72, 76, 79, 84, 79].map((n, i) => [i * 0.1, n, 0.25, 90]) },
-  eat_reindeer: { prog: { 0: 9 }, len: 0.6, notes: [[0, 54, 0.3, 90, 9], [0.12, 54, 0.3, 80, 9], [0, 96, 0.2, 60], [0.09, 98, 0.2, 55]] },
-  // The swallow: a kalimba note that slides up (뽁) over a soft marimba body; the big one first sinks (꿀) then pops (꺽).
+  tap: { prog: { 0: 24 }, len: 0.3, notes: [[0, 76, 0.12, 62]] },
+  tick: { prog: { 0: 45 }, len: 0.25, notes: [[0, 81, 0.08, 58]] },
+  coin: { prog: { 0: 46 }, len: 0.7, notes: [[0, 84, 0.2, 78], [0.08, 91, 0.45, 82]] },
+  combo: { prog: { 0: 46 }, len: 0.5, notes: [[0, 79, 0.3, 80]] },
+  star: { prog: { 0: 46, 1: 73 }, len: 1.1, notes: [72, 76, 79, 84].map((n, i) => [i * 0.08, n, 0.5, 74 + i * 4]).concat([[0.32, 84, 0.6, 58, 1]]) },
+  level_up: { prog: { 0: 46, 1: 89 }, len: 1.6, notes: [67, 72, 76, 79, 84].map((n, i) => [i * 0.1, n, 0.5, 80])
+    .concat([60, 64, 67].map(n => [0.4, n, 1.0, 62, 1])) },
+  win: { prog: { 0: 0, 1: 48 }, len: 2.2, notes: [60, 64, 67, 72].map((n, i) => [i * 0.14, n, 0.5, 78])
+    .concat([[0.56, 76, 1.3, 84], [0.56, 72, 1.3, 70], [0.56, 67, 1.3, 66], [0.56, 60, 1.4, 60, 1], [0.56, 64, 1.4, 56, 1], [0.56, 67, 1.4, 56, 1]]) },
+  lose: { prog: { 0: 42, 1: 0 }, len: 1.6, notes: [[0, 55, 0.3, 74], [0.22, 51, 0.3, 70], [0.44, 48, 0.9, 74], [0.44, 60, 0.9, 52, 1], [0.44, 63, 0.9, 48, 1]] },
+  night: { prog: { 0: 73, 1: 89 }, len: 2.2, notes: [79, 76, 72, 67, 64].map((n, i) => [i * 0.16, n, 0.7, 66])
+    .concat([[0.7, 55, 1.4, 56, 1], [0.7, 62, 1.4, 52, 1]]) },
+  parade: { prog: { 0: 73, 1: 45 }, len: 1.5, notes: [67, 71, 74, 79, 74, 79].map((n, i) => [i * 0.13, n, 0.12, 74])
+    .concat([0, 0.26, 0.52, 0.65].map(t => [t, 43, 0.1, 64, 1])) },
+  shard: { prog: { 0: 46 }, len: 0.7, notes: [[0, 84, 0.25, 68], [0.06, 88, 0.25, 64], [0.12, 91, 0.4, 60]] },
+  hit: { prog: { 0: 42, 1: 45 }, len: 0.8, notes: [[0, 43, 0.25, 84], [0.1, 72, 0.15, 70, 1], [0.18, 79, 0.3, 72, 1]] },
+  grow: { prog: { 0: 46, 1: 89 }, len: 1.2, notes: [60, 64, 67, 72, 76, 79, 84].map((n, i) => [i * 0.05, n, 0.5, 70])
+    .concat([[0.3, 72, 0.8, 54, 1], [0.3, 76, 0.8, 50, 1]]) },
+  eat_carousel: { prog: { 0: 73 }, len: 0.9, notes: [72, 76, 79, 84, 79].map((n, i) => [i * 0.11, n, 0.25, 70]) },
+  eat_reindeer: { prog: { 0: 45 }, len: 0.6, notes: [[0, 84, 0.1, 64], [0.1, 88, 0.1, 60], [0.2, 91, 0.2, 56]] },
+  // The swallow: a soft plucked note that slides up (뽁); the big one first sinks (꿀) then pops (꺽) on a low string.
   // bends: [time s, semitones, channel], joined in straight lines.
-  gulp_small: { prog: { 0: 108, 1: 12 }, len: 0.3, notes: [[0, 74, 0.1, 105], [0, 62, 0.08, 70, 1]],
+  gulp_small: { prog: { 0: 45, 1: 24 }, len: 0.3, notes: [[0, 72, 0.12, 84], [0, 60, 0.1, 56, 1]],
     bends: [[0, -5, 0], [0.07, 4, 0]] },
-  gulp_big: { prog: { 0: 12, 1: 108, 2: 116 }, len: 0.55, notes: [[0, 57, 0.11, 105], [0.12, 67, 0.14, 110, 1], [0.12, 43, 0.12, 60, 2]],
+  gulp_big: { prog: { 0: 42, 1: 45 }, len: 0.6, notes: [[0, 55, 0.14, 84], [0.12, 67, 0.16, 88, 1]],
     bends: [[0, 0, 0], [0.1, -4, 0], [0.12, -6, 1], [0.22, 5, 1]] },
 };
 // Dusk's voice on recorded singers (GM 52 choir "aah", 53 voice "ooh"): the words of sound.js WORDS, three takes each

@@ -25,6 +25,11 @@ Scripts: `tools/audio/render.mjs` (BGM), `tools/audio/sfx.mjs` (effects). Source
 `fluid-soundfont-gm` 3.1-5.3 (`FluidR3_GM.sf2`). The character's voice (every voice_* file: the seven words in three takes, and voice_blip_a/o for dialogue) is
 sung by FluidR3_GM's choir (52) and voice (53) samples. The other effects remain v2 procedural audio.
 
+Healing pass (2026-12-01): all 29 `bgm/*.m4a` re-rendered the same way from the slower, gentler crescendo arrangement in
+`tools/audio/score.mjs`, and the 17 effects above re-rendered on harp, piano, nylon guitar, strings, flute and a warm pad
+(no bells or mallets). The other effects (eat_balloon … eat_wood, dash, spit, sunlight, yuck, rain, wind) are the v2
+procedural audio softened with FFmpeg (high shelf, low-pass, soft start, short echo); no new source audio.
+
 FluidR3_GM — Copyright © 2000-2002, 2008 Frank Wen; Copyright © 2008 Toby Smithe. Released under the MIT license:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated

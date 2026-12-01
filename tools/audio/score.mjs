@@ -45,12 +45,18 @@ const T = {
   arctic:       { bpm: 70, m: 3, key: 64, mode: 'min', lead: 'piano', counter: 'flute', arp: 'harp', choir: 1, seed: 26 },
   antarctic:    { bpm: 72, m: 4, key: 61, mode: 'maj', lead: 'clarinet', counter: 'flute', choir: 1, seed: 27 },
   savanna:      { bpm: 90, m: 4, key: 65, mode: 'maj', lead: 'flute', counter: 'oboe', arp: 'nylon', drive: 1, seed: 28 },
+  lunar:        { bpm: 70, m: 3, key: 66, mode: 'maj', lead: 'piano', counter: 'flute', arp: 'harp', choir: 1, seed: 29 },
   night:        { bpm: 72, m: 4, key: 62, mode: 'min', lead: 'piano', counter: 'horn', drive: 1, seed: 24 },
   boss:         { bpm: 98, m: 4, key: 64, mode: 'min', lead: 'horn', counter: 'violins', drive: 2, seed: 25 },
 };
 const SCALE = { maj: [0, 2, 4, 5, 7, 9, 11], min: [0, 2, 3, 5, 7, 8, 10] };
 
-function compose(name, t) {
+// Healing pass (tester: "힐링 스타일 음악", "크레센도로 멋있게"): every track slower and gentler — no driving eighths, a harp
+// instead of a piano under the tune, longer reverb — and built as one long crescendo: the first eight bars almost a
+// whisper, the strings swelling for sixteen bars into a full climax (choir, horn, a two-bar timpani roll), then settling.
+const HEAL_BPM = { 98: 75, 90: 72, 88: 70, 84: 70, 80: 70, 75: 63, 72: 63, 70: 60 };
+function compose(name, t0) {
+  const t = Object.assign({}, t0, { bpm: HEAL_BPM[t0.bpm] || t0.bpm, drive: 0, arp: t0.arp || 'harp', choir: 1 });
   let s = t.seed * 9301 + 49297; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
   const BAR = t.m * PPQ, sc = SCALE[t.mode];
   // scale step k (0 = tonic of the lead octave) -> MIDI note. Minor V borrows the raised 7th (a real dominant).
@@ -139,15 +145,15 @@ function compose(name, t) {
   const mA = melody(P.A, 0), mB = melody(P.B, 2);
   const leadShift = t.lead === 'horn' ? -12 : 0;
   // A (0-7): the lead alone over a soft bed
-  play(lead, 0, mA, 70, leadShift); bed(0, P.A, 58, { arp: true, pad: true });
+  play(lead, 0, mA, 56, leadShift); bed(0, P.A, 48, { arp: true, pad: true });
   if (t.choir) bars(P.A).forEach((cs, i) => chordNotes(cs[0], padBase).forEach(n => note(G.choir, i * BAR, n, BAR, 34)));
   // A2 (8-15): the tune again, a woodwind countermelody, the strings fuller; a swell into B over the last two bars
-  play(lead, 8, mA, 76, leadShift); bed(8, P.A2, 64); guide(P.A2, 8, 62);
+  play(lead, 8, mA, 68, leadShift); bed(8, P.A2, 60); guide(P.A2, 8, 56);
   if (t.drive) drive(8, P.A2, 44 + 6 * t.drive);
-  swell(G.slowstr, 14, 2, 70, 112);
-  for (let q = 0; q < 16; q++) note(G.timp, 15 * BAR + (BAR / 2) + q * (BAR / 2) / 16, chordNotes(5, bassBase)[0] + 12, PPQ / 4, 36 + q * 4); // roll into B
+  swell(G.slowstr, 0, 16, 36, 124); // the long crescendo: from a whisper at bar 1 to full strings at the climax
+  for (let q = 0; q < 48; q++) note(G.timp, 14 * BAR + q * (2 * BAR) / 48, chordNotes(5, bassBase)[0] + 12, PPQ / 4, 20 + q * 1.6); // a two-bar roll into B
   // B (16-23): the climax. Tune in octaves (lead plus violins), horn guide tones, timpani on the downbeats.
-  cc(G.slowstr, 16 * BAR, 11, 112);
+  cc(G.slowstr, 16 * BAR, 11, 124);
   play(lead, 16, mB, 92, leadShift); play(G.violins, 16, mB, 84, leadShift + (t.lead === 'horn' ? 12 : 0));
   play(G.cello, 16, mB, 70, -24, false);
   bed(16, P.B, 80, { bass: 'contra' }); guide(P.B, 16, 74);
@@ -156,9 +162,9 @@ function compose(name, t) {
   chordNotes(P.B[4], padBase + 12).forEach(n => note(G.horn, 20 * BAR, n, BAR * 2, 76));
   if (t.drive) drive(16, P.B, 56 + 8 * t.drive);
   if (t.choir) bars(P.B).forEach((cs, i) => chordNotes(cs[0], padBase + 12).forEach(n => note(G.choir, (16 + i) * BAR, n, BAR, 48)));
-  swell(G.slowstr, 22, 2, 112, 72);
+  swell(G.slowstr, 22, 2, 124, 60);
   // A3 (24-31): settle. The lead softer, the bed thinning out, the last bars turned to the dominant for the loop.
-  cc(G.slowstr, 24 * BAR, 11, 72);
+  cc(G.slowstr, 24 * BAR, 11, 60);
   play(lead, 24, mA.filter(n => n.at < 6 * BAR), 64, leadShift); bed(24, P.END, 54, { arp: true });
   if (t.drive === 2) drive(24, P.END, 44);
   note(lead, 30 * BAR, pitch(4) + leadShift, BAR * 2 - PPQ, 56); // the fifth, held: the loop leans back into bar 1
@@ -168,7 +174,7 @@ function compose(name, t) {
     const p = +prog;
     const vol = { [G.piano]: 104, [G.slowstr]: 92, [G.violins]: 84, [G.cello]: 88, [G.contra]: 84, [G.harp]: 80, [G.timp]: 92, [G.horn]: 76, [G.choir]: 70 }[p] ?? 92;
     const pan = { [G.violins]: 44, [G.harp]: 84, [G.cello]: 76, [G.contra]: 70, [counter]: 52, [G.horn]: 74 }[p] ?? 64;
-    head.push([0, [0xc0 | c, p]], [0, [0xb0 | c, 7, vol]], [0, [0xb0 | c, 10, pan]], [0, [0xb0 | c, 91, 96]], [0, [0xb0 | c, 93, p === G.slowstr ? 40 : 10]],
+    head.push([0, [0xc0 | c, p]], [0, [0xb0 | c, 7, vol]], [0, [0xb0 | c, 10, pan]], [0, [0xb0 | c, 91, 118]], [0, [0xb0 | c, 93, p === G.slowstr ? 40 : 10]],
       [0, [0xb0 | c, 11, p === G.slowstr ? 70 : 110]], [0, [0xb0 | c, 74, p === G.piano ? 50 : 64]]); // 74: brightness, a little darker on the piano
   }
   const all = [...head, ...ev.filter(e => e[0] < END)].sort((a, b) => a[0] - b[0] || ((a[1][0] & 0xf0) === 0x80 ? -1 : 0) - ((b[1][0] & 0xf0) === 0x80 ? -1 : 0));
