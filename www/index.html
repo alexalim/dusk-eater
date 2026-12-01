@@ -2305,7 +2305,7 @@
         o.x += dx / d * C.SHARD.pull * dt; o.y += dy / d * C.SHARD.pull * dt; o.dirty = true;
       }
     }
-    if (elapsed < fastUntil && Math.floor(elapsed * 6) !== dashTick) { dashTick = Math.floor(elapsed * 6); Sound.sfx.dash(); }
+    if (elapsed < fastUntil && Math.floor(elapsed * 3) !== dashTick) { dashTick = Math.floor(elapsed * 3); Sound.sfx.dash(); } // three soft steps a second, not six
     if (!bonus && !tut && stage.twist !== 'boss' && elapsed >= runDuration * BONUS_AT && !phase.night) bonus = pickBonus();
     if (bonus && !bonus.done && elapsed >= bonus.until) { bonus.done = 'fail'; banner(`${ico('bolt')} 번개 미션 실패… 다음엔 꼭!`, 1.5); }
     if (stage.twist === 'golden' && elapsed >= nextGold) { // a golden friend near the player, gone again after 8 s

@@ -29,6 +29,13 @@ MATERIALS = {
     'eat_boat':     (5, 300, 0.35, 0.060, 0.12, 0.9),
     'eat_building': (6, 220, 0.35, 0.075, 0.15, 0.8),
     'eat_fountain': (10, 820, 0.50, 0.030, 0.05, 1.0),
+    # the sounds heard all the time in play (tester, build 134: "깡깡 휘익 휘익"): the swallow, a combo step, the bolt's
+    # quick steps and stepping into the sun, all bubbles too; the sun's one sinks instead of rising (a soft "뿌우")
+    'gulp_small':   (1, 620, 0.05, 0.000, 0.09, 0.6),
+    'gulp_big':     (2, 300, 0.10, 0.070, 0.13, 0.6),
+    'combo':        (1, 880, 0.05, 0.000, 0.08, 0.5),
+    'dash':         (1, 1050, 0.10, 0.000, 0.035, 0.4),
+    'sunlight':     (2, 520, 0.05, 0.090, 0.18, -0.35),
 }
 
 
