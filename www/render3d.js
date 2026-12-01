@@ -61,11 +61,11 @@
   // Prop parts drawn into the shadow map: the crown, canopy or body only (no trunks, poles, fruit or ornaments), the same
   // shapes the game's shade rule models (index.html SHADE, core propShadow). type -> part indices.
   const CASTERS = { tree: [1, 2], persimmon: [1], ginkgo: [1, 2, 3, 4], pine: [1, 2], xtree: [1, 2, 3], palm: [1, 2, 3, 4, 5, 6],
-    parasol: [1], tent: [0], haystack: [0, 1], stall: [0, 1], container: [0, 1], acacia: [1, 2], igloo: [0], supplybox: [0] };
+    parasol: [1], tent: [0], haystack: [0, 1], stall: [0, 1], container: [0, 1], acacia: [1, 2], igloo: [0], supplybox: [0], gyesu: [1, 2] };
   // Big things of each place (index.html giants): the same shapes scaled up, so they shade the same way, plus the rides,
   // whose only shade is a solid part (a station box, a canopy): rims, tracks and chains are open, so they cast nothing.
   Object.assign(CASTERS, { bigtree: CASTERS.tree, bigpine: CASTERS.pine, bighay: CASTERS.haystack, bigparasol: CASTERS.parasol,
-    bigpersimmon: CASTERS.persimmon, bigstall: CASTERS.stall, bigpalm: CASTERS.palm, bigtent: CASTERS.tent, bigbox: CASTERS.container, bigacacia: CASTERS.acacia, bigigloo: CASTERS.igloo, bigsupply: CASTERS.supplybox,
+    bigpersimmon: CASTERS.persimmon, bigstall: CASTERS.stall, bigpalm: CASTERS.palm, bigtent: CASTERS.tent, bigbox: CASTERS.container, bigacacia: CASTERS.acacia, bigigloo: CASTERS.igloo, bigsupply: CASTERS.supplybox, biggyesu: CASTERS.gyesu,
     biggift: [0, 1, 2], wheel: [0], coaster: [0], swing: [0] });
   // A person: body in the instance color, head, hair or hat, plus any extra parts.
   const human = (hat = HAIR, extra = []) => [P('capsule', [0.55, 0.5, 0.55], 1.0, 'inst'), P('sphere', [0.55, 0.55, 0.55], 2.45, SKIN),
@@ -455,6 +455,19 @@
       P('box', [1.3, 0.05, 1.0], 1.55, '#c9a86a', [-0.2, 0]), P('cyl', [0.3, 0.12, 0.3], 0.6, '#26262e', [-1.0, 0])],
     cocoa: [P('cyl', [0.5, 0.75, 0.5], 0.38, 'inst'), P('cyl', [0.44, 0.04, 0.44], 0.76, '#6b3a1e'), P('sphere', [0.14, 0.1, 0.14], 0.8, '#f4f1ea', [0.1, 0.1]), tilt(P('cyl', [0.18, 0.06, 0.18], 0.4, 'inst', [0.5, 0]), 0, Math.PI / 2), P('sphere', [0.2, 0.25, 0.2], 1.2, '#ffffff', [0, 0], true)],
     firewood: [tilt(P('cyl', [0.18, 1.5, 0.18], 0.20, 'inst', [0, -0.38]), 0, Math.PI / 2), tilt(P('cyl', [0.18, 1.5, 0.18], 0.20, 'inst', [0, 0.00]), 0, Math.PI / 2), tilt(P('cyl', [0.18, 1.5, 0.18], 0.20, 'inst', [0, 0.38]), 0, Math.PI / 2), tilt(P('cyl', [0.18, 1.5, 0.18], 0.52, 'inst', [0, -0.19]), 0, Math.PI / 2), tilt(P('cyl', [0.18, 1.5, 0.18], 0.52, 'inst', [0, 0.19]), 0, Math.PI / 2), tilt(P('cyl', [0.18, 1.5, 0.18], 0.84, 'inst', [0, -0.38]), 0, Math.PI / 2)],
+    // the moon (tester: "맵에 달 추가"): a lunar base, and the Korean moon story — 계수나무, 달토끼 and its 떡방아
+    moonrabbit: [P('blob', [0.5, 0.55, 0.45], 0.6, 'inst'), P('sphere', [0.38, 0.36, 0.36], 1.3, 'inst', [0.15, 0]), P('capsule', [0.1, 0.32, 0.07], 2.15, 'inst', [0.05, 0.14]), P('capsule', [0.1, 0.32, 0.07], 2.15, 'inst', [0.05, -0.14]), P('capsule', [0.05, 0.25, 0.03], 2.15, '#ffc8d8', [0.1, 0.14]), P('capsule', [0.05, 0.25, 0.03], 2.15, '#ffc8d8', [0.1, -0.14]),
+      P('sphere', [0.06, 0.06, 0.06], 1.4, '#26262e', [0.45, 0.13]), P('sphere', [0.06, 0.06, 0.06], 1.4, '#26262e', [0.45, -0.13]), P('sphere', [0.05, 0.04, 0.05], 1.25, '#ff8fb1', [0.5, 0]), P('sphere', [0.14, 0.14, 0.14], 0.45, '#ffffff', [-0.48, 0])],
+    jeolgu: [P('cyl', [0.55, 0.7, 0.55], 0.35, 'inst'), P('cyl', [0.42, 0.05, 0.42], 0.71, '#f4f1ea'), tilt(P('cyl', [0.08, 1.4, 0.08], 1.2, '#a0784a', [0.15, 0]), 0, 0.3), P('cyl', [0.16, 0.4, 0.16], 1.85, '#a0784a', [0.4, 0])],
+    gyesu: [P('cyl', [0.22, 1.5, 0.22], 0.75, '#6b4a2b'), P('blob', [0.95, 0.75, 0.95], 1.85, 'inst'), P('blob', [0.6, 0.5, 0.6], 2.5, '#d8e8a8'), P('sphere', [0.12, 0.12, 0.12], 2.1, '#fff3c0', [0.7, 0.3], true), P('sphere', [0.1, 0.1, 0.1], 2.4, '#fff3c0', [-0.5, -0.5], true)],
+    lunarmodule: [P('box', [1.1, 0.6, 1.1], 0.75, '#e8c060'), P('cyl', [0.6, 0.6, 0.6], 1.4, 'inst'), P('box', [0.3, 0.25, 0.04], 1.45, '#26262e', [0.6, 0]), tilt(P('cyl', [0.05, 0.9, 0.05], 0.4, '#9a9aa2', [0.55, 0.55]), 0.785, 0.4), tilt(P('cyl', [0.05, 0.9, 0.05], 0.4, '#9a9aa2', [-0.55, -0.55]), 0.785, -0.4), tilt(P('cyl', [0.05, 0.9, 0.05], 0.4, '#9a9aa2', [0.55, -0.55]), -0.785, 0.4), tilt(P('cyl', [0.05, 0.9, 0.05], 0.4, '#9a9aa2', [-0.55, 0.55]), -0.785, -0.4), P('cyl', [0.03, 0.5, 0.03], 1.95, '#9a9aa2', [0, 0.3])],
+    moonhab: [P('sphere', [1.0, 0.75, 1.0], 0, 'inst'), P('cyl', [1.02, 0.08, 1.02], 0.05, '#9aa4c0'), P('box', [0.5, 0.45, 0.5], 0.22, '#9aa4c0', [0.95, 0]), P('box', [0.05, 0.2, 0.3], 0.3, '#ffe08a', [1.21, 0], true), P('sphere', [0.18, 0.12, 0.18], 0.55, '#9fe8ff', [0.3, 0.3], true)],
+    regolith: [P('box', [0.9, 0.5, 0.65], 0.25, 'inst'), P('box', [0.92, 0.06, 0.67], 0.52, '#9aa4c0'), P('blob', [0.25, 0.18, 0.22], 0.62, '#8e8e9a', [0.15, 0.1]), P('blob', [0.2, 0.15, 0.18], 0.6, '#6e6e7a', [-0.2, -0.1])],
+    radiodish: [P('cyl', [0.12, 1.4, 0.12], 0.7, '#c8ccd4'), tilt(P('cone', [1.0, 0.4, 1.0], 1.6, 'inst'), 0, Math.PI - 0.6), P('cyl', [0.03, 0.6, 0.03], 1.85, '#9a9aa2', [0.25, 0]), P('box', [0.5, 0.3, 0.5], 0.15, '#9aa4c0')],
+    oxytank: [P('capsule', [0.25, 0.4, 0.25], 0.65, 'inst', [0, 0.17]), P('capsule', [0.25, 0.4, 0.25], 0.65, 'inst', [0, -0.17]), P('cyl', [0.08, 0.15, 0.08], 1.4, '#9a9aa2', [0, 0.17]), P('cyl', [0.08, 0.15, 0.08], 1.4, '#9a9aa2', [0, -0.17]), P('box', [0.08, 0.1, 0.62], 0.85, '#26262e')],
+    ricecake: [P('cyl', [0.9, 0.08, 0.9], 0.04, '#f4f1ea'), P('sphere', [0.25, 0.18, 0.25], 0.2, 'inst', [0.25, 0.2]), P('sphere', [0.25, 0.18, 0.25], 0.2, 'inst', [-0.25, 0.2]), P('sphere', [0.25, 0.18, 0.25], 0.2, 'inst', [0.25, -0.2]), P('sphere', [0.25, 0.18, 0.25], 0.2, '#ffc8d8', [-0.25, -0.2]), P('sphere', [0.25, 0.18, 0.25], 0.36, '#b8d890', [0, 0])],
+    moonbuggy: [P('cyl', [0.32, 0.18, 0.32], 0.32, '#3a3a44', [0.6, 0.55]), P('cyl', [0.32, 0.18, 0.32], 0.32, '#3a3a44', [0.6, -0.55]), P('cyl', [0.32, 0.18, 0.32], 0.32, '#3a3a44', [-0.6, 0.55]), P('cyl', [0.32, 0.18, 0.32], 0.32, '#3a3a44', [-0.6, -0.55]),
+      P('box', [1.6, 0.12, 0.9], 0.5, 'inst'), P('box', [0.35, 0.35, 0.35], 0.75, '#e8c060', [-0.5, 0]), P('box', [0.3, 0.3, 0.4], 0.75, '#3a3a44', [0.2, 0.2]), P('cyl', [0.02, 0.7, 0.02], 1.0, '#9a9aa2', [-0.7, 0.3]), tilt(P('cone', [0.25, 0.1, 0.25], 1.35, '#c8ccd4', [-0.7, 0.3]), 0, Math.PI)],
     // market, crossing, stadium, construction
     grandma:   human('#c9c2d6', [P('box', [0.45, 0.35, 0.3], 0.8, '#d6608a', [0, 0.7])]),
     fruit:     [P('box', [1.4, 0.6, 1.0], 0.3, '#a0703c'), P('sphere', [0.3, 0.3, 0.3], 0.75, '#e5533d', [0.35, 0.2]),
@@ -563,7 +576,7 @@
                 })),
   };
   Object.assign(PARTS, { bigtree: PARTS.tree, bigpine: PARTS.pine, bighay: PARTS.haystack, bigparasol: PARTS.parasol, bigpersimmon: PARTS.persimmon,
-    bigstall: PARTS.stall, bigpalm: PARTS.palm, bigtent: PARTS.tent, bigbox: PARTS.container, bigacacia: PARTS.acacia, bigigloo: PARTS.igloo, bigsupply: PARTS.supplybox });
+    bigstall: PARTS.stall, bigpalm: PARTS.palm, bigtent: PARTS.tent, bigbox: PARTS.container, bigacacia: PARTS.acacia, bigigloo: PARTS.igloo, bigsupply: PARTS.supplybox, biggyesu: PARTS.gyesu });
   // Every other chunky box part (a car body, a kiosk, a crate) gets rounded edges. Thin trims, rails and lamps stay boxes, and so
   // do the kinds that cast gameplay shade (CASTERS), whose parts the shade rule models.
   for (const [type, parts] of Object.entries(PARTS)) {
@@ -1168,6 +1181,9 @@
         g.beginPath(); g.moveTo(14, 54); g.lineTo(2, 34); g.lineTo(2, 74); g.fill(); g.fillStyle = '#5b4290'; g.fillRect(48, 80, 32, 12); },
       copter(g) { g.fillStyle = '#7fc8ff'; g.beginPath(); g.ellipse(58, 68, 30, 22, 0, 0, 7); g.fill(); g.fillRect(80, 62, 40, 8); g.fillStyle = '#e6f8ff'; g.beginPath(); g.ellipse(48, 64, 13, 11, 0, 0, 7); g.fill();
         g.fillStyle = '#3a2860'; g.fillRect(8, 38, 100, 6); g.fillRect(55, 40, 6, 12); g.fillRect(112, 52, 6, 26); g.fillRect(36, 94, 46, 5); },
+      earth(g) { g.fillStyle = '#4f8fd8'; g.beginPath(); g.arc(64, 64, 52, 0, 7); g.fill(); g.fillStyle = '#6fbf5a';
+        g.beginPath(); g.ellipse(46, 50, 18, 24, 0.4, 0, 7); g.fill(); g.beginPath(); g.ellipse(84, 82, 16, 12, -0.3, 0, 7); g.fill(); g.beginPath(); g.ellipse(80, 36, 8, 6, 0, 0, 7); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.ellipse(64, 20, 30, 6, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(60, 104, 26, 5, 0, 0, 7); g.fill(); },
       penguin(g) { g.fillStyle = '#26262e'; g.beginPath(); g.ellipse(64, 74, 28, 44, 0, 0, 7); g.fill(); g.fillStyle = '#f6f2e6'; g.beginPath(); g.ellipse(68, 80, 18, 34, 0, 0, 7); g.fill();
         g.fillStyle = '#f2b33a'; g.beginPath(); g.ellipse(58, 44, 8, 6, 0, 0, 7); g.fill(); g.fillStyle = '#e8732a'; g.beginPath(); g.moveTo(74, 40); g.lineTo(90, 44); g.lineTo(74, 48); g.fill();
         g.fillStyle = '#ffffff'; g.beginPath(); g.arc(68, 38, 4, 0, 7); g.fill(); g.fillStyle = '#26262e'; g.beginPath(); g.arc(69, 38, 2, 0, 7); g.fill(); g.fillStyle = '#e8732a'; g.fillRect(48, 114, 14, 6); g.fillRect(68, 114, 14, 6); },
@@ -1205,7 +1221,7 @@
     };
     // Each kind has a painted picture too (img/casters, tools/casters/pack.py), in the characters' own style (tester: the
     // flat shapes, the map and the characters "each go their own way"): the flat shape shows until it has loaded.
-    const FLAT_ONLY = new Set(['penguin', 'hotair']);
+    const FLAT_ONLY = new Set(['penguin', 'hotair', 'earth']);
     const casterTex = {}, casterBase = icon => casterTex[icon] || (casterTex[icon] = (() => {
       const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
       g.save(); g.scale(2, 2); g.shadowColor = 'rgba(30,12,60,.35)'; g.shadowBlur = 4; g.shadowOffsetY = 3; CASTER_ART[icon](g); g.restore();
@@ -1801,6 +1817,13 @@
           M('cone', '#f6f0dc', [0.6, 4, 0.6], [12, 12.5, 2], false, [0, 0, -1.9]); M('cone', '#f6f0dc', [0.6, 4, 0.6], [12, 12.5, -2], false, [0, 0, -1.9]);
           M('cyl', '#3a3a44', [0.2, 2, 0.2], [17, 7, 0]); M('sphere', '#ffe08a', [1.4, 1.6, 1.4], [17, 5.2, 0], true);
           eyes(DARK, 11.8, 18, 2.6, 0.7); break;
+        case 'okto': // the moon's giant jade rabbit: long ears with a lamp hung on one, a rice-cake pestle held up
+          M('sphere', color, [6, 7, 5.5], [0, 8, 0]); M('sphere', color, [4.6, 4.4, 4.4], [1.5, 18.5, 0]); M('sphere', '#ffffff', [2.4, 2.4, 2.4], [-5.5, 6, 0]);
+          M('capsule', color, [1.3, 4, 0.8], [0.5, 27.5, 2], false, [0.15, 0, 0]); M('capsule', color, [1.3, 4, 0.8], [0.5, 27.5, -2], false, [-0.15, 0, 0]);
+          M('capsule', '#ffc8d8', [0.7, 3.2, 0.3], [1.2, 27.5, 2], false, [0.15, 0, 0]); M('capsule', '#ffc8d8', [0.7, 3.2, 0.3], [1.2, 27.5, -2], false, [-0.15, 0, 0]);
+          M('sphere', '#ff8fb1', [0.6, 0.5, 0.6], [5.9, 18, 0]); M('cyl', '#a0784a', [0.8, 12, 0.8], [5, 14, -5], false, [0.3, 0, 0.2]); M('cyl', '#a0784a', [1.6, 3, 1.6], [6.2, 20, -6.8], false, [0.3, 0, 0.2]);
+          M('cyl', '#3a3a44', [0.2, 2, 0.2], [0.5, 32, 3]); M('sphere', '#ffe08a', [1.2, 1.4, 1.2], [0.5, 30.4, 3.6], true);
+          eyes('#ff5e8a', 5.2, 19.5, 1.7, 0.7); break;
         case 'captain': // the playground's boss kid: a cap with its brim forward, a striped shirt, a flashlight
           M('cyl', color, [5, 14, 5], [0, 7, 0]); M('cyl', '#f4f1ea', [5.2, 2, 5.2], [0, 9, 0]); M('sphere', SKIN, [5, 5, 5], [0, 19, 0]);
           M('cyl', '#e2674f', [5.3, 1.8, 5.3], [0, 22.6, 0]); M('box', '#e2674f', [4.5, 0.6, 5], [4.5, 22, 0]);

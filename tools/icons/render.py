@@ -19,7 +19,7 @@ SIGNATURE = {  # the thing each map is remembered by
     'market': 'stall', 'crossing': 'umbrella', 'stadium': 'ball', 'harbor': 'boat', 'construction': 'excavator',
     'park': 'carousel', 'beach': 'parasol', 'desert': 'camel', 'farm': 'cow', 'xmas': 'xtree',
     'space': 'rocket', 'aquarium': 'penguin', 'onsen': 'bather', 'nightmarket': 'lantern', 'airport': 'suitcase', 'playground': 'slide',
-    'arctic': 'polarbear', 'antarctic': 'emperor', 'savanna': 'giraffe',
+    'arctic': 'polarbear', 'antarctic': 'emperor', 'savanna': 'giraffe', 'lunar': 'moonrabbit',
 }
 # The instance color each kind gets in the world (index.html TYPES): its first listed color.
 colors = dict(re.findall(r"^\s+(\w+):\s*\{ r: \d+,\s*color: '(#[0-9a-f]{6})'", (WWW / 'index.html').read_text(), re.M))

@@ -1,4 +1,4 @@
-// Layer: Unit — the 240-level table from www/stages.js (ids, goal labels, reachable goals, difficulty curve), no DOM.
+// Layer: Unit — the 250-level table from www/stages.js (ids, goal labels, reachable goals, difficulty curve), no DOM.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const St = require('../www/stages.js');
@@ -7,14 +7,14 @@ const { STAGES, THEMES, goalLabel, EVENT_LEVELS, activeEvents, REGIONS, REGION_S
 const spawned = (s, what) => (s.small.find(([t]) => t === what) || [0, 0])[1];
 const scoreGoal = s => s.goals[0].n;
 
-test('240 levels numbered in ladder order; the first 21 regions keep ids L1..L210 in their old order, an added region its own key', () => {
-  assert.equal(STAGES.length, 240);
+test('250 levels numbered in ladder order; the first 21 regions keep ids L1..L210 in their old order, an added region its own key', () => {
+  assert.equal(STAGES.length, 250);
   STAGES.forEach((s, i) => assert.ok(s.name.startsWith(`${i + 1}. `), s.id));
   const old = STAGES.filter(s => /^L\d+$/.test(s.id)).map(s => s.id);
   assert.deepEqual(old, Array.from({ length: 210 }, (_, i) => 'L' + (i + 1)), 'saved stars stay on the levels they were won on');
-  for (const [key, theme] of [['AR', 'arctic'], ['AN', 'antarctic'], ['SV', 'savanna']])
+  for (const [key, theme] of [['AR', 'arctic'], ['AN', 'antarctic'], ['SV', 'savanna'], ['MO', 'lunar']])
     assert.deepEqual(STAGES.filter(s => s.theme === theme).map(s => s.id), Array.from({ length: 10 }, (_, i) => key + (i + 1)), theme);
-  assert.equal(new Set(STAGES.map(s => s.id)).size, 240);
+  assert.equal(new Set(STAGES.map(s => s.id)).size, 250);
 });
 
 test('every goal has a label and three goals per level', () => {
@@ -50,14 +50,14 @@ test('difficulty never drops from one level to the next within a theme', () => {
   }
 });
 
-test('the ladder is 24 regions of 10 levels, one map each, in REGIONS order; snow, hanok and the poles lower the sun, beach and desert raise it', () => {
+test('the ladder is 25 regions of 10 levels, one map each, in REGIONS order; snow, hanok and the poles lower the sun, beach and desert raise it', () => {
   const ladder = Object.keys(THEMES).filter(k => !THEMES[k].event);
   assert.deepEqual(REGIONS.map(r => r.theme).sort(), ladder.sort());
   REGIONS.forEach((r, k) => STAGES.slice(k * REGION_SIZE, (k + 1) * REGION_SIZE).forEach(s => assert.equal(s.theme, r.theme, s.id)));
   const DEFAULT = 65 * Math.PI / 180;
   assert.equal(REGIONS.length * REGION_SIZE, STAGES.length);
   for (const s of STAGES) {
-    if (['snow', 'hanok', 'space', 'nightmarket', 'arctic', 'antarctic'].includes(s.theme)) assert.ok(s.sunMax < DEFAULT, s.id); // hanok: low houses need a low sun to shade anything; the station's far sun and the market's dusk are low too
+    if (['snow', 'hanok', 'space', 'nightmarket', 'arctic', 'antarctic', 'lunar'].includes(s.theme)) assert.ok(s.sunMax < DEFAULT, s.id); // hanok: low houses need a low sun to shade anything; the station's far sun and the market's dusk are low too
     else if (s.theme === 'beach' || s.theme === 'desert') assert.ok(s.sunMax > DEFAULT, s.id);
     else assert.equal(s.sunMax, undefined, s.id);
   }
@@ -124,8 +124,8 @@ test('every theme declares a building look the renderer knows (wall texture and 
 
 test('every region has its own boss, in the style of its map, and the boss goal carries that name', () => {
   const bosses = St.STAGES.filter(s => s.twist === 'boss').map(s => s.boss);
-  assert.equal(bosses.length, 24);
-  assert.equal(new Set(bosses.map(b => b.id)).size, 24, 'twenty-four different figures');
+  assert.equal(bosses.length, 25);
+  assert.equal(new Set(bosses.map(b => b.id)).size, 25, 'twenty-five different figures');
   for (const b of bosses) assert.ok(b.name && b.text && b.tip && /^#[0-9a-f]{6}$/.test(b.color) && b.r >= 30, b.id);
   const by = Object.fromEntries(St.STAGES.filter(s => s.twist === 'boss').map(s => [s.theme, s]));
   assert.equal(by.hanok.boss.name, '도깨비');
@@ -175,7 +175,8 @@ test('the later maps follow the first fifteen, the poles next to the snow villag
   const at = t => REGIONS.findIndex(r => r.theme === t);
   assert.deepEqual([at('arctic'), at('antarctic')], [at('snow') + 1, at('snow') + 2]);
   assert.equal(at('savanna'), at('desert') + 1);
-  assert.equal(STAGES[149].sunDrain, STAGES[239].sunDrain, 'light hurts no more after level 150');
+  assert.equal(at('lunar'), at('space') + 1);
+  assert.equal(STAGES[149].sunDrain, STAGES[STAGES.length - 1].sunDrain, 'light hurts no more after level 150');
   assert.ok(STAGES[0].sunDrain < STAGES[149].sunDrain);
   for (const r of REGIONS.slice(15).concat(REGIONS.filter(added))) {
     const t = THEMES[r.theme], L = STAGES.filter(s => s.theme === r.theme);
