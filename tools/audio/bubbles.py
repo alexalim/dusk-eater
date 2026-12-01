@@ -1,0 +1,72 @@
+"""Bubble sounds for swallowing things (tester: "물체랑 닿을 때 너무 깽깽깽깽 … 버블버블하게 귀여운 소리로").
+
+Each material's eat sound is a little cluster of bubbles instead of a knock or a clang: a bubble is a sine whose pitch
+rises as it closes (the "뽁"), with a 2 ms start and a quick fade. The material only sets how many bubbles, how big
+(lower = bigger) and how fast they come: a building is a slow gurgle of big ones, a soft toy a few tiny ones.
+Writes plain 44.1 kHz WAV files; they are softened, levelled and AAC-encoded with FFmpeg afterwards.
+
+usage: python3 tools/audio/bubbles.py <outdir>   (no dependencies)
+"""
+import math
+import random
+import struct
+import sys
+import wave
+
+SR = 44100
+# name: (bubbles, base pitch Hz, pitch spread, gap s, bubble length s, pitch rise)
+MATERIALS = {
+    'eat_pop':      (2, 760, 0.25, 0.055, 0.07, 0.9),
+    'eat_soft':     (3, 980, 0.20, 0.040, 0.05, 0.8),
+    'eat_plant':    (3, 640, 0.25, 0.050, 0.07, 0.9),
+    'eat_wood':     (2, 480, 0.20, 0.060, 0.09, 0.8),
+    'eat_metal':    (2, 820, 0.15, 0.060, 0.08, 0.7),
+    'eat_stone':    (2, 360, 0.15, 0.070, 0.10, 0.8),
+    'eat_balloon':  (3, 900, 0.30, 0.045, 0.06, 1.1),
+    'eat_bicycle':  (3, 560, 0.25, 0.050, 0.07, 0.9),
+    'eat_car':      (4, 320, 0.30, 0.060, 0.11, 0.8),
+    'eat_bus':      (5, 260, 0.30, 0.065, 0.13, 0.8),
+    'eat_boat':     (5, 300, 0.35, 0.060, 0.12, 0.9),
+    'eat_building': (6, 220, 0.35, 0.075, 0.15, 0.8),
+    'eat_fountain': (10, 820, 0.50, 0.030, 0.05, 1.0),
+}
+
+
+def bubble(buf, at, f0, dur, rise, amp):
+    """Add one bubble at `at` seconds: f rises from f0 to f0 * (1 + rise), a 2 ms start, an exponential fade."""
+    n0, n = int(at * SR), int(dur * SR)
+    phase = 0.0
+    for i in range(n):
+        t = i / SR
+        f = f0 * (1 + rise * (t / dur) ** 1.5)
+        phase += 2 * math.pi * f / SR
+        env = min(1.0, t / 0.002) * math.exp(-t / (dur * 0.35))
+        j = n0 + i
+        if j < len(buf):
+            buf[j] += amp * env * math.sin(phase)
+
+
+def render(name, spec, seed):
+    count, base, spread, gap, dur, rise = spec
+    rnd = random.Random(seed)
+    total = gap * (count - 1) + dur * 1.6 + 0.08
+    buf = [0.0] * int(total * SR)
+    for k in range(count):
+        at = k * gap * rnd.uniform(0.75, 1.25)
+        f0 = base * (1 + rnd.uniform(-spread, spread)) * (1 + 0.08 * k)  # the cluster drifts up a little: it bubbles away
+        bubble(buf, at, f0, dur * rnd.uniform(0.8, 1.2), rise, rnd.uniform(0.55, 0.9) * (1 - 0.06 * k))
+    peak = max(abs(x) for x in buf) or 1
+    return [x / peak * 0.8 for x in buf]
+
+
+def write(path, samples):
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(b''.join(struct.pack('<h', int(max(-1, min(1, x)) * 32767)) for x in samples))
+
+
+if __name__ == '__main__':
+    out = sys.argv[1]
+    for k, (name, spec) in enumerate(MATERIALS.items()):
+        write(f'{out}/{name}.wav', render(name, spec, 100 + k))
+        print(name)

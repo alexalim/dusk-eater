@@ -29,6 +29,9 @@ Healing pass (2026-12-01): all 29 `bgm/*.m4a` re-rendered the same way from the 
 `tools/audio/score.mjs`, and the 17 effects above re-rendered on harp, piano, nylon guitar, strings, flute and a warm pad
 (no bells or mallets). The other effects (eat_balloon … eat_wood, dash, spit, sunlight, yuck, rain, wind) are the v2
 procedural audio softened with FFmpeg (high shelf, low-pass, soft start, short echo); no new source audio.
+Bubble pass (same day): the eat sounds for things (eat_pop, eat_soft, eat_plant, eat_wood, eat_metal, eat_stone, eat_balloon,
+eat_bicycle, eat_car, eat_bus, eat_boat, eat_building, eat_fountain) are new: little clusters of synthesized bubbles
+written by `tools/audio/bubbles.py` (plain sine chirps, no source audio), then low-passed, echoed and levelled with FFmpeg.
 
 FluidR3_GM — Copyright © 2000-2002, 2008 Frank Wen; Copyright © 2008 Toby Smithe. Released under the MIT license:
 

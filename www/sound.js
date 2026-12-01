@@ -100,6 +100,7 @@
   const SOFT = ['snowman', 'candy', 'ball', 'buoy', 'sandcastle', 'xtree', 'icecream', 'backpack', 'igloo', 'snowball', 'ricesack', 'popcorn', 'carpet', 'paperkite', 'teddy', 'neckpillow', 'spacefood', 'candycane', 'shoppingbag', 'sunhat', 'mittens', 'cementbag', 'fishnet', 'hulahoop', 'goldfish', 'memilmuk', 'cottoncandy', 'earband', 'picnicmat', 'spicesack', 'manju', 'weatherballoon', 'cocoa', 'ricecake'];
   const STONE = ['statue', 'pagoda', 'bricks', 'stonelamp', 'coral', 'oasiswell', 'tagine', 'touchpool', 'iceblock', 'meteorite', 'termite'];
   const lastVoices = []; // the kinds voiced most recently (tests read this)
+  let lastBubble = -1; // when the last thing's bubble started (voiceOf)
   const EAT_FILE = t => ['car', 'taxi', 'foodtruck', 'scooter'].includes(t) ? 'eat_car' : ['bus', 'tractor', 'excavator'].includes(t) ? 'eat_bus'
     : ['boat', 'bicycle', 'balloon', 'fountain', 'carousel', 'reindeer', 'building'].includes(t) ? 'eat_' + t
     : PLANTS.includes(t) ? 'eat_plant' : METAL.includes(t) ? 'eat_metal' : WOOD.includes(t) ? 'eat_wood' : STONE.includes(t) ? 'eat_stone'
@@ -113,6 +114,12 @@
     if (!ctx || ctx.state !== 'running') return;
     let file = EAT_FILE(type);
     if (file === 'eat_person') file = personFile(type);
+    // things (not people or animals) bubble (tools/audio/bubbles.py); a run of them in one sweep would pile up into a
+    // rattle (tester: "깽깽깽깽"), so a thing's bubble is skipped while the one before it has only just begun
+    if (!file || /^eat_(pop|soft|plant|wood|metal|stone|balloon|bicycle|car|bus|boat|building|fountain)$/.test(file)) {
+      if (ctx.currentTime - lastBubble < 0.07) return;
+      lastBubble = ctx.currentTime;
+    }
     sample(file || 'eat_pop', { vol: 0.6, rate: R(0.94, 1.06) }); // anything without its own sound: a pop
   }
 
