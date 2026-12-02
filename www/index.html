@@ -577,7 +577,12 @@
   #select .topbar { position: sticky; top: calc(-24px - env(safe-area-inset-top)); z-index: 4; height: 36px; box-sizing: content-box;
     padding: calc(env(safe-area-inset-top) + 8px) 0 8px; margin-top: calc(-24px - env(safe-area-inset-top));
     background: #170a2e; box-shadow: 0 0 0 100vmax #170a2e; clip-path: inset(0 -100vmax); }
-  #select .pager { top: 36px; } /* sticky offsets count from inside the screen's top padding: bar 52 + gap 8 - padding 24 */
+  /* The same places as the title (tester, build 143: "황혼 레벨 넘어갈 때 상단 배치가 달라서 … 이동이 많아짐"): a row with the
+     way back and the shop, then gems and hearts in the title's order on a second row, so nothing jumps between screens. */
+  #select .topbar { flex-wrap: wrap; height: 80px; align-content: flex-start; width: calc(100% + 16px); max-width: 396px; margin-left: -8px; margin-right: -8px; }
+  #select .topbar .strip { flex-basis: 100%; display: flex; gap: 8px; margin-top: 16px; }
+  #select .topbar .strip .chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; font-size: 13px; }
+  #select .pager { top: 80px; } /* sticky offsets count from inside the screen's top padding: bar 96 + gap 8 - padding 24 */
   .chip { padding: 8px 14px; border-radius: 999px; background: var(--card); color: var(--text); font-weight: 800; font-size: 14px; cursor: pointer; }
   #shop { justify-content: flex-start; }
   #shop h3 { margin: 6px 0 0; width: min(100%, 380px); text-align: left; font-size: 15px; color: var(--muted); }
@@ -864,7 +869,8 @@
   </div>
 </div>
 <div id="select" class="overlay hidden">
-  <div class="topbar"><span class="chip" id="btn-select-back">‹ 처음으로</span><span class="gem heart-count"></span><span class="gem gem-count"></span><span class="chip" id="btn-shop-map">상점</span></div>
+  <div class="topbar"><span class="chip" id="btn-select-back">‹ 처음으로</span><span class="chip" id="btn-shop-map">상점</span>
+    <div class="strip"><span class="chip gem gem-count"></span><span class="chip gem heart-count"></span></div></div><!-- the title's layout: back where ⓘ is, the shop where 계정 is, gems then hearts on the row under -->
   <h2>황혼 레벨</h2>
   <div id="map"></div>
   <div class="sheet" id="sheet"></div>
