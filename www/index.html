@@ -442,9 +442,6 @@
   .mcard .claim { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 6px 0; border-radius: 999px; font-family: var(--display); font-size: 13px; color: #fff; }
   .mcard .claim.ready { padding: 6px 12px; background: var(--star); color: #2a1a05; cursor: pointer; }
   .mcard .claim .ico { width: 16px; height: 16px; vertical-align: -3px; }
-  .mcard .mwon { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .mbadge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.18); font: 12px var(--display); }
-  .mbadge .ico { width: 16px; height: 16px; }
   .mtitle { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0 8px; } .mtitle b { font-size: 16px; } .mtitle small { color: #a595b5; font-size: 12px; }
   .info-body h4 { margin: 12px 0 4px; font-size: 16px; }
   .info-body p { margin: 6px 0; max-width: none; font-size: 14px; color: #4a3d66; } /* dark text: the window is light */
@@ -2760,12 +2757,11 @@
     const chest = w.challenge.date === day && w.challenge.chest;
     // the monthly quest on top (Duolingo-style): points from every mission reward this month, the month's badge at the goal
     const mo = Challenge.monthStatus(w, day), hoursLeft = Math.max(1, Math.ceil((new Date(day + 'T24:00:00') - today()) / 36e5));
-    const won = (w.monthBadges || []).map(m => `<span class="mbadge">${ico('medal')} ${+m.slice(5)}월</span>`).join('');
     $('missions-body').innerHTML = `<div class="mcard"><div class="mhead"><b>${mo.label} 퀘스트</b><small>${mo.daysLeft}일 남음</small></div>
         <p>이달에 미션 보상을 ${mo.goal}개 받으면 ${mo.label}의 배지와 <span class="gem">${GEM}${mo.gems}</span></p>
         <span class="bar"><i style="width:${Math.min(100, mo.points / mo.goal * 100)}%"></i></span>
         <div class="mrow"><small>${mo.points} / ${mo.goal}</small><span class="claim${mo.done && !mo.claimed ? ' ready' : ''}" id="btn-month">${mo.claimed ? '받음' : mo.done ? '배지 받기' : `${ico('medal')} ${mo.label}의 배지`}</span></div>
-        ${won ? `<div class="mwon">${won}</div>` : ''}</div>
+        </div><!-- only this month here (tester: "12월이라면서 11월 메달이 보임"); every month's badge is on the badges screen -->
       <div class="mtitle"><b>오늘의 미션</b><small>자정까지 ${hoursLeft}시간</small></div>
       <div class="chestrow">${ico('gift')}<span style="flex:1"><b>세 개 모두 받으면 보물 상자</b><br><small>${rewardText(Challenge.CHEST)}</small></span>
         <span class="mission"><span class="claim${all && !chest ? ' ready' : ''}" id="btn-chest">${chest ? '받음' : all ? '열기' : `${list.filter(m => m.claimed).length}/3`}</span></span></div>` +
