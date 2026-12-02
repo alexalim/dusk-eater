@@ -49,6 +49,16 @@ MATERIALS = {
     'eat_cow':         (2, 340, 0.08, 0.100, 0.13, 0.6),
     'eat_zombie':      (2, 380, 0.05, 0.110, 0.13, -0.3),
     'yuck':            (3, 420, 0.05, 0.100, 0.12, -0.35),
+    # the last instrument effects heard in play (tester: "기계음 같은 건 웬만하면 제거하고 귀엽게"): a clock tick, a hit, a
+    # shard, a spit, growing a tier, nightfall and the reindeer were plucked strings, a cello thud and a synth pad; now a
+    # tiny 톡, a low 퐁퐁, a sparkle that bubbles up, a 퐁, a rising run, a slow soft fall and a jingle of bubbles
+    'tick':            (1, 1250, 0.02, 0.000, 0.04, 0.4),
+    'hit':             (3, 300, 0.10, 0.060, 0.12, 0.6),
+    'shard':           (4, 1100, 0.08, 0.050, 0.06, 0.9),
+    'spit':            (2, 560, 0.05, 0.050, 0.08, 0.8),
+    'grow':            (6, 520, 0.03, 0.060, 0.08, 0.8),
+    'night':           (5, 700, 0.03, 0.140, 0.14, -0.3),
+    'eat_reindeer':    (3, 900, 0.10, 0.050, 0.06, 0.8),
 }
 
 

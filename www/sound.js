@@ -142,13 +142,17 @@
   };
   const lastSaid = []; // the words said most recently (tests read this)
   let saidAt = -9;
+  // The voice is off (tester: "훼액 휘잉 거리는 거 비호감, 뿅뿅만" and "기계음 같은 건 웬만하면 제거"): the sung syllables
+  // bent in pitch read as a machine whining. The words are still chosen and recorded (lastSaid, lastSpoken), only not
+  // played, so turning it back on is this one switch.
+  const VOICE_ON = false;
   function say(word, { at = 0, vol = 0.75, every = 0 } = {}) {
     if (!WORDS[word]) return;
     if (ctx && ctx.state === 'running' && every && ctx.currentTime - saidAt < every) return; // the frequent ones keep a gap
     lastSaid.push(word); if (lastSaid.length > 20) lastSaid.shift();
     if (!ctx || ctx.state !== 'running') return;
     saidAt = ctx.currentTime;
-    sample(`voice_${word}_${1 + Math.floor(Math.random() * 3)}`, { vol, at });
+    if (VOICE_ON) sample(`voice_${word}_${1 + Math.floor(Math.random() * 3)}`, { vol, at });
   }
   // Dusk reads a line aloud in babble (tester: "a voice for Dusk's lines"): one sung syllable per Hangul syllable, on
   // that syllable's vowel (choir or voice), each pitched a little apart; a closing consonant makes it shorter, a ! or ?
@@ -170,7 +174,7 @@
     const syl = syllables(String(text)).slice(0, 12);
     if (!syl.length) return;
     lastSpoken.push(text); if (lastSpoken.length > 20) lastSpoken.shift();
-    if (!ctx || ctx.state !== 'running' || ctx.currentTime < spokeUntil) return; // one line at a time
+    if (!VOICE_ON || !ctx || ctx.state !== 'running' || ctx.currentTime < spokeUntil) return; // one line at a time
     const base = R(1.08, 1.2); // the syllables were sung at C5; Dusk speaks a little above that
     let at = 0.02;
     syl.forEach((s, i) => {
@@ -203,12 +207,11 @@
     yuck() { sample('yuck'); }, // 으엑: a zombie went down
     shard(kind) { sample('shard', { rate: kind === 'bolt' ? semis(5) : kind === 'cloud' ? semis(-7) : 1 }); }, // higher for the bolt
     dash() { sample('dash', { vol: 0.35, rate: R(0.95, 1.05) }); }, // quick footsteps while the bolt lasts
-    rain(dur) { sample('rain', { vol: 0.5, loopFor: dur }); }, // a shower for its length
-    wind(dur) { sample('wind', { vol: 0.5, loopFor: dur }); }, // a cloud front rolling in
+    rain() {}, wind() {}, // a shower and a cloud front are seen, not heard: the loops were a hiss and a whoosh ("휘잉")
     parade() { sample('parade'); }, // a little march
-    // Riders screaming as the body passes a ride (tester: "꺄아아악~"): the high voice, raised and stacked a beat apart
-    // like a car full of people; `n` voices (a coaster screams longest, the wheel only gasps).
-    scream(n = 3) { for (let i = 0; i < n; i++) sample('eat_person_high', { vol: 0.3, rate: R(1.25, 1.45), at: i * 0.11 }); },
+    // Passing a ride (tester: "꺄아아악~", later "지나갈 때 훼액 휘잉 … 뿅뿅만"): the word pops up on screen and the ride
+    // answers with `n` little pops a beat apart, each a step higher (a coaster the most, the wheel one).
+    scream(n = 3) { for (let i = 0; i < n; i++) sample('eat_pop', { vol: 0.3, rate: semis(5 + i * 2), at: i * 0.09 }); },
     combo(n) { sample('combo', { vol: 0.5, rate: semis(Math.min(12, n)) }); }, // each link a step higher
     win() { sample('win'); say('hehe', { at: 0.6 }); },
     lose() { sample('lose'); say('hing', { at: 0.55 }); },
