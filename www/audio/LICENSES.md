@@ -25,6 +25,10 @@ Scripts: `tools/audio/render.mjs` (BGM), `tools/audio/sfx.mjs` (effects). Source
 `fluid-soundfont-gm` 3.1-5.3 (`FluidR3_GM.sf2`). The character's voice (every voice_* file: the seven words in three takes, and voice_blip_a/o for dialogue) is
 sung by FluidR3_GM's choir (52) and voice (53) samples. The other effects remain v2 procedural audio.
 
+Plucked pass (2026-12-02): every `bgm/*.m4a` (the 9 `_pd` tracks too) re-rendered the same way with the score's bowed,
+sung and breathy parts on plucked instruments (string pad → nylon guitar, violins → pizzicato, cello and double bass →
+acoustic bass, choir → harp, shakuhachi → recorder) and less reverb; level_up and win re-rendered with a guitar and a harp
+in place of the warm pad and the strings. Same soundfont (FluidR3_GM, MIT), same renderer.
 Healing pass (2026-12-01): all 29 `bgm/*.m4a` re-rendered the same way from the slower, gentler crescendo arrangement in
 `tools/audio/score.mjs`, and the 17 effects above re-rendered on harp, piano, nylon guitar, strings, flute and a warm pad
 (no bells or mallets). The other effects (eat_balloon … eat_wood, dash, spit, sunlight, yuck, rain, wind) are the v2
@@ -34,6 +38,8 @@ eat_bicycle, eat_car, eat_bus, eat_boat, eat_building, eat_fountain) are new: li
 written by `tools/audio/bubbles.py` (plain sine chirps, no source audio), then low-passed, echoed and levelled with FFmpeg.
 Later the same way: gulp_small, gulp_big, combo, dash, sunlight, the people and animal eat sounds (eat_person_high/low,
 eat_cat, eat_chicken, eat_gull, eat_sheep, eat_camel, eat_cow, eat_zombie) and yuck.
+Last bubble pass: tick, hit, shard, spit, grow, night and eat_reindeer are bubbles from the same script too. The voice
+files (voice_*) stay in the bundle but are no longer played, nor are rain and wind (sound.js).
 
 Christmas track (`bgm_xmas.m4a`): its two tunes are public-domain carols — "Jingle Bells" (James Lord Pierpont,
 published 1857) and "Deck the Halls" (traditional Welsh air "Nos Galan"; English words 1862). Only the melodies

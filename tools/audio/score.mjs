@@ -10,8 +10,11 @@ import * as fs from 'node:fs/promises';
 
 const PPQ = 480, SR = 44100;
 // GM programs (0-based)
-const G = { piano: 0, nylon: 24, violins: 48, slowstr: 49, choir: 52, horn: 60, oboe: 68, bassoon: 70, clarinet: 71, flute: 73,
-  shaku: 77, cello: 42, contra: 43, harp: 46, timp: 47, trem: 44 };
+// Plucked and struck, not bowed or sung (tester: "신시사이저 … 쉬익 쎄엥 거려서 비호감"): the roles keep their names, but the
+// sustained string pad is a nylon guitar, the violins pizzicato, the cello and double bass a plucked bass, the choir a
+// harp and the shakuhachi (all breath) a recorder; the crescendo stays (expression on the guitar, the timpani roll).
+const G = { piano: 0, nylon: 24, violins: 45, slowstr: 24, choir: 46, horn: 60, oboe: 68, bassoon: 70, clarinet: 71, flute: 73,
+  shaku: 74, cello: 32, contra: 32, harp: 46, timp: 47, trem: 45 };
 // Progressions as scale degrees, one chord per bar (two in a bar as [a, b]). Seventh chords are added by `ext`.
 const PROG = {
   maj: { A: [4, 5, 3, 6, 2, 5, 1, 1], A2: [1, 3, 6, 4, 2, 5, 1, 1], B: [6, 4, 1, 5, 6, 4, [2, 4], 5], END: [4, 5, 3, 6, 2, 4, [2, 4], 5] },
@@ -234,7 +237,7 @@ function compose(name, t0) {
     const p = +prog;
     const vol = { [G.piano]: 104, [G.slowstr]: 92, [G.violins]: 84, [G.cello]: 88, [G.contra]: 84, [G.harp]: 80, [G.timp]: 92, [G.horn]: 76, [G.choir]: 70 }[p] ?? 92;
     const pan = { [G.violins]: 44, [G.harp]: 84, [G.cello]: 76, [G.contra]: 70, [counter]: 52, [G.horn]: 74 }[p] ?? 64;
-    head.push([0, [0xc0 | c, p]], [0, [0xb0 | c, 7, vol]], [0, [0xb0 | c, 10, pan]], [0, [0xb0 | c, 91, 118]], [0, [0xb0 | c, 93, p === G.slowstr ? 40 : 10]],
+    head.push([0, [0xc0 | c, p]], [0, [0xb0 | c, 7, vol]], [0, [0xb0 | c, 10, pan]], [0, [0xb0 | c, 91, 80]], [0, [0xb0 | c, 93, p === G.slowstr ? 40 : 10]],
       [0, [0xb0 | c, 11, p === G.slowstr ? 70 : 110]], [0, [0xb0 | c, 74, p === G.piano ? 50 : 64]]); // 74: brightness, a little darker on the piano
   }
   const all = [...head, ...ev.filter(e => e[0] < END)].sort((a, b) => a[0] - b[0] || ((a[1][0] & 0xf0) === 0x80 ? -1 : 0) - ((b[1][0] & 0xf0) === 0x80 ? -1 : 0));

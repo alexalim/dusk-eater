@@ -71,3 +71,36 @@ test('effects bus is halved and switches restore the start-up levels', () => {
   assert.ok(DuskSound.BUS.sfx <= 0.3, `effects bus ${DuskSound.BUS.sfx}`);
   assert.ok(!/level = kind === 'sfx' \? 0\.6/.test(src) && /BUS\[kind\]/.test(src), 'setOn uses the shared levels');
 });
+
+// Layer: Unit — cute sounds only (tester: "훼액 휘잉 … 뿅뿅만", "기계음 … 제거하고 귀엽게"): the sung voice is off, the
+// wind and rain loops are gone and a ride answers with pops; the instrument effects heard in play are bubbles now.
+test('in play only bubbles: no voice, no wind or rain loop, rides pop', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const src = fs.readFileSync(path.join(__dirname, '../www/sound.js'), 'utf8');
+  assert.match(src, /const VOICE_ON = false;/);
+  assert.match(src, /rain\(\) \{\}, wind\(\) \{\}/);
+  assert.match(src, /scream\(n = 3\) \{[^}]*'eat_pop'/);
+  const bub = fs.readFileSync(path.join(__dirname, '../tools/audio/bubbles.py'), 'utf8');
+  for (const n of ['tick', 'hit', 'shard', 'spit', 'grow', 'night', 'eat_reindeer']) assert.match(bub, new RegExp(`'${n}':\\s+\\(`), `${n} is a bubble`);
+});
+
+// Layer: Unit — no synth pad in any effect (tester: "신시사이저 … 쉬익 쎄엥"): GM 88-103 (pads, synth effects) are out.
+test('effect cues use acoustic instruments only, no synth pads', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const src = fs.readFileSync(path.join(__dirname, '../tools/audio/sfx.mjs'), 'utf8');
+  const progs = [...src.matchAll(/prog: \{([^}]*)\}/g)].flatMap(m => [...m[1].matchAll(/\d+:\s*(\d+)/g)].map(x => Number(x[1])));
+  assert.ok(progs.length > 10, 'cues found');
+  assert.deepEqual(progs.filter(p => p >= 88 && p <= 103), [], 'no pad or synth-effect programs');
+});
+
+// Layer: Unit — music plucked and struck (tester: "신시사이저 … 쉬익 쎄엥"): no bowed strings (GM 40-44, 48-51), choir
+// or voice (52-54), breathy pipes (75-79) or synth pads and effects (88-103) in the score's instrument table.
+test('background music uses no bowed, sung, breathy or synth instruments', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const src = fs.readFileSync(path.join(__dirname, '../tools/audio/score.mjs'), 'utf8');
+  const table = src.match(/const G = \{([^}]*)\}/)[1];
+  const progs = [...table.matchAll(/(\w+):\s*(\d+)/g)].map(m => [m[1], Number(m[2])]);
+  const bad = progs.filter(([, p]) => (p >= 40 && p <= 44) || (p >= 48 && p <= 54) || (p >= 75 && p <= 79) || (p >= 88 && p <= 103));
+  assert.deepEqual(bad, []);
+  assert.match(src, /\[0, \[0xb0 \| c, 91, 80\]\]/, 'reverb send eased to 80');
+});
