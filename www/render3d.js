@@ -480,6 +480,9 @@
     anglerfish: [P('sphere', [0.7, 0.5, 0.5], 0.5, 'inst'), tilt(P('cone', [0.35, 0.35, 0.12], 0.5, 'inst', [-0.75, 0]), 0, 1.57), P('box', [0.5, 0.06, 0.45], 0.42, '#f4f1ea', [0.55, 0]), tilt(P('cyl', [0.03, 0.6, 0.03], 1.1, '#5a4a6a', [0.35, 0]), 0, -0.6), P('sphere', [0.12, 0.12, 0.12], 1.4, '#ffe08a', [0.6, 0], true)],
     treasure: [P('box', [1.0, 0.55, 0.65], 0.28, 'inst'), tilt(P('box', [1.0, 0.3, 0.65], 0.75, 'inst', [-0.2, 0]), 0, 0.6), P('box', [1.02, 0.08, 0.67], 0.56, '#e8c060'), P('sphere', [0.12, 0.1, 0.12], 0.7, '#ffe08a', [0.1, 0.1], true), P('sphere', [0.1, 0.08, 0.1], 0.7, '#9fe8ff', [-0.1, -0.1], true)],
     submarine: [tilt(P('capsule', [0.5, 0.9, 0.5], 0.6, 'inst'), 0, 1.57), P('cyl', [0.25, 0.4, 0.25], 1.1, 'inst', [0.2, 0]), P('sphere', [0.22, 0.22, 0.22], 0.65, '#9fe8ff', [1.05, 0], true), tilt(P('cone', [0.3, 0.3, 0.06], 0.6, '#3a3a44', [-1.1, 0]), 0, 1.57), P('box', [0.5, 0.05, 0.9], 0.6, '#3a3a44', [-0.8, 0])],
+    // Models only for the rule casters' pictures (tools/casters/render.py draws them into design/art/casters): nothing spawns these
+    cast_cloud: [P('sphere', [1.0, 0.75, 0.85], 1.0, '#ffffff'), P('sphere', [0.8, 0.65, 0.7], 1.0, '#ffffff', [0.9, 0.1]), P('sphere', [0.75, 0.6, 0.7], 0.95, '#f4f6ff', [-0.9, -0.1]),
+      P('sphere', [0.65, 0.55, 0.6], 1.55, '#ffffff', [0.35, 0]), P('sphere', [0.55, 0.45, 0.5], 1.45, '#ffffff', [-0.4, 0.05]), P('sphere', [1.6, 0.25, 0.9], 0.55, '#e6ecfa')],
     // market, crossing, stadium, construction
     grandma:   human('#c9c2d6', [P('box', [0.45, 0.35, 0.3], 0.8, '#d6608a', [0, 0.7])]),
     fruit:     [P('box', [1.4, 0.6, 1.0], 0.3, '#a0703c'), P('sphere', [0.3, 0.3, 0.3], 0.75, '#e5533d', [0.35, 0.2]),
@@ -1244,6 +1247,7 @@
         g.fillStyle = '#7fd6ff'; g.fillRect(16, 58, 14, 8); },
       lantern(g) { g.fillStyle = '#3a2a2a'; g.fillRect(58, 4, 12, 16); g.fillStyle = '#e8523a'; g.beginPath(); g.ellipse(64, 62, 40, 46, 0, 0, 7); g.fill(); g.fillStyle = '#ffd45e'; g.beginPath(); g.ellipse(64, 62, 14, 46, 0, 0, 7); g.fill();
         g.fillStyle = '#3a2a2a'; g.fillRect(48, 104, 32, 10); },
+      cloud(g) { g.fillStyle = 'rgba(255,255,255,.92)'; for (const [x, y, r] of [[40, 74, 26], [64, 62, 32], [90, 72, 26], [62, 82, 24]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } },
       steam(g) { g.fillStyle = 'rgba(255,255,255,.85)'; for (const [x, y, r] of [[44, 82, 26], [78, 78, 30], [60, 52, 26], [86, 44, 18], [38, 40, 14]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } },
       hook(g) { g.strokeStyle = '#f2c14e'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(64, 6); g.lineTo(64, 60); g.stroke();
         g.beginPath(); g.arc(64, 84, 24, -Math.PI / 2, Math.PI * 0.9); g.stroke(); g.fillStyle = '#3a2860'; g.fillRect(48, 2, 32, 12); },
@@ -2373,6 +2377,7 @@
         const size = c.r * (!c.sky ? 1.25 : c.r > 120 ? 0.85 : 1.4); // the blimp's patch is huge: the blimp itself stays a sane size
         sp.center.set(0.5, c.sky ? 0.5 : 0.08);
         sp.position.set(c.x, c.sky ? 75 + Math.sin(t * 1.3 + i) * 6 : 1.5, c.y); sp.scale.set(size, size, 1);
+        sp.material.opacity = c.icon === 'cloud' ? 0.55 : 1; // a drifting cloud lets the ground under it show through
       });
       goldRings.count = Math.min(MAX_GOLD, golden.length);
       for (let i = 0; i < goldRings.count; i++) {
@@ -2381,14 +2386,15 @@
       }
       goldRings.instanceMatrix.needsUpdate = true;
       const shardsL = f.shards || [];
-      shardGem.count = shardRing.count = shardBeam.count = Math.min(MAX_SHARDS, shardsL.length);
+      shardRing.count = shardBeam.count = Math.min(MAX_SHARDS, shardsL.length);
+      for (const m of Object.values(shardKinds)) m.count = 0;
       shardsL.slice(0, MAX_SHARDS).forEach((h, i) => {
         const c = tmpCol.set(SHARD_COL[h.kind] || 0xffffff), vis = h.blink ? (Math.sin(t * 14) > 0 ? 1 : 0.25) : 1;
-        dummy.position.set(h.x, 15 + Math.sin(t * 3 + i) * 3, h.y); dummy.rotation.set(0.6, t * 2, 0.3); dummy.scale.set(9 * vis, 13 * vis, 9 * vis); dummy.updateMatrix(); shardGem.setMatrixAt(i, dummy.matrix); shardGem.setColorAt(i, c);
+        dummy.position.set(h.x, 15 + Math.sin(t * 3 + i) * 3, h.y); dummy.rotation.set(0.6, t * 2, 0.3); dummy.scale.set(10 * vis, 10 * vis, 10 * vis); dummy.updateMatrix(); { const gm = shardKinds[h.kind] || shardKinds.bolt, j = gm.count++; gm.setMatrixAt(j, dummy.matrix); gm.setColorAt(j, c); }
         dummy.position.set(h.x, 1.3, h.y); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(14 * (1 + Math.sin(t * 5) * 0.1)); dummy.updateMatrix(); shardRing.setMatrixAt(i, dummy.matrix); shardRing.setColorAt(i, c);
         dummy.position.set(h.x, 45, h.y); dummy.rotation.set(0, t, 0); dummy.scale.set(6, 90, 6); dummy.updateMatrix(); shardBeam.setMatrixAt(i, dummy.matrix); shardBeam.setColorAt(i, c);
       });
-      for (const m of [shardGem, shardRing, shardBeam]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+      for (const m of [...Object.values(shardKinds), shardRing, shardBeam]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
       const spitsL = f.spits || [];
       spitBlob.count = spitRim.count = Math.min(MAX_SPITS, spitsL.length);
       spitsL.slice(0, MAX_SPITS).forEach((s, i) => {
