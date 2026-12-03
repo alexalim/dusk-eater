@@ -167,27 +167,32 @@ with sync_playwright() as p:
         f'start={q0} steps={steps}')
     # S16 level 1 tutorial: clock frozen until the first swallow, steps advance by doing; level 2 has none; skip works
     T = lambda: pg.evaluate(f"[{A}.tut && {A}.tut.i, document.querySelector('#tut-text').textContent, !document.querySelector('#tutorial').classList.contains('hidden')]")
+    # each step opens as a centered card with the world held still; "알겠어요" (#tut-ok) lets play go on
+    ok = lambda: pg.evaluate(f"{A}.tut && {A}.tut.card && document.querySelector('#tut-ok').dispatchEvent(new PointerEvent('pointerup'))")
     pg.evaluate(f'{A}.start(0)'); frames_wait(pg, 10)
     t0 = T(); sun0 = pg.evaluate("document.querySelector('#sun').style.left")
+    card0 = pg.evaluate("document.querySelector('#tutorial').classList.contains('card')")
+    pg.evaluate(f'{A}.tut.t = 99; {A}.tut.moved = 999'); frames_wait(pg, 5); held = pg.evaluate(f'{A}.tut.i')  # nothing advances under the card
+    pg.evaluate(f'{A}.tut.t = 0; {A}.tut.moved = 0'); ok(); frames_wait(pg, 3)
     # buildings are solid now, so walk the way with the most open room (spawns usually hug a building's shade)
     way = pg.evaluate(f'''(() => {{ const s = {A}.s, p = s.player;
       const free = (dx, dy) => {{ let d = 0; while (d < 400 && !s.buildings.some(b => b.state === 0 && p.x + dx * d > b.x - p.r && p.x + dx * d < b.x + b.w + p.r
         && p.y + dy * d > b.y - p.r && p.y + dy * d < b.y + b.d + p.r)) d += 5; return d; }};
       return [[1, 0], [-1, 0], [0, 1], [0, -1]].sort((a, c) => free(...c) - free(...a))[0]; }})()''')
-    drag(way[0] * 60, way[1] * 60, 3000); t1 = T()
+    drag(way[0] * 60, way[1] * 60, 3000); t1 = T(); ok(); frames_wait(pg, 3)
     sun1 = pg.evaluate("document.querySelector('#sun').style.left")  # steps 1-2: clock still frozen
     ate = pg.evaluate(f'{A}.s.stats.total')
-    pg.evaluate(f'{A}.tut.t = 10'); frames_wait(pg, 3); t1b = T()  # the timed "stay in shade" step
+    pg.evaluate(f'{A}.tut.t = 10'); frames_wait(pg, 3); t1b = T(); ok(); frames_wait(pg, 3)  # the timed "stay in shade" step
     # step 3 waits for a swallow: if the drag already swallowed something it passes at once
     expect_b = 2 if ate == 0 else 3
-    pg.evaluate(f'{A}.s.stats.total = 1'); frames_wait(pg, 8)
+    pg.evaluate(f'{A}.s.stats.total = 1'); frames_wait(pg, 8); ok(); frames_wait(pg, 8)
     t2 = T(); sun2 = pg.evaluate("document.querySelector('#sun').style.left")
     pg.evaluate(f'{A}.start(1)'); frames_wait(pg, 3); lv2 = T()
     pg.evaluate(f'{A}.start(0)'); frames_wait(pg, 3); pg.tap('#tut-skip'); frames_wait(pg, 3); skipped = T()
     rec('S16', 'level 1 tutorial: frozen clock until first swallow, steps advance, none on level 2, skippable',
-        t0[0] == 0 and t0[2] and '끌면' in t0[1] and t1[0] == 1 and t1b[0] >= expect_b and sun0 == sun1 == '0%' and t2[0] >= 3 and sun2 != '0%'
+        card0 and held == 0 and t0[0] == 0 and t0[2] and '끌면' in t0[1] and t1[0] == 1 and t1b[0] >= expect_b and sun0 == sun1 == '0%' and t2[0] >= 3 and sun2 != '0%'
         and lv2[0] is None and not lv2[2] and skipped[0] is None and not skipped[2],
-        f'start={t0[:1]} after_drag={t1[0]} ate_while_dragging={ate} after_wait={t1b[0]} sun {sun0}->{sun1}->{sun2} after_swallow={t2[0]} level2={lv2[0]} skipped={skipped[0]}')
+        f'card={card0} held={held} start={t0[:1]} after_drag={t1[0]} ate_while_dragging={ate} after_wait={t1b[0]} sun {sun0}->{sun1}->{sun2} after_swallow={t2[0]} level2={lv2[0]} skipped={skipped[0]}')
     # S17 Christmas event: no tab before Dec 1; a tab and 10 levels from Dec 1; 15 event stars grant the santa skin once;
     # the shop shows it locked until then; the event closes after Jan 6
     T = lambda: pg.evaluate("[...document.querySelectorAll('#map .tabs .chip')].map(e => e.dataset.l)")  # the ranking screen has tabs too

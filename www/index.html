@@ -229,6 +229,16 @@
   /* the spit step: the button breathes a gold ring so the eye finds it */
   #btn-spit.tut-glow { opacity: 1; animation: tutglow 1s ease-in-out infinite; }
   @keyframes tutglow { 50% { box-shadow: 0 0 0 10px rgba(255,210,92,.55), 0 0 22px 12px rgba(255,210,92,.5); } }
+  /* Each step opens as a card in the middle with the game paused behind a dim veil (tester: "게임 일시정지하면서 화면
+     가운데"); "알겠어요" lets play go on, and the step then shrinks to the note in the lower left until it is done. */
+  #tutorial .ok { display: none; }
+  #tutorial.card { left: 50%; right: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(86vw, 340px); padding: 16px 18px 14px;
+    text-align: center; pointer-events: auto; box-shadow: 0 0 0 100vmax rgba(24,15,45,.5), 0 6px 0 rgba(53,41,87,.32); animation: tutin .28s ease-out; }
+  #tutorial.card .pic { height: auto; aspect-ratio: 16 / 10; margin-bottom: 10px; }
+  #tutorial.card .ok { display: block; margin: 12px auto 0; padding: 11px 0; width: 100%; font-size: 17px; }
+  #tutorial:not(.card) .pic { display: none; } /* the note under play is only the line: the picture was on the card */
+  @keyframes tutin { from { opacity: 0; transform: translate(-50%, -46%) scale(.94); } }
+  @media (prefers-reduced-motion: reduce) { #tutorial.card { animation: none; } }
   #tutorial .skip { pointer-events: auto; display: inline-block; margin-top: 6px; font-size: 13px; color: var(--ink-muted); text-decoration: underline; cursor: pointer; }
   #banner { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 150px); transform: translateX(-50%); width: max-content; max-width: min(88vw, 340px); text-align: center; line-height: 1.4; padding: 6px 14px; border-radius: 16px; font-weight: 800; font-size: 15px;
     color: #2a1a05; background: var(--star); opacity: 0; transition: opacity .3s; }
@@ -789,7 +799,7 @@
   <div id="banner">미션 완료! 밤이 일찍 와요 <img class="ico" src="img/ui/moon.svg" alt=""></div>
   <div id="dex-new"></div>
 </div>
-<div id="tutorial" class="hidden"><img class="pic" id="tut-img" src="img/tut/move.svg" alt=""><span class="step" id="tut-step"></span><span id="tut-text"></span><br><span class="skip" id="tut-skip">설명 건너뛰기</span></div>
+<div id="tutorial" class="hidden"><img class="pic" id="tut-img" src="img/tut/move.svg" alt=""><span class="step" id="tut-step"></span><span id="tut-text"></span><br><span class="btn ok" id="tut-ok">알겠어요</span><span class="skip" id="tut-skip">설명 건너뛰기</span></div>
 <div id="title" class="overlay">
   <div class="scene" aria-hidden="true"><!-- a storybook dusk: sky, moon, stars, and a little village of the map's places on the hills -->
     <i class="moon"></i><i class="stars"></i><i class="stars s2"></i><i class="cloud c1"></i><i class="cloud c2"></i>
@@ -1765,9 +1775,9 @@
     { img: 'eat', text: '주황 고리는 먹을 수 있다는 표시! 화살표 따라 꿀꺽!', go: 'food', done: () => stats.total >= 1 },
     { img: 'grow', text: '먹을수록 커져요. 두 개 더 먹어 봐요!', go: 'food', done: tt => stats.total >= 3 || tt.t > 15, clock: true },
     { img: 'spit', text: '오른쪽 아래 뱉기를 눌러 퉤! 좀비는 날아가고 등불은 꺼져요.', spit: true, done: tt => tt.spat || tt.t > 12, clock: true },
-    { img: 'day', text: '맨 위 막대가 하루예요. 해가 움직이면 그늘도 움직여요.', done: tt => tt.t > 5, clock: true },
-    { img: 'mission', text: '위의 미션 3개를 다 하면 밤이 일찍 와요.', done: tt => tt.t > 5, clock: true },
-    { img: 'pinch', text: '두 손가락을 벌리면 크게, 오므리면 작게 보여요.', done: tt => tt.t > 5, clock: true },
+    { img: 'day', text: '맨 위 막대가 하루예요. 해가 움직이면 그늘도 움직여요.', done: tt => tt.t > 5, clock: true, info: true },
+    { img: 'mission', text: '위의 미션 3개를 다 하면 밤이 일찍 와요.', done: tt => tt.t > 5, clock: true, info: true },
+    { img: 'pinch', text: '두 손가락을 벌리면 크게, 오므리면 작게 보여요.', done: tt => tt.t > 5, clock: true, info: true },
   ];
   // Where the tutorial's trail points: the nearest edible thing (ringed: shaded, or a big thing that looms), or the
   // nearest shaded spot while standing in the sun. Searched a few times a second, not every frame.
@@ -1789,7 +1799,7 @@
     }
     return null;
   }
-  let tut = null; // { i, t, moved, lx, ly } while the level-1 tutorial runs
+  let tut = null; // { i, t, moved, lx, ly, card } while the level-1 tutorial runs; card: the step's card is up and play waits
   let runDuration = C.DURATION; // seconds of day + night this run (the time boost stretches it)
 
   function insideAnyBuilding(x, y, pad) {
@@ -2149,7 +2159,7 @@
     fallShow(true);
     shards = []; nextShard = C.SHARD.from; lastShardKind = null; fastUntil = bubbleUntil = magnetUntil = 0; dashTick = 0;
     clouds = stage.twist === 'clouds' ? Array.from({ length: 7 }, (_, k) => ({ x: rnd() * WORLD, y: rnd() * waterY, r: 70 + rnd() * 50, h: k * 0.9, icon: 'cloud', sky: true })) : []; // h: each cloud turned its own way; icon/sky: the cloud itself drifts overhead (it was shade only)
-    tut = list === STAGES && i === 0 ? { i: 0, t: 0, moved: 0, lx: null, ly: null, seek: 0, goal: null, spat: false } : null;
+    tut = list === STAGES && i === 0 ? { i: 0, t: 0, moved: 0, lx: null, ly: null, seek: 0, goal: null, spat: false, card: true } : null;
     ruleStart();
     if (stage.special && !tut) banner(`${ico(specialIco[stage.special.kind])} ${stage.special.name} — ${stage.special.text}`, 4);
     else if (stage.rule && !tut) banner(`${ico('sparkle')} ${stage.rule.name} — ${stage.rule.text}`, 4);
@@ -2255,14 +2265,16 @@
     Sound.sfx.voice(o.type); // its cry, honk or rustle as it gets sucked in
   }
 
+  function tutNext() { // on to the next step, which opens as a card again
+    tut.i++; tut.t = 0; tut.seek = 0; tut.card = true; An.track('tutorial', { step: tut.i });
+    if (TUTORIAL[tut.i] && TUTORIAL[tut.i].spit && ammo < 1) { ammo = 1; renderAmmo(); } // a free shot to try it with
+    if (tut.i >= TUTORIAL.length) tut = null;
+  }
   function stepTutorial(dt) {
     if (tut.lx !== null) tut.moved += Math.hypot(player.x - tut.lx, player.y - tut.ly);
     tut.lx = player.x; tut.ly = player.y; tut.t += dt;
-    if (TUTORIAL[tut.i].done(tut)) {
-      tut.i++; tut.t = 0; tut.seek = 0; An.track('tutorial', { step: tut.i });
-      if (TUTORIAL[tut.i] && TUTORIAL[tut.i].spit && ammo < 1) { ammo = 1; renderAmmo(); } // a free shot to try it with
-    }
-    if (tut.i >= TUTORIAL.length) { tut = null; return; }
+    if (TUTORIAL[tut.i].done(tut)) tutNext();
+    if (!tut) return;
     if ((tut.seek -= dt) <= 0) { tut.seek = 0.25; tut.goal = tutTarget(TUTORIAL[tut.i].go); }
   }
 
@@ -2655,6 +2667,7 @@
     $('warn').style.opacity = player.lit ? 1 : 0;
     $('banner').style.opacity = elapsed < bannerUntil ? 1 : 0;
     $('tutorial').classList.toggle('hidden', !tut);
+    $('tutorial').classList.toggle('card', !!(tut && tut.card));
     $('btn-spit').classList.toggle('tut-glow', !!(tut && TUTORIAL[tut.i].spit)); // the spit step points at the button
     if (tut) {
       const step = `${tut.i + 1} / ${TUTORIAL.length}`;
@@ -3745,6 +3758,11 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state === 'play') pause();
   });
+  $('tut-ok').addEventListener('pointerup', () => { // the card goes; a step that only tells something is done with it
+    if (!tut || !tut.card) return;
+    tut.card = false; // frame() caps a step at 0.05 s, so nothing jumps after the wait
+    if (TUTORIAL[tut.i].info) tutNext();
+  });
   $('tut-skip').addEventListener('pointerup', () => { An.track('tutorial', { skip: true, step: tut ? tut.i : -1 }); tut = null; $('tutorial').classList.add('hidden'); });
   function pause() { state = 'paused'; endDrag(); show('pause'); }
   $('btn-pause').addEventListener('pointerup', () => { if (state === 'play') pause(); });
@@ -3843,7 +3861,7 @@
     last = t;
     if (!$('fps').classList.contains('hidden') && (fpsN++, t - fpsT >= 0.5)) { $('fps').textContent = Math.round(fpsN / (t - fpsT)) + ' fps' + (R ? ' · 화질 ' + (3 - R.quality) : ''); fpsN = 0; fpsT = t; }
     if (hitStop > 0) hitStop -= dt; // slow motion for a split second after a big hit
-    if (state === 'play') { update(hitStop > 0 ? dt * 0.2 : dt); watchFrames(dt); }
+    if (state === 'play' && !(tut && tut.card)) { update(hitStop > 0 ? dt * 0.2 : dt); watchFrames(dt); } // a tutorial card holds the world still (render() keeps the HUD and the card drawn)
     // Commits swoop over SWOOP_S; the pinch preview follows the fingers quickly.
     const rate = view.target === 0 || view.target === 1 ? dt / SWOOP_S : dt * 8;
     view.t += Math.max(-rate, Math.min(rate, view.target - view.t));
