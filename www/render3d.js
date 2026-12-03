@@ -1215,11 +1215,6 @@
         g.beginPath(); g.moveTo(14, 54); g.lineTo(2, 34); g.lineTo(2, 74); g.fill(); g.fillStyle = '#5b4290'; g.fillRect(48, 80, 32, 12); },
       copter(g) { g.fillStyle = '#7fc8ff'; g.beginPath(); g.ellipse(58, 68, 30, 22, 0, 0, 7); g.fill(); g.fillRect(80, 62, 40, 8); g.fillStyle = '#e6f8ff'; g.beginPath(); g.ellipse(48, 64, 13, 11, 0, 0, 7); g.fill();
         g.fillStyle = '#3a2860'; g.fillRect(8, 38, 100, 6); g.fillRect(55, 40, 6, 12); g.fillRect(112, 52, 6, 26); g.fillRect(36, 94, 46, 5); },
-      whale(g) { // seen from below, nose to the right: a blue body, a pale belly, a forked tail and two flippers
-        g.fillStyle = '#3f6fa8'; g.beginPath(); g.ellipse(68, 64, 46, 26, 0, 0, 7); g.fill();
-        g.beginPath(); g.moveTo(26, 64); g.lineTo(6, 46); g.lineTo(14, 64); g.lineTo(6, 82); g.closePath(); g.fill();
-        g.beginPath(); g.ellipse(70, 92, 16, 6, 0.5, 0, 7); g.fill(); g.beginPath(); g.ellipse(70, 36, 16, 6, -0.5, 0, 7); g.fill();
-        g.fillStyle = '#cfe3f2'; g.beginPath(); g.ellipse(76, 64, 30, 12, 0, 0, 7); g.fill(); },
       earth(g) { g.fillStyle = '#4f8fd8'; g.beginPath(); g.arc(64, 64, 52, 0, 7); g.fill(); g.fillStyle = '#6fbf5a';
         g.beginPath(); g.ellipse(46, 50, 18, 24, 0.4, 0, 7); g.fill(); g.beginPath(); g.ellipse(84, 82, 16, 12, -0.3, 0, 7); g.fill(); g.beginPath(); g.ellipse(80, 36, 8, 6, 0, 0, 7); g.fill();
         g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.ellipse(64, 20, 30, 6, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(60, 104, 26, 5, 0, 0, 7); g.fill(); },
@@ -1260,7 +1255,7 @@
     };
     // Each kind has a painted picture too (img/casters, tools/casters/pack.py), in the characters' own style (tester: the
     // flat shapes, the map and the characters "each go their own way"): the flat shape shows until it has loaded.
-    const FLAT_ONLY = new Set(['penguin', 'hotair', 'earth', 'whale']);
+    const FLAT_ONLY = new Set(['penguin', 'hotair', 'earth']); // the whale (aquarium, seabed) has its painting
     const casterTex = {}, casterBase = icon => casterTex[icon] || (casterTex[icon] = (() => {
       const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
       g.save(); g.scale(2, 2); g.shadowColor = 'rgba(30,12,60,.35)'; g.shadowBlur = 4; g.shadowOffsetY = 3; CASTER_ART[icon](g); g.restore();
