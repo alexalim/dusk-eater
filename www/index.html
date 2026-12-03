@@ -1719,13 +1719,18 @@
   // Size tiers: the first time the body is big enough for a new kind of thing on this map ("이제 자동차도 꿀꺽!"),
   // a banner, a chime, a bulge and a short camera pull-back mark the moment. Seeded with what already fits at the start.
   let tierDone = new Set(), tierNext = 0, camPulse = 0;
-  const kindName = t => (Dex.ENTRIES.find(e => e.id === t) || {}).name || (NAMES[t] || [t])[0];
+  // On a map of mounds (stages look.mass) a 'building' is a rock, a drift or a reef, and is called that in play (tester: yes
+  // to "건물 대신 맵별 이름"); the book keeps its one 건물 page, shared by every map.
+  const MASS_NAMES = { rock: ['바위 언덕', '큰 바위 언덕'], ice: ['얼음 언덕', '큰 얼음 언덕'], moonrock: ['월면 바위', '큰 월면 바위'],
+    sand: ['모래 언덕', '큰 모래 언덕'], coral: ['산호초', '큰 산호초'] };
+  const massName = (big = false) => { const m = stage && stage.look && MASS_NAMES[stage.look.mass]; return m ? m[big ? 1 : 0] : big ? '큰 건물' : '건물'; };
+  const kindName = t => t === 'building' ? massName() : (Dex.ENTRIES.find(e => e.id === t) || {}).name || (NAMES[t] || [t])[0];
   function tierKinds() {
     const r = {};
     for (const o of objects) if (o.state === 0 && NAMES[o.type]) r[o.type] = Math.max(r[o.type] || 0, o.r);
     const out = Object.entries(r).map(([k, v]) => ({ key: k, r: v, label: kindName(k) }));
     const bs = buildings.filter(b => b.state === 0).map(b => b.r);
-    if (bs.length) out.push({ key: 'building:small', r: Math.min(...bs), label: '건물' }, { key: 'building:big', r: Math.max(...bs), label: '큰 건물' });
+    if (bs.length) out.push({ key: 'building:small', r: Math.min(...bs), label: massName() }, { key: 'building:big', r: Math.max(...bs), label: massName(true) });
     return out;
   }
   const fits = k => k.r < player.r * C.EAT_RATIO;
@@ -2936,7 +2941,7 @@
   // Every icon is a picture (img/): UI marks are SVG, maps and collection-book kinds are 3D renders.
   const ico = name => `<img class="ico" src="img/ui/${name}.svg" alt="">`;
   // HUD chips stay short ("900점", "고양이 0/3", "불빛 피하기"); the full wording lives on the level card and the end screen.
-  const hudGoal = g => g.kind === 'score' ? `${g.n.toLocaleString()}점` : g.kind === 'eat' ? (g.name || NAMES[g.what][0]) : g.kind === 'noBeam' ? '불빛 피하기'
+  const hudGoal = g => g.kind === 'score' ? `${g.n.toLocaleString()}점` : g.kind === 'eat' ? (g.name || kindName(g.what)) : g.kind === 'noBeam' ? '불빛 피하기'
     : g.kind === 'size' ? `${g.n}m` : g.kind === 'rush' ? `${g.t}초 ${g.n.toLocaleString()}점` : goalLabel(g);
   // The character's face wherever the screens show it (map marker, title, banners, pause, end of a run): the worn
   // skin's painted picture with the mood drawn on it by the renderer's own face drawing (render3d artDraw: mouth
@@ -3869,7 +3874,7 @@
 
   // Test hook: only exists when a test harness sets window.__DUSK_TEST__ before load.
   if (window.__DUSK_TEST__) {
-    window.__DUSK_TEST__.api = { start, openDaily, isShaded, get punches() { return punches; }, get tiers() { return [...tierDone]; }, get camPulse() { return camPulse; }, centerOf, input, skipTo: sec => { elapsed = sec; lastEat = sec; tut = null; shadeStale = true; }, view,
+    window.__DUSK_TEST__.api = { start, openDaily, isShaded, kindName, get punches() { return punches; }, get tiers() { return [...tierDone]; }, get camPulse() { return camPulse; }, centerOf, input, skipTo: sec => { elapsed = sec; lastEat = sec; tut = null; shadeStale = true; }, view,
       hungerSet: (since, starved = 0) => { lastEat = elapsed - since; starveT = starved; }, get hunger() { return hunger; },
       get combo() { return combo; }, get slowUntil() { return slowUntil; }, spit, get ammo() { return ammo; }, get spits() { return spits; }, inBeam,
       get shards() { return shards; }, spawnShard, startEvent, endEvent, get mapEvent() { return mapEvent; }, get effects() { return { fast: fastUntil, bubble: bubbleUntil, magnet: magnetUntil }; }, get speedNow() { return curSpeed(); }, watchFrames, useList, get listKey() { return listKey; }, get tut() { return tut; }, R, Store, Shop, ready,
