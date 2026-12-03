@@ -2712,7 +2712,7 @@
     if (tut) {
       const step = `${tut.i + 1} / ${TUTORIAL.length}`;
       if ($('tut-step').textContent !== step) {
-        $('tut-step').textContent = step; $('tut-text').textContent = TUTORIAL[tut.i].text; $('tut-img').src = `img/tut/${TUTORIAL[tut.i].img}.svg`;
+        $('tut-step').textContent = step; $('tut-text').textContent = TUTORIAL[tut.i].text; { const im = $('tut-img'), k = TUTORIAL[tut.i].img; im.onerror = () => { im.onerror = null; im.src = `img/tut/${k}.svg`; }; im.src = `img/tut/${k}.webp`; } // the painting, or the drawn sketch until there is one
         Sound.sfx.speak(TUTORIAL[tut.i].text);
       }
     }
@@ -3217,7 +3217,9 @@
   function storyShow() {
     const r = storyRun, p = r.panels[r.k];
     $('story-chap').innerHTML = r.k ? '' : `${r.ch.n}장<b>${r.ch.title}</b>${r.part === 'in' ? (r.ch.toName ? `받는 분: ${r.ch.toName}` : '') : '배달 완료!'}`;
-    $('story-pic').src = storyPic(p.pic); $('story-pic').classList.toggle('map', p.pic.startsWith('map:'));
+    const img = $('story-pic'), alt = storyPic(p.pic);
+    img.onerror = p.art ? () => { img.onerror = null; img.src = alt; img.classList.toggle('map', p.pic.startsWith('map:')); } : null; // not painted yet
+    img.src = p.art ? `img/story/${p.art}.webp` : alt; img.classList.toggle('map', !p.art && p.pic.startsWith('map:'));
     $('story-who').textContent = p.who; $('story-text').textContent = p.text;
     $('story-dots').innerHTML = r.panels.map((_, k) => `<i class="${k === r.k ? 'on' : ''}"></i>`).join('');
     const c = $('story').querySelector('.card'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';

@@ -3,7 +3,8 @@
 // letter: swallow a thing and its shadow hands one over) and carries them to one reader per chapter.
 // Seven chapters over the ladder's regions, in map order. Each opens and closes with a few panels (index.html #story).
 // A panel: { pic, who, text }. pic: 'ghost:<eat|cheer|hold>' (the painted character), 'map:<theme>' (the map's
-// painting), 'dex:<id>' (a book picture). who: the speaker's name ('' for the narrator).
+// painting), 'dex:<id>' (a book picture). who: the speaker's name ('' for the narrator). art: a painted scene,
+// img/story/<art>.webp (docs/art-requests.md); until it is painted, pic stands in.
 (function (root) {
   const St = root.DuskStages || (typeof require !== 'undefined' && require('./stages.js'));
   const Dex = root.DuskDex || (typeof require !== 'undefined' && require('./dex.js'));
@@ -13,67 +14,67 @@
   const CHAPTERS = [
     { n: 1, title: '동네', to: 'grandma', toName: '장보는 할머니', themes: ['town', 'city', 'oasis', 'hanok', 'campus'],
       intro: [
-        { pic: 'ghost:hold', who: '', text: '세상 모든 것에는 그림자 친구가 하나씩 있어요. 그런데 그림자 친구들은 한 번도 "고마워"라고 말해 본 적이 없대요.' },
+        { art: 's1-in', pic: 'ghost:hold', who: '', text: '세상 모든 것에는 그림자 친구가 하나씩 있어요. 그런데 그림자 친구들은 한 번도 "고마워"라고 말해 본 적이 없대요.' },
         { pic: 'ghost:eat', who: ME, text: '그럼 내가 전해 줄게! 그늘을 냠냠 먹으면 그림자 친구가 편지를 맡겨 주거든.' },
         { pic: 'dex:grandma', who: ME, text: '첫 번째 받는 분은 장보는 할머니. 동네 친구들 편지를 모아서 가 보자!' },
       ],
       outro: [
-        { pic: 'dex:grandma', who: '장보는 할머니', text: '어머나, 내 장바구니 그림자가 쓴 편지라고? "무거운 날에도 같이 걸어 줘서 고마워"…' },
+        { art: 's1-out', pic: 'dex:grandma', who: '장보는 할머니', text: '어머나, 내 장바구니 그림자가 쓴 편지라고? "무거운 날에도 같이 걸어 줘서 고마워"…' },
         { pic: 'ghost:cheer', who: ME, text: '할머니가 웃었다! 편지 배달, 생각보다 훨씬 좋다.' },
         { pic: 'map:snow', who: '', text: '그때 차가운 바람에 편지 한 장이 날아왔어요. 눈 나라 아기 펭귄에게 가는 편지였어요.' },
       ] },
     { n: 2, title: '겨울', to: 'penguinchick', toName: '아기 펭귄', themes: ['snow', 'arctic', 'antarctic'],
       intro: [
-        { pic: 'map:snow', who: '', text: '하얀 눈 나라에 도착했어요. 이곳 그림자들은 추워서 꼭 붙어 있어요.' },
+        { art: 's2-in', pic: 'map:snow', who: '', text: '하얀 눈 나라에 도착했어요. 이곳 그림자들은 추워서 꼭 붙어 있어요.' },
         { pic: 'ghost:hold', who: ME, text: '으, 추워. 그래도 그늘은 시원하고 맛있다! 편지도 꽁꽁 잘 챙겨야지.' },
       ],
       outro: [
-        { pic: 'dex:penguinchick', who: '아기 펭귄', text: '"추운 밤마다 꼭 붙어 있어 줘서 고마워." 엄마 그림자가 쓴 거야? 히히.' },
+        { art: 's2-out', pic: 'dex:penguinchick', who: '아기 펭귄', text: '"추운 밤마다 꼭 붙어 있어 줘서 고마워." 엄마 그림자가 쓴 거야? 히히.' },
         { pic: 'ghost:cheer', who: ME, text: '따뜻해졌다! 다음은… 북적북적한 거리에서 편지가 잔뜩 기다린대.' },
       ] },
     { n: 3, title: '북적이는 거리', to: null, toName: '시장 떡집 사장님', themes: ['market', 'crossing', 'stadium', 'harbor', 'construction', 'park'],
       intro: [
-        { pic: 'map:market', who: '', text: '시장, 교차로, 경기장… 사람이 많은 곳엔 그림자도 많아요. 편지도 많고요!' },
+        { art: 's3-in', pic: 'map:market', who: '', text: '시장, 교차로, 경기장… 사람이 많은 곳엔 그림자도 많아요. 편지도 많고요!' },
         { pic: 'ghost:eat', who: ME, text: '바쁘다 바빠! 가방이 벌써 무거워.' },
       ],
       outro: [
-        { pic: 'map:market', who: '떡집 사장님', text: '"새벽마다 불 켜고 떡 쪄 줘서 고마워." 우리 가게 그림자가… 아이고, 눈물 나네.' },
+        { art: 's3-out', pic: 'map:market', who: '떡집 사장님', text: '"새벽마다 불 켜고 떡 쪄 줘서 고마워." 우리 가게 그림자가… 아이고, 눈물 나네.' },
         { pic: 'map:beach', who: '', text: '편지 끝에 작은 모래가 묻어 있었어요. 다음은 바다 냄새가 나는 편지예요.' },
       ] },
     { n: 4, title: '바다', to: 'haenyeo', toName: '해녀 할머니', themes: ['beach', 'seabed'],
       intro: [
-        { pic: 'map:beach', who: '', text: '파도 소리가 들려요. 바닷속 마을에도 그림자 친구들이 살고 있대요.' },
+        { art: 's4-in', pic: 'map:beach', who: '', text: '파도 소리가 들려요. 바닷속 마을에도 그림자 친구들이 살고 있대요.' },
         { pic: 'ghost:hold', who: ME, text: '편지가 젖지 않게 꼭 안고 가야지. 첨벙!' },
       ],
       outro: [
-        { pic: 'dex:haenyeo', who: '해녀 할머니', text: '"깊은 바다에서도 늘 무사히 돌아와 줘서 고마워." 숨비소리가 절로 나오네.' },
+        { art: 's4-out', pic: 'dex:haenyeo', who: '해녀 할머니', text: '"깊은 바다에서도 늘 무사히 돌아와 줘서 고마워." 숨비소리가 절로 나오네.' },
         { pic: 'map:desert', who: '', text: '마른 바람이 편지를 데려왔어요. 이번엔 먼 땅으로 가요.' },
       ] },
     { n: 5, title: '먼 땅', to: 'scarecrow', toName: '허수아비', themes: ['desert', 'savanna', 'farm', 'playground'],
       intro: [
-        { pic: 'map:savanna', who: '', text: '사막과 초원, 농장과 놀이터. 해가 아주 뜨거운 곳이에요.' },
+        { art: 's5-in', pic: 'map:savanna', who: '', text: '사막과 초원, 농장과 놀이터. 해가 아주 뜨거운 곳이에요.' },
         { pic: 'ghost:eat', who: ME, text: '그늘이 귀한 곳이니까 더 소중하게 먹어야지. 냠.' },
       ],
       outro: [
-        { pic: 'dex:scarecrow', who: '허수아비', text: '"혼자 밭을 지켜 줘서 고마워." …나 혼자가 아니었구나.' },
+        { art: 's5-out', pic: 'dex:scarecrow', who: '허수아비', text: '"혼자 밭을 지켜 줘서 고마워." …나 혼자가 아니었구나.' },
         { pic: 'ghost:cheer', who: ME, text: '해가 진다! 어디선가 축제 음악이 들려.' },
       ] },
     { n: 6, title: '밤 축제', to: 'raccoon', toName: '온천 너구리', themes: ['aquarium', 'onsen', 'nightmarket'],
       intro: [
-        { pic: 'map:nightmarket', who: '', text: '반짝이는 수족관, 김이 오르는 온천, 북적이는 야시장. 밤 축제가 한창이에요.' },
+        { art: 's6-in', pic: 'map:nightmarket', who: '', text: '반짝이는 수족관, 김이 오르는 온천, 북적이는 야시장. 밤 축제가 한창이에요.' },
         { pic: 'ghost:hold', who: ME, text: '불빛은 조금 무섭지만… 축제는 좋아!' },
       ],
       outro: [
-        { pic: 'dex:raccoon', who: '온천 너구리', text: '"모두를 따뜻하게 데워 줘서 고마워." 헤헤, 내가 더 따뜻해졌다.' },
+        { art: 's6-out', pic: 'dex:raccoon', who: '온천 너구리', text: '"모두를 따뜻하게 데워 줘서 고마워." 헤헤, 내가 더 따뜻해졌다.' },
         { pic: 'map:lunar', who: '', text: '이제 가방엔 편지가 딱 한 통 남았어요. 받는 곳은… 달이에요.' },
       ] },
     { n: 7, title: '하늘 너머', to: 'moonrabbit', toName: '옥토끼', themes: ['airport', 'space', 'lunar'],
       intro: [
-        { pic: 'map:airport', who: '', text: '비행기를 타고, 우주를 지나, 달까지. 마지막 배달이에요.' },
+        { art: 's7-in', pic: 'map:airport', who: '', text: '비행기를 타고, 우주를 지나, 달까지. 마지막 배달이에요.' },
         { pic: 'ghost:hold', who: ME, text: '이 편지는 세상 모든 그림자가 함께 쓴 거래. 꼭 전해야지.' },
       ],
       outro: [
-        { pic: 'map:lunar', who: '옥토끼', text: '"밤마다 그림자를 쉬게 해 줘서 고마워." 달이 있어서 그림자도 잠들 수 있었구나.' },
+        { art: 's7-out', pic: 'map:lunar', who: '옥토끼', text: '"밤마다 그림자를 쉬게 해 줘서 고마워." 달이 있어서 그림자도 잠들 수 있었구나.' },
         { pic: 'ghost:cheer', who: ME, text: '배달 완료! 그런데… 내 그림자도 나한테 편지를 썼대.' },
         { pic: 'ghost:eat', who: '', text: '"늘 맛있게 먹어 줘서 고마워, 더스크." 오늘도 세상 어딘가에서 그늘이 냠냠 익어 가요.' },
       ] },
