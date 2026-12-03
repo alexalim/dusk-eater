@@ -305,7 +305,9 @@
   #title .ribbon { margin-top: -4px; padding: 5px 26px; font: 15px var(--display); color: #3d1a12; background: linear-gradient(#ffcfae, #ff9e7d);
     clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%); filter: drop-shadow(0 3px 0 #c9603f); }
   #title .tagline { text-wrap: balance; margin: 2px 0 0; padding: 12px 16px; max-width: 300px; border-radius: 6px 18px 6px 18px; color: var(--ink); background: var(--paper);
-    border: 2px solid var(--paper-line); box-shadow: 0 4px 0 rgba(53,41,87,.3); font-size: 14px; line-height: 1.55; rotate: -1.2deg; }
+    border: 2px solid var(--paper-line); box-shadow: 0 4px 0 rgba(53,41,87,.3); font-size: 14px; line-height: 1.55; rotate: -1.2deg; transition: opacity .45s ease; }
+  #title .tagline.out { opacity: 0; } /* between two lines of the rotating tagline */
+  #title .tagline { display: grid; place-content: center; min-height: 3lh; } /* room for the longest (3 lines): the buttons below stay put as it turns */
   #title .chip { background: var(--paper); color: var(--ink); border: 2px solid var(--paper-line); box-shadow: 0 3px 0 rgba(53,41,87,.3); }
   #title .chip .lvbar { background: rgba(91,66,144,.18); }
   #title .menu-row .tile { border: 2px solid var(--paper-line); }
@@ -803,7 +805,7 @@
   <img class="logo" src="img/art/ghost-eat.webp" alt="">
   <h1>Dusk Eater</h1>
   <div class="ribbon">해 질 녘 그늘 먹보 이야기</div>
-  <p class="tagline">어둠을 냠냠 먹고 쑥쑥 자라는 아이예요.<br>그늘에 숨어 꿀꺽, 해가 지면 온 동네가 내&nbsp;거예요!</p>
+  <p class="tagline" id="tagline"><span>어둠을 냠냠 먹고 쑥쑥 자라는 아이예요.<br>그늘에 숨어 꿀꺽, 해가 지면 온 동네가 내&nbsp;거예요!</span></p>
   <div class="btn hero" id="btn-title">시작</div>
   <div class="menu-row">
     <div class="tile" id="btn-shop-title"><img src="img/ui/bag.svg" alt="">상점</div>
@@ -2931,6 +2933,31 @@
     renderDex(); show('dex'); $('dex-list').scrollTop = 0;
   }
 
+  // The title's tagline turns over by itself every few seconds while the title is up (tester: "이 문구 통째로 계속 변경"),
+  // starting from a random one each launch. The first line is the one written in the page.
+  const TAGLINES = [
+    '어둠을 냠냠 먹고 쑥쑥 자라는 아이예요.<br>그늘에 숨어 꿀꺽, 해가 지면 온 동네가 내&nbsp;거예요!',
+    '오늘은 어떤 그늘이 맛있을까요?<br>나무 그늘은 바삭, 건물 그늘은 쫀득해요!',
+    '해님이 졸면 내 차례예요.<br>살금살금 그늘 따라 냠냠, 쑥쑥!',
+    '고양이도 꿀꺽, 버스도 꿀꺽!<br>배불러도 디저트 배는 따로 있어요.',
+    '빛은 조금 무서워요.<br>그래도 그늘 속에선 내가 제일 용감해요!',
+    '작은 그늘부터 차근차근.<br>어느새 동네보다 커져 있을 거예요!',
+    '해 질 녘이 제일 좋아요.<br>그림자가 길어지면 간식도 길어지니까요!',
+    '바닷속에도, 달에도 그늘이 있대요.<br>오늘은 어디로 소풍 갈까요?',
+    '천천히 해도 괜찮아요.<br>그늘은 도망가지 않아요, 냠.',
+    '꿀꺽! 하고 나면 기분이 몽글몽글.<br>오늘도 같이 냠냠해요!',
+  ];
+  let tagAt = 0;
+  function tagRoll(first) {
+    const el = $('tagline'); if (!el) return;
+    if (first) tagAt = Math.floor(Math.random() * TAGLINES.length);
+    else tagAt = (tagAt + 1 + Math.floor(Math.random() * (TAGLINES.length - 1))) % TAGLINES.length; // never the same twice in a row
+    if (first || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.innerHTML = `<span>${TAGLINES[tagAt]}</span>`; return; }
+    el.classList.add('out');
+    setTimeout(() => { el.innerHTML = `<span>${TAGLINES[tagAt]}</span>`; el.classList.remove('out'); }, 450);
+  }
+  tagRoll(true); // a fresh one each launch
+  setInterval(() => { if (!$('title').classList.contains('hidden') && !document.hidden) tagRoll(false); }, 6000); // only while it can be read
   function show(id) {
     if (id && id !== 'pause') { Sound.music.mode('title'); Sound.music.rush(false); if (id === 'title') Sound.music.tune('town'); } // menus get the quiet arrangement
     for (const o of ['title', 'update', 'select', 'pause', 'cheer', 'end', 'no3d', 'shop', 'account', 'ranking', 'dex', 'badges', 'info', 'levelinfo', 'twist', 'cont', 'daily', 'missions', 'hearts']) $(o).classList.toggle('hidden', o !== id);
