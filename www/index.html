@@ -3131,7 +3131,20 @@
     renderSheet();
     show('select');
     storyDue();
-    if (scrollTo) { const n = $('map').querySelector('.node.sel'); if (n) n.scrollIntoView({ block: 'center' }); }
+    if (scrollTo) selectScroll();
+  }
+  // Bring the chosen level into view, but never stop halfway through the heading (tester, build 151: "맵 좌우 이동하니까
+  // 윗부분이 저렇게 밀림": centering the node left 황혼 레벨 half under the bar). The page stays at the top while the node
+  // shows above the sheet; otherwise it scrolls at least far enough that the heading and tabs are all under the bar.
+  function selectScroll() {
+    const ov = $('select'), n = $('map').querySelector('.node.sel'), sheet = ov.querySelector('.sheet'), pager = $('map').querySelector('.pager');
+    if (!n) return;
+    ov.scrollTop = 0;
+    const sheetTop = sheet ? sheet.getBoundingClientRect().top : innerHeight;
+    if (n.getBoundingClientRect().bottom <= sheetTop - 12) return;
+    const bar = ov.querySelector('.topbar').getBoundingClientRect().bottom, hide = pager ? Math.max(0, pager.getBoundingClientRect().top - bar) : 0;
+    n.scrollIntoView({ block: 'center' });
+    if (ov.scrollTop < hide) ov.scrollTop = hide;
   }
   // Where the ten nodes of a page swing, left and right of the middle, in percent of the half width.
   const PATH_X = [0, 26, 36, 26, 0, -26, -36, -26, 0, 24];
