@@ -1300,7 +1300,20 @@
     scene.add(hints, badHints);
     // Light shards (pickups): a spinning crystal over a pale ring with a thin pillar, colored by kind, instanced.
     const MAX_SHARDS = 4, SHARD_COL = { bolt: 0x7debff, cloud: 0xe3d7ff, magnet: 0xff7ad9 };
-    const shardGem = new T.InstancedMesh(new T.OctahedronGeometry(1), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95 }), MAX_SHARDS);
+    // Each kind is shaped like what it is called (tester: "떠다니는 것 이미지 개선"): a wrapped candy for 번개 사탕, a puffy
+    // cloud for 구름 조각, a five-point star for 자석 별 (it used to be one crystal for all three, only the color told them apart).
+    const candyGeo = new T.LatheGeometry([[0.05, -1.25], [0.5, -1.05], [0.12, -0.72], [0.55, -0.5], [0.62, 0], [0.55, 0.5], [0.12, 0.72], [0.5, 1.05], [0.05, 1.25]]
+      .map(([x, y]) => new T.Vector2(x, y)), 18); candyGeo.rotateZ(Math.PI / 2);
+    const cloudGeo = new T.SphereGeometry(1, 24, 14); {
+      const q = cloudGeo.attributes.position;
+      for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i), a = Math.atan2(z, x);
+        const k = 1 + 0.22 * Math.max(0, Math.cos(a * 3)) + 0.08 * Math.cos(a * 7); q.setXYZ(i, x * 1.25 * k, y * 0.7 * (y > 0 ? k : 0.8), z * 0.9 * k); }
+      cloudGeo.computeVertexNormals();
+    }
+    const starShape = new T.Shape(Array.from({ length: 10 }, (_, k) => { const r = k % 2 ? 0.45 : 1, a = Math.PI / 2 + k * Math.PI / 5; return new T.Vector2(Math.cos(a) * r, Math.sin(a) * r); }));
+    const starGeo = new T.ExtrudeGeometry(starShape, { depth: 0.35, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.1, bevelSegments: 2 }); starGeo.center();
+    const shardMat = new T.MeshLambertMaterial({ color: 0xffffff, emissive: 0x222222 });
+    const shardKinds = { bolt: new T.InstancedMesh(candyGeo, shardMat, MAX_SHARDS), cloud: new T.InstancedMesh(cloudGeo, shardMat, MAX_SHARDS), magnet: new T.InstancedMesh(starGeo, shardMat, MAX_SHARDS) };
     // Spat darkness: small deep-violet blobs with a pale rim, flying low (f.spits).
     const MAX_SPITS = 8;
     const spitBlob = new T.InstancedMesh(unit.sphere, new T.MeshBasicMaterial({ color: 0x2a0b55 }), MAX_SPITS);
@@ -1321,7 +1334,7 @@
     const shardRing = new T.InstancedMesh(goldGeo, new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthWrite: false }), MAX_SHARDS);
     const shardBeam = new T.InstancedMesh(new T.CylinderGeometry(1, 1, 1, 10, 1, true),
       new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.2, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide }), MAX_SHARDS);
-    for (const m of [shardGem, shardRing, shardBeam]) { // instance colors exist up front, so the shader is built with them (as the props do)
+    for (const m of [...Object.values(shardKinds), shardRing, shardBeam]) { // instance colors exist up front, so the shader is built with them (as the props do)
       for (let i = 0; i < MAX_SHARDS; i++) m.setColorAt(i, new T.Color(0xffffff));
       m.instanceColor.needsUpdate = true; m.count = 0; m.frustumCulled = false; m.renderOrder = 8; scene.add(m);
     }
