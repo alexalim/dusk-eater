@@ -691,6 +691,28 @@
     // The floor (face 3) is never seen, so it is dropped.
     const idx = g.index.array, face = f => Array.from(idx.slice(f * 6, f * 6 + 6));
     g.setIndex([0, 1, 4, 5, 2].flatMap(face));
+  // A natural mass in a building's place (stages look.mass: savanna rock, Arctic/Antarctic ice, moon rock, desert sand;
+  // tester: "사바나·남극 같은 맵에 블록이 어색해"). The game's shade and swallowing use the building's box, and so does the
+  // shadow you see, so the mass keeps the box's footprint and height and near-vertical sides; only the top rounds off
+  // and every vertex is nudged a little (per building), so it reads as a rock or a drift and its shadow stays the box's.
+  function massGeometry(seed) {
+    const g = new T.BoxGeometry(1, 1, 1, 4, 3, 4); g.userData.own = true;
+    const p = g.attributes.position, rnd = k => { const x = Math.sin(seed * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), top = (y + 0.5); // 0 at the foot, 1 at the top
+      const edge = Math.max(Math.abs(x), Math.abs(z)) * 2; // 0 at the middle of the top, 1 on the sides
+      const round = top > 0.35 ? 1 - 0.3 * Math.pow((top - 0.35) / 0.65, 1.4) * edge : 1; // the upper part leans in: a shoulder, no top edge
+      const sink = y > 0.49 ? 0.3 * edge * edge + 0.1 * rnd(i) : 0; // a domed, lumpy top
+      const j = y > -0.49 ? 0.08 * (rnd(i + 7) - 0.5) : 0; // the sides bulge and dent; the foot stays on its line
+      p.setXYZ(i, x * round + j, y - sink, z * round + j);
+    }
+    g.computeVertexNormals();
+    return g;
+  }
+  const SHADOW_ONLY = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); // drawn into the shadow map only
+  const MASS_COLORS = { rock: ['#b3906a', '#a07f5c', '#c2a27a'], ice: ['#e8f3fb', '#d6eaf7', '#f4f9fd'], moonrock: ['#9c9ca6', '#8a8a96', '#b0b0ba'],
+    sand: ['#d9b47e', '#cfa66c', '#e3c18e'], coral: ['#ff8a80', '#f7a072', '#c58fd8', '#ffb3c8'] };
+
     g.clearGroups(); g.addGroup(0, 24, 0); g.addGroup(24, 6, 1);
     return g;
   }
@@ -1577,8 +1599,31 @@
           // clay, never knit: knit stitches over the roof's own lines made a fine checker that crawled as the camera moved
           // (tester, build 69: "every map's roofs flicker")
           const roof = lambert(b.roof, b.crane ? {} : { map: TEX.roof });
+      const massMats = {};
           // Cranes use the shared six-face box (+x -x +y -y +z -z); other buildings their own two-group box.
           mats[key] = { roof, faces: b.crane ? [wall, wall, roof, wall, wall, wall] : [wall, roof] };
+        const hash0 = Math.abs(Math.round(b.x * 7 + b.y * 13));
+        // a mass in place of the building (see massGeometry); `huts` keeps that share as buildings (an Antarctic station's huts)
+        if (look.mass && !b.crane && !b.ride && !(look.huts && (hash0 % 100) / 100 < look.huts)) {
+          const cols = MASS_COLORS[look.mass] || MASS_COLORS.rock, c = cols[hash0 % cols.length];
+          const m = massMats[c] || (massMats[c] = lambert(c, { flatShading: true }));
+          const mesh = new T.Mesh(massGeometry(hash0 % 997), m);
+          // The shadow on the ground is cast by an unseen box the building's size, not by the mound: the rule's shade is that
+          // box, and a mound's lower, rounder top threw a shorter shadow under a low sun (rings showed on sunlit ground).
+          mesh.castShadow = false; mesh.receiveShadow = true;
+          const caster = new T.Mesh(unit.box, SHADOW_ONLY); caster.castShadow = true; mesh.add(caster);
+          // two or three loose rocks (or chunks of ice) at the foot break the outline; drawn only, they cast nothing
+          for (let k = 0; k < 2 + hash0 % 2; k++) {
+            const sz = 6 + (hash0 >> (k + 1)) % 7, a = (hash0 % 360) * 0.0174 + k * 2.3;
+            const rock = new T.Mesh(unit.sphere, m);
+            rock.scale.set(sz / b.w, sz * 0.7 / b.h, sz / b.d);
+            rock.position.set(Math.cos(a) * 0.52, -0.5 + sz * 0.25 / b.h, Math.sin(a) * 0.52);
+            rock.receiveShadow = true; mesh.add(rock);
+          }
+          group.add(mesh); b.mesh = mesh; b.mass = true;
+          placeBuilding(b, b.x + b.w / 2, b.y + b.d / 2, 1, 0);
+          continue;
+        }
         }
         const hash = Math.abs(Math.round(b.x * 7 + b.y * 13));
         const mesh = new T.Mesh(b.crane ? unit.box : buildingGeometry(b, (hash % 4) / 4), mats[key].faces);
@@ -1644,8 +1689,9 @@
       // Shaped roofs (gable / hip): one instanced mesh for the whole map, colored per building, no gameplay shadow
       // (the rule and the shadow map use the wall box only). placeBuilding keeps each instance over its building.
       w.roofIM = null;
-      if (ROOFS[look.roof]) {
-        const list = w.buildings.filter(b => !b.crane && !b.wall);
+      const roofed = w.buildings.filter(b => !b.crane && !b.wall && !b.mass); // a mass has no roof
+      if (ROOFS[look.roof] && roofed.length) {
+        const list = roofed;
         const roofMat = lambert('#ffffff', { map: look.snow ? TEX.snowroof : look.roof === 'flat' ? TEX.roof : look.roof === 'gable' ? TEX.shingles : TEX.tiles }); // clay, as above
         const capMat = lambert('#e6e4e0'); // pale ridge cap, hip lines and eave edges of a hanok roof; the second geometry group
         const im = new T.InstancedMesh(ROOFS[look.roof], look.roof === 'hanok' ? [roofMat, capMat] : roofMat, list.length);

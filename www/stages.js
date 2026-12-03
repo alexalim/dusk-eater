@@ -225,7 +225,7 @@
       eat: [['sunbather', 10, 60], ['parasol', 3, 26], ['sandcastle', 2, 14]],
     },
     desert: {
-      look: { wall: 'adobe', roof: 'flat' }, // building walls and roofs (render3d.js)
+      look: { wall: 'adobe', roof: 'flat', mass: 'sand' }, // sandstone mounds where the blocks stood (render3d.js massGeometry)
       theme: 'desert',
       streetTree: 'palm', // trees along the curbs of built lots (index.html buildWorld)
       street: { road: '#d6ab72', curb: '#c49a64' }, // packed-sand tracks (render3d.js)
@@ -327,8 +327,10 @@
       eat: [['kid', 12, 80], ['ball', 5, 34], ['slide', 2, 12]],
     }),
     // The poles and the savanna (tester: "초원, 남극, 북극"), slipped into the ladder next to the maps they are like.
+  // `look.mass` (tester: "블록이 어색해"): these maps, the desert and the moon have rock, ice or sand mounds in place of
+  // buildings (render3d.js massGeometry); `huts` keeps that share as buildings (an Antarctic station's huts).
     arctic: more({
-      look: { wall: 'planks', roof: 'gable', rise: 0.5, snow: true }, theme: 'arctic', name: '북극',
+      look: { wall: 'planks', roof: 'gable', rise: 0.5, snow: true, mass: 'ice' }, theme: 'arctic', name: '북극',
       desc: '해가 지평선 가까이 낮게 떠서 그림자가 아주 길어요. 북극곰과 개썰매가 다니는 얼음 마을이에요.',
       ground: ['#f2f7fb', '#fafcfe', '#cfe4f2'], groundNight: '#1c2848', roofs: ['#c84a3a', '#3a6a9a', '#f4f6fa', '#e8a03a'],
       parkChance: 0.3, splitChance: 0.4, height: [20, 55], sunMax: 25 * Math.PI / 180, streetTree: 'igloo', streetFill: 0.5,
@@ -339,7 +341,7 @@
       eat: [['parka', 8, 50], ['husky', 3, 24], ['iceblock', 3, 22]],
     }),
     antarctic: more({
-      look: { wall: 'corrugated', roof: 'flat' }, theme: 'antarctic', name: '남극 기지',
+      look: { wall: 'corrugated', roof: 'flat', mass: 'ice', huts: 0.25 }, theme: 'antarctic', name: '남극 기지',
       desc: '빨간 연구동이 늘어선 남극 기지예요. 황제펭귄이 줄지어 지나가고, 해는 하루 종일 낮게 맴돌아요.',
       ground: ['#eef4fa', '#f8fbfe', '#c4dcee'], groundNight: '#18243e', roofs: ['#d9472f', '#e8a03a', '#f4f6fa', '#4a6a8a'],
       parkChance: 0.28, splitChance: 0.45, height: [20, 60], sunMax: 22 * Math.PI / 180, streetTree: 'supplybox', streetFill: 0.5,
@@ -350,7 +352,7 @@
       eat: [['researcher', 8, 50], ['emperor', 5, 34], ['supplybox', 3, 22]],
     }),
     savanna: more({
-      look: { wall: 'adobe', roof: 'hip' }, theme: 'savanna', name: '사바나 초원',
+      look: { wall: 'adobe', roof: 'hip', mass: 'rock' }, theme: 'savanna', name: '사바나 초원',
       desc: '끝없는 풀밭에 우산 모양 아카시아가 드문드문 서 있어요. 기린과 얼룩말이 그 그늘에서 쉬어요.',
       ground: ['#e8d088', '#f0dca0', '#d8a868'], groundNight: '#2c2a40', roofs: ['#c9a05a', '#b8904a', '#d8b070'], plainWalls: true,
       street: { road: '#c9a070', curb: '#b89060' },
@@ -363,7 +365,7 @@
     }),
     // The moon: a lunar base where the Korean moon story lives too (계수나무 한 나무, 토끼 한 마리 — the rabbit pounding rice cake)
     lunar: more({
-      look: { wall: 'glass', roof: 'flat' }, theme: 'lunar', name: '달',
+      look: { wall: 'glass', roof: 'flat', mass: 'moonrock' }, theme: 'lunar', name: '달',
       desc: '잿빛 모래 위에 기지가 서 있는 달이에요. 계수나무 아래에서 달토끼가 떡방아를 찧고, 해가 낮아 그림자가 길어요.',
       ground: ['#b8b8c0', '#cfcfd6', '#8e8e9a'], groundNight: '#14142a', roofs: ['#e8ecf5', '#c8d0e8', '#9aa4c0', '#f4f6fa'],
       parkChance: 0.3, splitChance: 0.45, height: [20, 70], sunMax: 30 * Math.PI / 180, streetTree: 'gyesu', streetFill: 0.45,
