@@ -1,6 +1,6 @@
 # Layer: E2E — real Chromium + WebGL (SwiftShader). Hit feel on the HUD: the score counts up to a new total instead of
 # jumping, a mission chip pops the render it turns gold, the size chip pops at a whole metre, and walking into
-# something still too big says "아직 커요!" (at most three times a run).
+# something still too big says "아직 커요!" (at most three times a run), and night moves a little quicker.
 # Usage: python3 test/e2e/juice.e2e.py www
 import sys, pathlib
 from playwright.sync_api import sync_playwright
@@ -65,5 +65,9 @@ with sync_playwright() as p:
       out.push(s.stats.nudges || 0); A.input.dx = 0; A.freeze(); return [out, words()]; }})()""")
     rec('J4', '"아직 커요!" when walking into something too big, three times a run at most', nudge != 'none' and nudge[0][:3] == [1, 2, 3] and nudge[0][-1] == 3 and nudge[1] >= 1,
         str(nudge))
+
+    # J5 night is a little quicker (tester: "밤이 되면 빠르기를 좀만 더"): 1.2x the day speed once night falls
+    sp = pg.evaluate(f"(() => {{ const A = {A}; A.start(1); A.step(1 / 30); const day = A.speedNow; A.skipTo(A.runDuration * 0.97); A.step(1 / 30); return [day, A.speedNow, A.s.phase.night]; }})()")
+    rec('J5', 'night moves 1.2x faster than day', sp[2] and abs(sp[1] - sp[0] * 1.2) < 0.01, str(sp))
     b.close()
 sys.exit(0 if all(res) else 1)

@@ -1693,7 +1693,10 @@
   // Light shards (core SHARD): the pickups on the map and the three timed effects they give
   let shards = [], nextShard = 0, lastShardKind = null, fastUntil = 0, bubbleUntil = 0, magnetUntil = 0, dashTick = 0;
   const bubbleR = () => player.r * 2.2 + 40; // the cloud shard's own shade around the body
-  const curSpeed = () => 225 * (elapsed < slowUntil ? 0.5 : 1) * (elapsed < fastUntil ? C.SHARD.speed : 1);
+  // At night the whole map is shade, so the last stretch is a feast: the body moves a little quicker (tester: "밤이 되면
+  // 빠르기를 좀만 더"), NIGHT_SPEED on top of a zombie's chill or a bolt.
+  const NIGHT_SPEED = 1.2;
+  const curSpeed = () => 225 * (elapsed < slowUntil ? 0.5 : 1) * (elapsed < fastUntil ? C.SHARD.speed : 1) * (phase && phase.night ? NIGHT_SPEED : 1);
   // Size tiers: the first time the body is big enough for a new kind of thing on this map ("이제 자동차도 꿀꺽!"),
   // a banner, a chime, a bulge and a short camera pull-back mark the moment. Seeded with what already fits at the start.
   let tierDone = new Set(), tierNext = 0, camPulse = 0;
@@ -2463,7 +2466,7 @@
     stats.doneSeen = done;
     if (phase.night && !stats.nightSeen) {
       stats.nightSeen = true; Sound.sfx.night(); Sound.music.mode('night');
-      if (bannerUntil <= elapsed && tipOnce('night')) banner(`${ico('moon')} 밤이 왔어요! 이제 온 동네가 그늘이라 뭐든 꿀꺽`, 2.5); // never over another line (the missions' early night says its own)
+      if (bannerUntil <= elapsed && tipOnce('night')) banner(`${ico('moon')} 밤이 왔어요! 온 동네가 그늘이라 뭐든 꿀꺽, 발걸음도 더 빨라져요`, 2.5); // never over another line (the missions' early night says its own)
     }
     if (!phase.night && C.evaluateStars(stage.goals, stats).every(Boolean)) {
       elapsed = runDuration * C.NIGHT_START;
