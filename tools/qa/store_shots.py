@@ -20,7 +20,8 @@ with sync_playwright() as p:
     pg.goto(URL, timeout=300000); pg.wait_for_timeout(1500); pg.evaluate(HIDE)
     pg.screenshot(path=str(out / '1-title.png'))
     # gameplay: [stage index, seconds the bot plays first]
-    for name, i, secs in [('2-town', 4, 30), ('3-hanok', 34, 28), ('4-arctic', 64, 26), ('5-lunar', 244, 26)]:
+    at = lambda theme, k: pg.evaluate(f"window.DuskStages.STAGES.findIndex(s => s.theme === '{theme}')") + k  # by map: indices shift as maps are added
+    for name, i, secs in [('2-town', at('town', 4), 30), ('3-hanok', at('hanok', 4), 28), ('4-arctic', at('arctic', 4), 26), ('5-lunar', at('lunar', 4), 26)]:
         pg.evaluate(BOT, [i, secs]); frames(pg, 40)
         pg.screenshot(path=str(out / f'{name}.png')); print(name, flush=True)
     # collection book with a good part found

@@ -25,6 +25,7 @@ Scripts: `tools/audio/render.mjs` (BGM), `tools/audio/sfx.mjs` (effects). Source
 `fluid-soundfont-gm` 3.1-5.3 (`FluidR3_GM.sf2`). The character's voice (every voice_* file: the seven words in three takes, and voice_blip_a/o for dialogue) is
 sung by FluidR3_GM's choir (52) and voice (53) samples. The other effects remain v2 procedural audio.
 
+Seabed village (`bgm_seabed.m4a`, 2026-12-03): a new piece in `tools/audio/score.mjs`, rendered the same way.
 Plucked pass (2026-12-02): every `bgm/*.m4a` (the 9 `_pd` tracks too) re-rendered the same way with the score's bowed,
 sung and breathy parts on plucked instruments (string pad → nylon guitar, violins → pizzicato, cello and double bass →
 acoustic bass, choir → harp, shakuhachi → recorder) and less reverb; level_up and win re-rendered with a guitar and a harp

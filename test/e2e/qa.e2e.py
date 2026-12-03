@@ -27,8 +27,10 @@ def page(p, w=390, h=844, storage=None):
     return b, pg, errs
 
 A = 'window.__DUSK_TEST__.api'
-# First level of some regions (index into STAGES; regions are 10 levels): town 0
-CITY, HANOK, SNOW, CROSS, HARB, PARK, DESERT, FARM = 10, 30, 50, 70, 90, 110, 130, 140
+# First level of some regions, looked up by map (regions get slipped in between, so fixed indices drift)
+import subprocess as _sp
+_first = json.loads(_sp.check_output(['node', '-e', "const S=require('./www/stages.js');console.log(JSON.stringify(Object.fromEntries(S.REGIONS.map(r=>[r.theme,S.STAGES.findIndex(s=>s.theme===r.theme)]))))"], cwd=www.parent))
+CITY, HANOK, SNOW, CROSS, HARB, PARK, DESERT, FARM = (_first[t] for t in ['city', 'hanok', 'snow', 'crossing', 'harbor', 'park', 'desert', 'farm'])
 def frames_wait(pg, n=3):
     pg.evaluate(f'new Promise(r => {{ let k = {n}; const f = () => --k <= 0 ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }})')
 def decline_continue(pg):

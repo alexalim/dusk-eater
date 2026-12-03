@@ -59,6 +59,7 @@ const T = {
   arctic:       { bpm: 70, m: 3, key: 64, mode: 'min', lead: 'piano', counter: 'flute', arp: 'harp', choir: 1, seed: 26 },
   antarctic:    { bpm: 72, m: 4, key: 61, mode: 'maj', lead: 'clarinet', counter: 'flute', choir: 1, seed: 27 },
   savanna:      { bpm: 90, m: 4, key: 65, mode: 'maj', lead: 'flute', counter: 'oboe', arp: 'nylon', drive: 1, seed: 28 },
+  seabed:       { bpm: 72, m: 3, key: 63, mode: 'maj', lead: 'flute', counter: 'clarinet', arp: 'harp', choir: 1, seed: 30 }, // the seabed: a slow waltz, the harp rippling like light through water
   lunar:        { bpm: 70, m: 3, key: 66, mode: 'maj', lead: 'piano', counter: 'flute', arp: 'harp', choir: 1, seed: 29 },
   // Public-domain tunes for a map's special stages (tester: "스테이지 중 몇 개만 저 음악으로, 기본은 원래 했던 거"):
   // <map>_pd plays on levels 3, 6 and 9 of that map (index.html); every other level keeps the map's own track. Only the

@@ -363,6 +363,23 @@
       giants: [['bigacacia', 1]],
       eat: [['ranger', 8, 50], ['zebra', 4, 30], ['acacia', 2, 14]],
     }),
+    // The seabed village (tester: "해저 마을도 있으면 좋겠다"), right after the beach resort: Jeju's 해녀 diving for 전복,
+    // 성게 and 소라 among kelp forests, coral reefs standing where blocks would be, a whale's shadow passing overhead, marine
+    // snow drifting down and 용왕님 (the Dragon King of 별주부전) as its boss. Everything to eat here is its own (no aquarium
+    // animals), so the book's pages stay where they were.
+    seabed: more({
+      look: { wall: 'pastel', roof: 'flat', mass: 'coral' }, theme: 'seabed', name: '해저 마을',
+      desc: '해녀가 전복과 소라를 따는 바닷속 마을이에요. 산호초와 다시마 숲 그늘에 숨고, 머리 위로 고래가 지나가요.',
+      ground: ['#d8d0b0', '#e6dfc4', '#9fc8c8'], groundNight: '#0c2240', roofs: ['#ff8a80', '#f7a072', '#c58fd8', '#ffb3c8'],
+      parkChance: 0.35, splitChance: 0.5, height: [18, 55],
+      street: { road: '#cfc39e', curb: '#b8ad8a' }, streetTree: 'kelp', streetFill: 0.5, // sandy lanes lined with kelp
+      fall: ['#eaf7ff', '#bfe6f2'], // marine snow, drifting down through the water
+      sea: true, // a sea-green water over the whole view (index.html #sea)
+      small: [['haenyeo', 120], ['abalone', 80], ['seaurchin', 70], ['conch', 70], ['kelp', 45], ['clam', 35], ['seacucumber', 45],
+        ['pufferfish', 45], ['anglerfish', 25], ['treasure', 20]],
+      parkItems: [['clam', 0.6, 'center'], ['kelp', 4], ['conch', 3], ['seaurchin', 2]], carsPerRoad: 1, vehicle: 'submarine', giants: [['bigclam', 1]],
+      eat: [['haenyeo', 8, 50], ['conch', 6, 40], ['kelp', 2, 14]],
+    }),
     // The moon: a lunar base where the Korean moon story lives too (계수나무 한 나무, 토끼 한 마리 — the rabbit pounding rice cake)
     lunar: more({
       look: { wall: 'glass', roof: 'flat', mass: 'moonrock' }, theme: 'lunar', name: '달',
@@ -370,7 +387,7 @@
       ground: ['#b8b8c0', '#cfcfd6', '#8e8e9a'], groundNight: '#14142a', roofs: ['#e8ecf5', '#c8d0e8', '#9aa4c0', '#f4f6fa'],
       parkChance: 0.3, splitChance: 0.45, height: [20, 70], sunMax: 30 * Math.PI / 180, streetTree: 'gyesu', streetFill: 0.45,
       street: { road: '#a4a4ae', curb: '#b8b8c2' }, // rover tracks in the regolith: no crosswalks or street lamps on the moon
-      small: [['astronaut', 110], ['moonrabbit', 90], ['jeolgu', 40], ['gyesu', 30], ['lunarmodule', 35], ['moonhab', 45], ['regolith', 50],
+      small: [['astronaut', 110], ['moonrabbit', 100], ['jeolgu', 40], ['gyesu', 30], ['lunarmodule', 35], ['moonhab', 45], ['regolith', 50],
         ['radiodish', 30], ['oxytank', 40], ['ricecake', 45]],
       parkItems: [['gyesu', 0.7, 'center'], ['moonrabbit', 4], ['jeolgu', 2]], carsPerRoad: 1, vehicle: 'moonbuggy', giants: [['biggyesu', 1]],
       eat: [['moonrabbit', 8, 50], ['astronaut', 6, 40], ['jeolgu', 3, 20]],
@@ -438,6 +455,7 @@
     { theme: 'construction', score: [700, 1300] },
     { theme: 'park', score: [900, 2200] },
     { theme: 'beach', score: [1200, 3000] },
+    { theme: 'seabed', score: [1100, 2300], key: 'UW' }, // the seabed village (tester: "해저 마을"), right after the beach
     { theme: 'desert', score: [1100, 1800] },
     { theme: 'savanna', score: [1100, 2000], key: 'SV' },
     { theme: 'farm', score: [800, 1300] },
@@ -449,7 +467,7 @@
     { theme: 'space', score: [1000, 2200] },
     { theme: 'lunar', score: [1000, 2200], key: 'MO' }, // the moon (tester: "맵에 달 추가"), right after the space station
   ];
-  const COUNT = 250; // 25 regions of ten
+  const COUNT = 260; // 26 regions of ten
   // Level ids stay what they were when a region is slipped in between (saved stars and best scores are kept by id): the
   // first 21 regions keep L1..L210 in their old order, an added region's levels are its `key` and number (AR1..AR10).
   const levelId = n => {
@@ -492,6 +510,7 @@
     arctic: { kind: 'blizzard', name: '눈폭풍', text: '가끔 눈폭풍이 몰아쳐 해를 가려요. 그동안은 어디든 갈 수 있어요!' },
     antarctic: { kind: 'caravan', icon: 'penguin', name: '펭귄 행렬', text: '황제펭귄 무리가 줄지어 얼음판을 건너가요. 펭귄 그림자를 따라 걸어요!' },
     savanna: { kind: 'blimp', icon: 'hotair', sky: true, name: '사파리 열기구', text: '커다란 열기구가 초원 위를 천천히 떠다녀요. 열기구 그림자는 넓고 느긋해요!' },
+    seabed: { kind: 'blimp', icon: 'whale', sky: true, name: '고래 그림자', text: '커다란 고래가 머리 위를 천천히 헤엄쳐 가요. 고래 그림자는 넓고 느긋해요!' },
     lunar: { kind: 'blimp', icon: 'earth', sky: true, name: '떠오른 지구', text: '커다란 지구가 달 하늘을 천천히 가로질러요. 지구 그림자는 넓고 느긋해요!' },
     harbor: { kind: 'beam', name: '등대와 크레인', text: '크레인의 긴 그림자가 다리가 되고, 등대 불빛은 밤에도 돌아요. 불빛을 피해 그림자를 건너요!' },
   };
@@ -545,6 +564,8 @@
     arctic: { id: 'polarking', name: '거대 북극곰', color: '#f4f1ea', text: '머리에 등불을 단 거대 북극곰이 얼음 마을을 어슬렁거려요. 등불이 비추는 곳은 그늘이 아니에요!', tip: '북극곰은 앞만 비춰요. 이글루 그늘에 숨었다가 뒤로 돌아가요.' },
     antarctic: { id: 'emperorking', name: '거대 황제펭귄', color: '#26262e', text: '헤드랜턴을 쓴 거대 황제펭귄이 뒤뚱뒤뚱 기지를 순찰해요. 랜턴 빛이 닿는 곳은 피해요!', tip: '펭귄은 느려요. 보급 상자 그늘에서 기다렸다가 뒤를 노려요.' },
     savanna: { id: 'bigtusk', name: '대장 코끼리', color: '#8a8a92', text: '코에 등불을 감아 든 대장 코끼리가 초원을 걸어 다녀요. 등불 빛이 닿는 곳은 그늘이 아니에요!', tip: '코끼리는 코 앞쪽만 비춰요. 아카시아 그늘로 돌아서 옆으로 가요.' },
+    // the seabed boss is smaller than its place in the ladder would make it (75 asked 22 m; a bot reached 15-24 m), 62 asks 18 m
+    seabed: { id: 'yongwang', name: '용왕님', color: '#2f6fb0', r: 62, text: '여의주를 든 용왕님이 바닷속 마을을 순찰해요. 여의주 빛이 닿는 곳은 그늘이 아니에요!', tip: '용왕님은 느릿느릿해요. 산호초 뒤에 숨었다가 충분히 커지면 꿀꺽!' },
     lunar: { id: 'okto', name: '거대 옥토끼', color: '#f4f1ea', text: '떡방아 공이를 든 거대 옥토끼가 달 기지를 깡충깡충 돌아다녀요. 귀에 단 등불이 비추는 곳은 그늘이 아니에요!', tip: '옥토끼는 떡 찧느라 앞만 봐요. 계수나무 그늘로 돌아서 뒤로 가요.' },
     aquarium: { id: 'squid', name: '대왕 오징어', color: '#d8647a', text: '수조에서 나온 대왕 오징어가 빛을 내며 떠다녀요. 커지면 오징어도 꿀꺽!', tip: '오징어의 빛은 앞쪽으로 뻗어요. 고래 그림자에 숨어 다가가요.' },
     onsen: { id: 'tanuki', name: '온천 너구리', color: '#8a6a4a', text: '등불을 든 너구리가 온천 골목을 순찰해요. 충분히 커진 뒤 그늘에서 삼켜요!', tip: '김이 짙게 피어오를 때가 다가갈 기회예요.' },
@@ -633,6 +654,7 @@
     mailbox: ['우체통', '개'], kickboard: ['전동 킥보드', '대'], pigeon: ['비둘기', '마리'], books: ['책 더미', '개'], professor: ['교수님', '명'],
     stroller: ['유모차', '대'], dog: ['산책하는 강아지', '마리'], hydrant: ['소화전', '개'], mascot: ['마스코트', '명'], drum: ['응원 북', '개'],
     wheelbarrow: ['외바퀴 수레', '대'], tteokbokki: ['떡볶이', '접시'],
+    haenyeo: ['해녀', '명'], abalone: ['전복', '개'], seaurchin: ['성게', '개'], conch: ['소라', '개'], kelp: ['다시마', '줄기'], clam: ['대왕조개', '개'], seacucumber: ['해삼', '마리'], pufferfish: ['복어', '마리'], anglerfish: ['아귀', '마리'], treasure: ['보물상자', '개'], submarine: ['잠수정', '대'],
     moonrabbit: ['달토끼', '마리'], jeolgu: ['떡방아 절구', '개'], gyesu: ['계수나무', '그루'], lunarmodule: ['달 착륙선', '대'], moonhab: ['달 기지 돔', '동'], regolith: ['월면 표본 상자', '상자'], radiodish: ['전파 망원경', '대'], oxytank: ['산소통', '개'], ricecake: ['달떡', '접시'], moonbuggy: ['월면차', '대'],
     parka: ['북극 탐험가', '명'], husky: ['허스키', '마리'], iceblock: ['얼음 덩어리', '개'], arcticfox: ['북극여우', '마리'], snowowl: ['흰올빼미', '마리'], harpseal: ['아기 하프물범', '마리'], walrus: ['바다코끼리', '마리'], polarbear: ['북극곰', '마리'], kayak: ['카약', '척'], icefishing: ['얼음낚시 구멍', '개'], dogsled: ['개썰매', '대'], researcher: ['월동대원', '명'], emperor: ['황제펭귄', '마리'], penguinchick: ['아기 펭귄', '마리'], supplybox: ['보급 상자', '개'], skua: ['도둑갈매기', '마리'], leopardseal: ['얼룩무늬물범', '마리'], icecore: ['얼음 시추기', '대'], weatherballoon: ['기상 관측 풍선', '개'], meteorite: ['운석', '개'], snowcat: ['설상차', '대'], ranger: ['사파리 가이드', '명'], zebra: ['얼룩말', '마리'], giraffe: ['기린', '마리'], elephant: ['코끼리', '마리'], lion: ['사자', '마리'], meerkat: ['미어캣', '마리'], wildebeest: ['누', '마리'], ostrich: ['타조', '마리'], acacia: ['아카시아', '그루'], baobab: ['바오밥나무', '그루'], termite: ['흰개미 둑', '개'], safarijeep: ['사파리 지프', '대'], cocoa: ['핫초코', '잔'], firewood: ['장작더미', '더미'],
     sprinkler: ['스프링클러', '개'], gardener: ['정원사', '명'], topiary: ['토피어리', '개'], bubbleman: ['비눗방울 공연자', '명'], picnicmat: ['돗자리', '장'], dates: ['대추야자 바구니', '바구니'], spicesack: ['향신료 자루', '자루'], oasiswell: ['오아시스 우물', '개'], fennec: ['사막여우', '마리'], falcon: ['매', '마리'], brasslamp: ['모로코 등불', '개'], tagine: ['타진 냄비', '개'], beluga: ['벨루가', '마리'], stingray: ['가오리', '마리'], otter: ['해달', '마리'], aquakeeper: ['사육사', '명'], touchpool: ['터치풀', '개'], yukata: ['유카타 손님', '명'], ashiyu: ['족욕탕', '개'], manju: ['온천 만주', '상자'],
@@ -672,7 +694,7 @@
     shell: ['조개', '개'], crab: ['꽃게', '마리'], fish: ['물고기', '마리'], jelly: ['해파리', '마리'], octopus: ['문어', '마리'],
     dolphin: ['돌고래', '마리'], shark: ['상어', '마리'],
     bigtree: ['동네 큰 나무', '그루'], bigbox: ['컨테이너 탑', '개'], bigpine: ['거대 전나무', '그루'], bighay: ['큰 건초더미', '개'],
-    bigparasol: ['대형 파라솔', '개'], bigpersimmon: ['큰 감나무', '그루'], bigstall: ['대형 천막 노점', '개'], bigacacia: ['큰 아카시아', '그루'], bigsupply: ['보급품 더미', '더미'], biggyesu: ['큰 계수나무', '그루'], bigigloo: ['큰 이글루', '채'], bigpalm: ['대형 야자수', '그루'],
+    bigparasol: ['대형 파라솔', '개'], bigpersimmon: ['큰 감나무', '그루'], bigstall: ['대형 천막 노점', '개'], bigacacia: ['큰 아카시아', '그루'], bigsupply: ['보급품 더미', '더미'], biggyesu: ['큰 계수나무', '그루'], bigclam: ['거대 대왕조개', '개'], bigigloo: ['큰 이글루', '채'], bigpalm: ['대형 야자수', '그루'],
     bigtent: ['대형 텐트', '개'], biggift: ['거대 선물 상자', '개'], wheel: ['관람차', '대'], coaster: ['롤러코스터', '대'], swing: ['회전그네', '대'],
     guard: ['경비원', '명'], boss: ['보스', '명'], // a level's boss goal carries its own `name` (BOSSES)
   };

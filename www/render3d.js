@@ -61,11 +61,11 @@
   // Prop parts drawn into the shadow map: the crown, canopy or body only (no trunks, poles, fruit or ornaments), the same
   // shapes the game's shade rule models (index.html SHADE, core propShadow). type -> part indices.
   const CASTERS = { tree: [1, 2], persimmon: [1], ginkgo: [1, 2, 3, 4], pine: [1, 2], xtree: [1, 2, 3], palm: [1, 2, 3, 4, 5, 6],
-    parasol: [1], tent: [0], haystack: [0, 1], stall: [0, 1], container: [0, 1], acacia: [1, 2], igloo: [0], supplybox: [0], gyesu: [1, 2] };
+    parasol: [1], tent: [0], haystack: [0, 1], stall: [0, 1], container: [0, 1], acacia: [1, 2], igloo: [0], supplybox: [0], gyesu: [1, 2], kelp: [4], clam: [0, 1] };
   // Big things of each place (index.html giants): the same shapes scaled up, so they shade the same way, plus the rides,
   // whose only shade is a solid part (a station box, a canopy): rims, tracks and chains are open, so they cast nothing.
   Object.assign(CASTERS, { bigtree: CASTERS.tree, bigpine: CASTERS.pine, bighay: CASTERS.haystack, bigparasol: CASTERS.parasol,
-    bigpersimmon: CASTERS.persimmon, bigstall: CASTERS.stall, bigpalm: CASTERS.palm, bigtent: CASTERS.tent, bigbox: CASTERS.container, bigacacia: CASTERS.acacia, bigigloo: CASTERS.igloo, bigsupply: CASTERS.supplybox, biggyesu: CASTERS.gyesu,
+    bigpersimmon: CASTERS.persimmon, bigstall: CASTERS.stall, bigpalm: CASTERS.palm, bigtent: CASTERS.tent, bigbox: CASTERS.container, bigacacia: CASTERS.acacia, bigigloo: CASTERS.igloo, bigsupply: CASTERS.supplybox, biggyesu: CASTERS.gyesu, bigclam: CASTERS.clam,
     biggift: [0, 1, 2], wheel: [0], coaster: [0], swing: [0] });
   // A person: body in the instance color, head, hair or hat, plus any extra parts.
   const human = (hat = HAIR, extra = []) => [P('capsule', [0.55, 0.5, 0.55], 1.0, 'inst'), P('sphere', [0.55, 0.55, 0.55], 2.45, SKIN),
@@ -468,6 +468,18 @@
     ricecake: [P('cyl', [0.9, 0.08, 0.9], 0.04, '#f4f1ea'), P('sphere', [0.25, 0.18, 0.25], 0.2, 'inst', [0.25, 0.2]), P('sphere', [0.25, 0.18, 0.25], 0.2, 'inst', [-0.25, 0.2]), P('sphere', [0.25, 0.18, 0.25], 0.2, 'inst', [0.25, -0.2]), P('sphere', [0.25, 0.18, 0.25], 0.2, '#ffc8d8', [-0.25, -0.2]), P('sphere', [0.25, 0.18, 0.25], 0.36, '#b8d890', [0, 0])],
     moonbuggy: [P('cyl', [0.32, 0.18, 0.32], 0.32, '#3a3a44', [0.6, 0.55]), P('cyl', [0.32, 0.18, 0.32], 0.32, '#3a3a44', [0.6, -0.55]), P('cyl', [0.32, 0.18, 0.32], 0.32, '#3a3a44', [-0.6, 0.55]), P('cyl', [0.32, 0.18, 0.32], 0.32, '#3a3a44', [-0.6, -0.55]),
       P('box', [1.6, 0.12, 0.9], 0.5, 'inst'), P('box', [0.35, 0.35, 0.35], 0.75, '#e8c060', [-0.5, 0]), P('box', [0.3, 0.3, 0.4], 0.75, '#3a3a44', [0.2, 0.2]), P('cyl', [0.02, 0.7, 0.02], 1.0, '#9a9aa2', [-0.7, 0.3]), tilt(P('cone', [0.25, 0.1, 0.25], 1.35, '#c8ccd4', [-0.7, 0.3]), 0, Math.PI)],
+    // the seabed village (tester: "해저 마을도 있으면 좋겠다"): 해녀 diving for 전복·성게·소라, kelp forests and coral reefs
+    haenyeo: human('#26262e', [P('sphere', [0.45, 0.45, 0.45], 0.9, '#ff7a3d', [-0.55, 0.35]), P('box', [0.12, 0.16, 0.5], 2.5, '#9fe8ff', [0.5, 0]), P('box', [0.06, 0.06, 0.62], 2.5, '#26262e', [0.47, 0])]),
+    abalone: [P('sphere', [0.7, 0.28, 0.5], 0.14, 'inst'), P('sphere', [0.5, 0.18, 0.35], 0.3, '#9fd8c8'), P('sphere', [0.08, 0.06, 0.08], 0.38, '#f4f1ea', [0.2, 0.1]), P('sphere', [0.08, 0.06, 0.08], 0.38, '#f4f1ea', [0.05, 0.15])],
+    seaurchin: [P('sphere', [0.45, 0.35, 0.45], 0.3, 'inst')].concat([0, 1, 2, 3, 4, 5, 6, 7].map(k => tilt(P('cone', [0.07, 0.4, 0.07], 0.45, 'inst', [Math.cos(k * 0.785) * 0.3, Math.sin(k * 0.785) * 0.3]), Math.sin(k * 0.785) * 0.9, -Math.cos(k * 0.785) * 0.9))),
+    conch: [tilt(P('cone', [0.45, 0.9, 0.45], 0.45, 'inst'), 0, 1.35), P('sphere', [0.4, 0.35, 0.4], 0.35, 'inst', [-0.3, 0]), P('sphere', [0.25, 0.2, 0.15], 0.35, '#ffd6c8', [-0.55, 0])],
+    kelp: [P('cyl', [0.12, 2.6, 0.12], 1.3, '#5a7a3a'), tilt(P('box', [0.5, 1.6, 0.06], 1.2, 'inst', [0.2, 0]), 0, 0.25), tilt(P('box', [0.5, 1.4, 0.06], 1.9, 'inst', [-0.2, 0.05]), 0, -0.3), tilt(P('box', [0.45, 1.2, 0.06], 2.5, 'inst', [0.15, -0.05]), 0, 0.2), P('blob', [0.9, 0.5, 0.9], 2.9, 'inst')],
+    clam: [P('sphere', [0.9, 0.3, 0.7], 0.15, 'inst'), tilt(P('sphere', [0.9, 0.3, 0.7], 0.45, 'inst', [-0.15, 0]), 0, 0.5), P('sphere', [0.18, 0.18, 0.18], 0.35, '#fff6f0', [0.15, 0], true)],
+    seacucumber: [P('capsule', [0.32, 0.7, 0.3], 0.3, 'inst'), P('sphere', [0.07, 0.07, 0.07], 0.55, '#f4e8c0', [0.2, 0.1]), P('sphere', [0.07, 0.07, 0.07], 0.55, '#f4e8c0', [-0.15, -0.1]), P('sphere', [0.07, 0.07, 0.07], 0.55, '#f4e8c0', [0.45, -0.05]), P('sphere', [0.07, 0.07, 0.07], 0.55, '#f4e8c0', [-0.4, 0.08])],
+    pufferfish: [P('sphere', [0.55, 0.5, 0.5], 0.6, 'inst')].concat([0, 1, 2, 3, 4, 5].map(k => tilt(P('cone', [0.05, 0.18, 0.05], 0.6, '#f4e8c0', [Math.cos(k * 1.05) * 0.5, Math.sin(k * 1.05) * 0.5]), Math.sin(k * 1.05) * 1.5, -Math.cos(k * 1.05) * 1.5))).concat([P('sphere', [0.08, 0.08, 0.08], 0.75, '#26262e', [0.45, 0.15]), P('sphere', [0.08, 0.08, 0.08], 0.75, '#26262e', [0.45, -0.15]), tilt(P('cone', [0.2, 0.25, 0.08], 0.6, '#e8c060', [-0.6, 0]), 0, 1.57)]),
+    anglerfish: [P('sphere', [0.7, 0.5, 0.5], 0.5, 'inst'), tilt(P('cone', [0.35, 0.35, 0.12], 0.5, 'inst', [-0.75, 0]), 0, 1.57), P('box', [0.5, 0.06, 0.45], 0.42, '#f4f1ea', [0.55, 0]), tilt(P('cyl', [0.03, 0.6, 0.03], 1.1, '#5a4a6a', [0.35, 0]), 0, -0.6), P('sphere', [0.12, 0.12, 0.12], 1.4, '#ffe08a', [0.6, 0], true)],
+    treasure: [P('box', [1.0, 0.55, 0.65], 0.28, 'inst'), tilt(P('box', [1.0, 0.3, 0.65], 0.75, 'inst', [-0.2, 0]), 0, 0.6), P('box', [1.02, 0.08, 0.67], 0.56, '#e8c060'), P('sphere', [0.12, 0.1, 0.12], 0.7, '#ffe08a', [0.1, 0.1], true), P('sphere', [0.1, 0.08, 0.1], 0.7, '#9fe8ff', [-0.1, -0.1], true)],
+    submarine: [tilt(P('capsule', [0.5, 0.9, 0.5], 0.6, 'inst'), 0, 1.57), P('cyl', [0.25, 0.4, 0.25], 1.1, 'inst', [0.2, 0]), P('sphere', [0.22, 0.22, 0.22], 0.65, '#9fe8ff', [1.05, 0], true), tilt(P('cone', [0.3, 0.3, 0.06], 0.6, '#3a3a44', [-1.1, 0]), 0, 1.57), P('box', [0.5, 0.05, 0.9], 0.6, '#3a3a44', [-0.8, 0])],
     // market, crossing, stadium, construction
     grandma:   human('#c9c2d6', [P('box', [0.45, 0.35, 0.3], 0.8, '#d6608a', [0, 0.7])]),
     fruit:     [P('box', [1.4, 0.6, 1.0], 0.3, '#a0703c'), P('sphere', [0.3, 0.3, 0.3], 0.75, '#e5533d', [0.35, 0.2]),
@@ -576,7 +588,7 @@
                 })),
   };
   Object.assign(PARTS, { bigtree: PARTS.tree, bigpine: PARTS.pine, bighay: PARTS.haystack, bigparasol: PARTS.parasol, bigpersimmon: PARTS.persimmon,
-    bigstall: PARTS.stall, bigpalm: PARTS.palm, bigtent: PARTS.tent, bigbox: PARTS.container, bigacacia: PARTS.acacia, bigigloo: PARTS.igloo, bigsupply: PARTS.supplybox, biggyesu: PARTS.gyesu });
+    bigstall: PARTS.stall, bigpalm: PARTS.palm, bigtent: PARTS.tent, bigbox: PARTS.container, bigacacia: PARTS.acacia, bigigloo: PARTS.igloo, bigsupply: PARTS.supplybox, biggyesu: PARTS.gyesu, bigclam: PARTS.clam });
   // Every other chunky box part (a car body, a kiosk, a crate) gets rounded edges. Thin trims, rails and lamps stay boxes, and so
   // do the kinds that cast gameplay shade (CASTERS), whose parts the shade rule models.
   for (const [type, parts] of Object.entries(PARTS)) {
@@ -679,18 +691,6 @@
   const ROOFS = { gable: roofGeometry('gable'), hip: roofGeometry('hip'), hanok: roofGeometry('hanok') };
 
   // A unit box whose wall UVs count windows in world units, so every building gets the same window size.
-  function buildingGeometry(b, shift) {
-    const g = unit.box.clone(); g.userData.own = true;
-    const uv = g.attributes.uv;
-    for (let f = 0; f < 6; f++) {
-      if (f === 2 || f === 3) continue; // roof and floor keep 0..1
-      const width = f < 2 ? b.d : b.w;
-      for (let k = f * 4; k < f * 4 + 4; k++) uv.setXY(k, uv.getX(k) * width / (WIN_W * 4) + shift, uv.getY(k) * b.h / (WIN_H * 4));
-    }
-    // Two draw groups instead of six: the four walls together (material 0), then the roof (1).
-    // The floor (face 3) is never seen, so it is dropped.
-    const idx = g.index.array, face = f => Array.from(idx.slice(f * 6, f * 6 + 6));
-    g.setIndex([0, 1, 4, 5, 2].flatMap(face));
   // A natural mass in a building's place (stages look.mass: savanna rock, Arctic/Antarctic ice, moon rock, desert sand;
   // tester: "사바나·남극 같은 맵에 블록이 어색해"). The game's shade and swallowing use the building's box, and so does the
   // shadow you see, so the mass keeps the box's footprint and height and near-vertical sides; only the top rounds off
@@ -713,6 +713,18 @@
   const MASS_COLORS = { rock: ['#b3906a', '#a07f5c', '#c2a27a'], ice: ['#e8f3fb', '#d6eaf7', '#f4f9fd'], moonrock: ['#9c9ca6', '#8a8a96', '#b0b0ba'],
     sand: ['#d9b47e', '#cfa66c', '#e3c18e'], coral: ['#ff8a80', '#f7a072', '#c58fd8', '#ffb3c8'] };
 
+  function buildingGeometry(b, shift) {
+    const g = unit.box.clone(); g.userData.own = true;
+    const uv = g.attributes.uv;
+    for (let f = 0; f < 6; f++) {
+      if (f === 2 || f === 3) continue; // roof and floor keep 0..1
+      const width = f < 2 ? b.d : b.w;
+      for (let k = f * 4; k < f * 4 + 4; k++) uv.setXY(k, uv.getX(k) * width / (WIN_W * 4) + shift, uv.getY(k) * b.h / (WIN_H * 4));
+    }
+    // Two draw groups instead of six: the four walls together (material 0), then the roof (1).
+    // The floor (face 3) is never seen, so it is dropped.
+    const idx = g.index.array, face = f => Array.from(idx.slice(f * 6, f * 6 + 6));
+    g.setIndex([0, 1, 4, 5, 2].flatMap(face));
     g.clearGroups(); g.addGroup(0, 24, 0); g.addGroup(24, 6, 1);
     return g;
   }
@@ -1203,6 +1215,11 @@
         g.beginPath(); g.moveTo(14, 54); g.lineTo(2, 34); g.lineTo(2, 74); g.fill(); g.fillStyle = '#5b4290'; g.fillRect(48, 80, 32, 12); },
       copter(g) { g.fillStyle = '#7fc8ff'; g.beginPath(); g.ellipse(58, 68, 30, 22, 0, 0, 7); g.fill(); g.fillRect(80, 62, 40, 8); g.fillStyle = '#e6f8ff'; g.beginPath(); g.ellipse(48, 64, 13, 11, 0, 0, 7); g.fill();
         g.fillStyle = '#3a2860'; g.fillRect(8, 38, 100, 6); g.fillRect(55, 40, 6, 12); g.fillRect(112, 52, 6, 26); g.fillRect(36, 94, 46, 5); },
+      whale(g) { // seen from below, nose to the right: a blue body, a pale belly, a forked tail and two flippers
+        g.fillStyle = '#3f6fa8'; g.beginPath(); g.ellipse(68, 64, 46, 26, 0, 0, 7); g.fill();
+        g.beginPath(); g.moveTo(26, 64); g.lineTo(6, 46); g.lineTo(14, 64); g.lineTo(6, 82); g.closePath(); g.fill();
+        g.beginPath(); g.ellipse(70, 92, 16, 6, 0.5, 0, 7); g.fill(); g.beginPath(); g.ellipse(70, 36, 16, 6, -0.5, 0, 7); g.fill();
+        g.fillStyle = '#cfe3f2'; g.beginPath(); g.ellipse(76, 64, 30, 12, 0, 0, 7); g.fill(); },
       earth(g) { g.fillStyle = '#4f8fd8'; g.beginPath(); g.arc(64, 64, 52, 0, 7); g.fill(); g.fillStyle = '#6fbf5a';
         g.beginPath(); g.ellipse(46, 50, 18, 24, 0.4, 0, 7); g.fill(); g.beginPath(); g.ellipse(84, 82, 16, 12, -0.3, 0, 7); g.fill(); g.beginPath(); g.ellipse(80, 36, 8, 6, 0, 0, 7); g.fill();
         g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.ellipse(64, 20, 30, 6, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(60, 104, 26, 5, 0, 0, 7); g.fill(); },
@@ -1243,7 +1260,7 @@
     };
     // Each kind has a painted picture too (img/casters, tools/casters/pack.py), in the characters' own style (tester: the
     // flat shapes, the map and the characters "each go their own way"): the flat shape shows until it has loaded.
-    const FLAT_ONLY = new Set(['penguin', 'hotair', 'earth']);
+    const FLAT_ONLY = new Set(['penguin', 'hotair', 'earth', 'whale']);
     const casterTex = {}, casterBase = icon => casterTex[icon] || (casterTex[icon] = (() => {
       const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
       g.save(); g.scale(2, 2); g.shadowColor = 'rgba(30,12,60,.35)'; g.shadowBlur = 4; g.shadowOffsetY = 3; CASTER_ART[icon](g); g.restore();
@@ -1582,26 +1599,9 @@
       const WALL_BASE = { glass: '#cfe3f5', brick: '#b86a4e', adobe: '#e9d3a8', hanok: '#f3e7cf', concrete: '#b9b7b0' };
       const wallKindOf = b => b.plain && !look.wall ? 'planks' : look.wall || 'windows';
       const litAtNight = k => k === 'windows' || k === 'glass';
+      const massMats = {};
       for (const b of w.buildings) {
         if (b.wall) continue; // courtyard walls are instanced below
-        const kind = wallKindOf(b);
-        const key = b.crane ? 'crane' : b.roof + '/' + kind;
-        if (!mats[key]) {
-          // walls take more of the roof's color than before: saturated blocks, each building its own hue
-          const wallCol = WALL_BASE[kind] ? col(WALL_BASE[kind]).lerp(col(b.roof), kind === 'glass' ? 0.3 : 0.3)
-            : col(b.roof).lerp(col('#ffffff'), kind === 'pastel' ? 0.4 : 0.25);
-          const glow = wallCol.clone().multiplyScalar(0.35);
-          const map = { windows: TEX.windows, planks: TEX.planks, pastel: TEX.planks, glass: TEX.glass, brick: TEX.brick, adobe: TEX.adobe,
-            hanok: TEX.hanok, corrugated: TEX.corrugated, concrete: TEX.concrete }[kind] || TEX.windows;
-          const wall = b.crane ? lambert(wallCol, { emissive: glow }) : lambert(wallCol, { map, emissive: glow, emissiveMap: TEX.plain });
-          wall.userData.day = glow; wall.userData.night = litAtNight(kind) ? TEX.lit : TEX.dark;
-          if (!b.crane) w.wallMats.push(wall);
-          // clay, never knit: knit stitches over the roof's own lines made a fine checker that crawled as the camera moved
-          // (tester, build 69: "every map's roofs flicker")
-          const roof = lambert(b.roof, b.crane ? {} : { map: TEX.roof });
-      const massMats = {};
-          // Cranes use the shared six-face box (+x -x +y -y +z -z); other buildings their own two-group box.
-          mats[key] = { roof, faces: b.crane ? [wall, wall, roof, wall, wall, wall] : [wall, roof] };
         const hash0 = Math.abs(Math.round(b.x * 7 + b.y * 13));
         // a mass in place of the building (see massGeometry); `huts` keeps that share as buildings (an Antarctic station's huts)
         if (look.mass && !b.crane && !b.ride && !(look.huts && (hash0 % 100) / 100 < look.huts)) {
@@ -1624,6 +1624,23 @@
           placeBuilding(b, b.x + b.w / 2, b.y + b.d / 2, 1, 0);
           continue;
         }
+        const kind = wallKindOf(b);
+        const key = b.crane ? 'crane' : b.roof + '/' + kind;
+        if (!mats[key]) {
+          // walls take more of the roof's color than before: saturated blocks, each building its own hue
+          const wallCol = WALL_BASE[kind] ? col(WALL_BASE[kind]).lerp(col(b.roof), kind === 'glass' ? 0.3 : 0.3)
+            : col(b.roof).lerp(col('#ffffff'), kind === 'pastel' ? 0.4 : 0.25);
+          const glow = wallCol.clone().multiplyScalar(0.35);
+          const map = { windows: TEX.windows, planks: TEX.planks, pastel: TEX.planks, glass: TEX.glass, brick: TEX.brick, adobe: TEX.adobe,
+            hanok: TEX.hanok, corrugated: TEX.corrugated, concrete: TEX.concrete }[kind] || TEX.windows;
+          const wall = b.crane ? lambert(wallCol, { emissive: glow }) : lambert(wallCol, { map, emissive: glow, emissiveMap: TEX.plain });
+          wall.userData.day = glow; wall.userData.night = litAtNight(kind) ? TEX.lit : TEX.dark;
+          if (!b.crane) w.wallMats.push(wall);
+          // clay, never knit: knit stitches over the roof's own lines made a fine checker that crawled as the camera moved
+          // (tester, build 69: "every map's roofs flicker")
+          const roof = lambert(b.roof, b.crane ? {} : { map: TEX.roof });
+          // Cranes use the shared six-face box (+x -x +y -y +z -z); other buildings their own two-group box.
+          mats[key] = { roof, faces: b.crane ? [wall, wall, roof, wall, wall, wall] : [wall, roof] };
         }
         const hash = Math.abs(Math.round(b.x * 7 + b.y * 13));
         const mesh = new T.Mesh(b.crane ? unit.box : buildingGeometry(b, (hash % 4) / 4), mats[key].faces);
@@ -1863,6 +1880,12 @@
           M('cone', '#f6f0dc', [0.6, 4, 0.6], [12, 12.5, 2], false, [0, 0, -1.9]); M('cone', '#f6f0dc', [0.6, 4, 0.6], [12, 12.5, -2], false, [0, 0, -1.9]);
           M('cyl', '#3a3a44', [0.2, 2, 0.2], [17, 7, 0]); M('sphere', '#ffe08a', [1.4, 1.6, 1.4], [17, 5.2, 0], true);
           eyes(DARK, 11.8, 18, 2.6, 0.7); break;
+        case 'yongwang': // 용왕님 (별주부전's Dragon King): a blue robe, a gold crown, a long white beard and a glowing 여의주 held up
+          M('cone', color, [7, 16, 7], [0, 8, 0]); M('sphere', '#f2c9a0', [4, 4.2, 4], [0, 19, 0]);
+          M('cyl', '#e8c060', [3.4, 3, 3.4], [0, 23.2, 0]); M('cone', '#e8c060', [1.2, 2.4, 1.2], [0, 25.6, 0]);
+          M('cone', '#f4f1ea', [2, 6, 1.2], [3.2, 14.5, 0], false, [0, 0, Math.PI]); M('cyl', '#e8c060', [7.4, 1, 7.4], [0, 11, 0]);
+          M('cyl', color, [1.1, 7, 1.1], [3, 15, -5], false, [0.9, 0, 0]); M('sphere', '#9fe8ff', [2, 2, 2], [4.5, 19.5, -8.5], true);
+          eyes('#26262e', 3.6, 19.8, 1.5, 0.6); break;
         case 'okto': // the moon's giant jade rabbit: long ears with a lamp hung on one, a rice-cake pestle held up
           M('sphere', color, [6, 7, 5.5], [0, 8, 0]); M('sphere', color, [4.6, 4.4, 4.4], [1.5, 18.5, 0]); M('sphere', '#ffffff', [2.4, 2.4, 2.4], [-5.5, 6, 0]);
           M('capsule', color, [1.3, 4, 0.8], [0.5, 27.5, 2], false, [0.15, 0, 0]); M('capsule', color, [1.3, 4, 0.8], [0.5, 27.5, -2], false, [-0.15, 0, 0]);
