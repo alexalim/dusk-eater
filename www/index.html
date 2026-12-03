@@ -252,6 +252,17 @@
   .region small.chap .ico { width: 14px; height: 14px; margin: 0; }
   .story-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
   @media (prefers-reduced-motion: reduce) { #story .card { animation: none; } }
+  /* A book entry's letter (letters.js): its shadow's thank-you, on letter paper, opened by tapping a found card. */
+  #letter { position: fixed; inset: 0; z-index: 910; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(24,15,45,.6); }
+  #letter .paper { position: relative; width: min(84vw, 320px); box-sizing: border-box; padding: 18px 20px 12px; border-radius: 6px 22px 6px 22px; text-align: left; color: var(--ink);
+    background: repeating-linear-gradient(#fffaf0 0 27px, #eadcc4 27px 28px); border: 2px solid var(--paper-line); box-shadow: 0 6px 0 rgba(53,41,87,.35); rotate: -1deg; animation: tutin .28s ease-out; }
+  #letter .pic { float: right; width: 72px; height: 72px; object-fit: contain; margin: -6px -6px 4px 8px; }
+  #letter .to, #letter .from { display: block; font: 14px var(--display); color: var(--plum-mid); }
+  #letter .from { text-align: right; margin-top: 6px; }
+  #letter p { clear: none; margin: 10px 0 0; font-size: 17px; font-weight: 700; line-height: 28px; word-break: keep-all; }
+  #letter .tap { display: block; clear: both; margin-top: 8px; text-align: center; font-size: 12px; color: var(--ink-muted); }
+  #dex-new small { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; color: #f4ecff; white-space: normal; }
+  @media (prefers-reduced-motion: reduce) { #letter .paper { animation: none; } }
   #tutorial .ok { display: none; }
   #tutorial.card { left: 50%; right: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(86vw, 340px); padding: 16px 18px 14px;
     text-align: center; pointer-events: auto; box-shadow: 0 0 0 100vmax rgba(24,15,45,.5), 0 6px 0 rgba(53,41,87,.32); animation: tutin .28s ease-out; }
@@ -737,7 +748,7 @@
   .badge { display: inline-block; min-width: 20px; margin-left: 6px; padding: 1px 6px; border-radius: 999px;
     background: var(--star); color: #2a1a05; font-size: 13px; vertical-align: 2px; }
   .badge:empty { display: none; }
-  #dex-new { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 200px); transform: translateX(-50%); white-space: nowrap;
+  #dex-new { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 200px); transform: translateX(-50%); white-space: nowrap; max-width: 86vw; text-align: center;
     padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; background: rgba(18,10,42,.88); color: #fff;
     border: 2px solid var(--star); opacity: 0; pointer-events: none; transition: opacity .3s; }
   #dex-new.show { opacity: 1; }
@@ -820,6 +831,8 @@
   <div id="banner">미션 완료! 밤이 일찍 와요 <img class="ico" src="img/ui/moon.svg" alt=""></div>
   <div id="dex-new"></div>
 </div>
+<div id="letter" class="hidden"><div class="paper"><img class="pic" id="letter-pic" alt=""><span class="to" id="letter-to"></span>
+  <p id="letter-text"></p><span class="from" id="letter-from"></span><span class="tap">눌러서 닫기</span></div></div>
 <div id="story" class="hidden"><div class="card"><span class="skip" id="story-skip">건너뛰기</span><div class="chap" id="story-chap"></div>
   <img class="pic" id="story-pic" alt=""><b class="who" id="story-who"></b><p id="story-text"></p><div class="dots" id="story-dots"></div><span class="tap">눌러서 계속</span></div></div>
 <div id="tutorial" class="hidden"><img class="pic" id="tut-img" src="img/tut/move.svg" alt=""><span class="step" id="tut-step"></span><span id="tut-text"></span><br><span class="btn ok" id="tut-ok">알겠어요</span><span class="skip" id="tut-skip">설명 건너뛰기</span></div>
@@ -1010,6 +1023,7 @@
 <script src="shop.js"></script>
 <script src="store.js"></script>
 <script src="dex.js"></script>
+<script src="letters.js"></script>
 <script src="story.js"></script>
 <script src="level.js"></script>
 <script src="badges.js"></script>
@@ -2719,6 +2733,13 @@
   // ---------- collection book ----------
   let dexToastTimer = 0, dexMsgTimer = 0;
   // The line above the book's tabs: says something for a moment, then clears, so no icon is left behind.
+  // A found card opens its letter (story.js letterOf): from the thing's shadow, to the thing.
+  function openLetter(e) {
+    const text = Story.letterOf(e.id); if (!text) return;
+    $('letter-pic').src = e.img; $('letter-to').textContent = `To. ${e.name}`;
+    $('letter-text').textContent = text; $('letter-from').textContent = `From. ${e.name}의 그림자`;
+    $('letter').classList.remove('hidden');
+  }
   function dexSay(html, ms = 2200) {
     const m = $('dex-msg'); m.innerHTML = html;
     clearTimeout(dexMsgTimer); dexMsgTimer = setTimeout(() => { m.innerHTML = ''; }, ms);
@@ -2729,9 +2750,9 @@
     Store.update(w);
     const got = grantDexSkins(), e = Dex.ENTRIES.find(x => x.id === id), t = $('dex-new');
     t.innerHTML = got.length ? `${ico('gift')} 도감 완성! 히든 스킨 ${skinById(got[0]).name} 획득!`
-      : `${ico('book')} 도감에 새로 등록! ${dexIco(e)} ${e.name}`;
+      : `${ico('book')} 도감에 새로 등록! ${dexIco(e)} ${e.name}${Story.letterOf(id) ? `<small>${ico('letter')} 그림자 편지가 왔어요. 도감에서 열어 봐요!</small>` : ''}`;
     t.classList.add('show');
-    clearTimeout(dexToastTimer); dexToastTimer = setTimeout(() => t.classList.remove('show'), got.length ? 3600 : 2400);
+    clearTimeout(dexToastTimer); dexToastTimer = setTimeout(() => t.classList.remove('show'), got.length ? 3600 : 2800);
   }
 
   // Level skins, also checked when the shop opens (a cloud merge can raise the level).
@@ -2770,6 +2791,7 @@
       const id = el.dataset.dex, e = Dex.ENTRIES.find(x => x.id === id);
       if (!Store.wallet.dex.includes(id)) { dexSay(`${THEMES[e.theme].name}에서 그늘에 숨은 걸 찾아 꿀꺽해 봐요.`, 3200); return; }
       const w2 = Dex.claim(Store.wallet, id);
+      openLetter(e);
       dexSay(w2 === Store.wallet ? `${dexIco(e)} ${e.name}` : `보석 ${Dex.REWARD}개를 받았어요! ${dexIco(e)} ${e.name}`, w2 === Store.wallet ? 1500 : 2200);
       if (w2 !== Store.wallet) Sound.sfx.coin();
       if (w2 !== Store.wallet) Store.update(w2);
@@ -3787,6 +3809,7 @@
   $('btn-info').addEventListener('pointerup', () => { show('info'); renderSndStatus(); renderStoryList(); });
   $('story').addEventListener('pointerup', e => { if (!storyRun || e.target.id === 'story-skip') return; if (++storyRun.k >= storyRun.panels.length) storyEnd(); else storyShow(); });
   $('story-skip').addEventListener('pointerup', () => storyEnd());
+  $('letter').addEventListener('pointerup', () => $('letter').classList.add('hidden'));
   $('btn-sndtest').addEventListener('pointerup', () => { Sound.sfx.coin(); setTimeout(renderSndStatus, 300); });
   $('btn-missions').addEventListener('pointerup', whenReady(() => { renderMissions(); show('missions'); }));
   $('btn-missions-back').addEventListener('pointerup', () => { state = 'title'; show('title'); });

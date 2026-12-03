@@ -36,3 +36,13 @@ test('letters are book entries: the chapters share out every ladder entry, and t
   assert.deepEqual(Story.letters({ dex: [] }, ch), { got: 0, all: Story.lettersOf(ch).length });
   assert.equal(Story.letters({ dex: [first] }, ch).got, 1);
 });
+
+test('every book entry has its letter: a short thank-you, none repeated', () => {
+  const vals = Dex.ENTRIES.map(e => Story.letterOf(e.id));
+  vals.forEach((v, k) => {
+    const id = Dex.ENTRIES[k].id;
+    assert.ok(v && v.includes('고마워'), `${id} has a thank-you`);
+    assert.ok(v.length >= 18 && v.length <= 42 && !/[\n"]/.test(v), `${id}: fits the letter card (${v.length})`);
+  });
+  assert.equal(new Set(vals).size, vals.length);
+});

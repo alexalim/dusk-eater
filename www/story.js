@@ -7,6 +7,7 @@
 (function (root) {
   const St = root.DuskStages || (typeof require !== 'undefined' && require('./stages.js'));
   const Dex = root.DuskDex || (typeof require !== 'undefined' && require('./dex.js'));
+  const LETTERS = root.DuskLetters || (typeof require !== 'undefined' && require('./letters.js')) || {};
 
   const ME = '더스크';
   const CHAPTERS = [
@@ -87,7 +88,9 @@
   // A chapter is delivered when the boss of its last map is beaten (index.html checks bestStars of that level).
   const lastTheme = ch => ch.themes[ch.themes.length - 1];
 
-  const api = { CHAPTERS, chapterOf, lettersOf, letters, lastTheme };
+  const letterOf = id => LETTERS[id] || null; // a book entry's letter (letters.js)
+
+  const api = { CHAPTERS, chapterOf, lettersOf, letters, lastTheme, letterOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DuskStory = api;
 })(this);
