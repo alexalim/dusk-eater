@@ -1,0 +1,38 @@
+// Layer: Unit — the story's chapter table from www/story.js (draft E, "그림자 친구들의 편지"), no DOM.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const St = require('../www/stages.js');
+const Dex = require('../www/dex.js');
+const Story = require('../www/story.js');
+
+test('seven chapters cover every ladder region once, in map order', () => {
+  assert.equal(Story.CHAPTERS.length, 7);
+  assert.deepEqual(Story.CHAPTERS.flatMap(c => c.themes), St.REGIONS.map(r => r.theme));
+  Story.CHAPTERS.forEach((c, k) => assert.equal(c.n, k + 1));
+  for (const r of St.REGIONS) assert.ok(Story.chapterOf(r.theme), r.theme);
+});
+
+test('every chapter opens and closes with short panels whose pictures exist', () => {
+  const www = path.join(__dirname, '..', 'www');
+  for (const c of Story.CHAPTERS) {
+    for (const part of [c.intro, c.outro]) {
+      assert.ok(part.length >= 2 && part.length <= 4, `${c.n}: ${part.length} panels`);
+      for (const p of part) {
+        const [k, v] = p.pic.split(':');
+        const file = k === 'ghost' ? `img/art/ghost-${v}.webp` : k === 'map' ? `img/map/${v}.png` : `img/dex/${v}.png`;
+        assert.ok(['ghost', 'map', 'dex'].includes(k) && fs.existsSync(path.join(www, file)), `${c.n}: ${p.pic}`);
+        assert.ok(p.text.length > 0 && p.text.length <= 70, `${c.n}: a panel line fits the card (${p.text.length})`);
+      }
+    }
+  }
+});
+
+test('letters are book entries: the chapters share out every ladder entry, and the count follows the wallet', () => {
+  const ladder = Dex.ENTRIES.filter(e => St.REGIONS.some(r => r.theme === e.theme)).map(e => e.id).sort();
+  assert.deepEqual(Story.CHAPTERS.flatMap(c => Story.lettersOf(c)).sort(), ladder);
+  const ch = Story.CHAPTERS[0], first = Story.lettersOf(ch)[0];
+  assert.deepEqual(Story.letters({ dex: [] }, ch), { got: 0, all: Story.lettersOf(ch).length });
+  assert.equal(Story.letters({ dex: [first] }, ch).got, 1);
+});

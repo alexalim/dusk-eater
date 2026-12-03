@@ -231,6 +231,27 @@
   @keyframes tutglow { 50% { box-shadow: 0 0 0 10px rgba(255,210,92,.55), 0 0 22px 12px rgba(255,210,92,.5); } }
   /* Each step opens as a card in the middle with the game paused behind a dim veil (tester: "게임 일시정지하면서 화면
      가운데"); "알겠어요" lets play go on, and the step then shrinks to the note in the lower left until it is done. */
+  /* The story's panels (story.js): a letter-paper card over a dusk veil, one panel per tap, skippable. */
+  #story { position: fixed; inset: 0; z-index: 900; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: radial-gradient(circle at 50% 30%, rgba(123,79,158,.9), rgba(24,15,45,.96)); }
+  #story .card { position: relative; width: min(88vw, 360px); box-sizing: border-box; padding: 16px 18px 12px; border-radius: 18px; text-align: center;
+    background: var(--paper); border: 2px solid var(--paper-line); box-shadow: 0 6px 0 rgba(53,41,87,.35); color: var(--ink); animation: tutin .3s ease-out; }
+  #story .chap { font: 13px var(--display); color: var(--plum-mid); margin: 0 0 8px; min-height: 1em; }
+  #story .chap b { display: block; font: 22px var(--title); color: var(--ink); }
+  #story .pic { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 14px; background: #efe6ff; margin-bottom: 10px; }
+  #story .pic.map { object-fit: cover; }
+  #story .who { display: inline-block; min-height: 0; padding: 2px 12px; border-radius: 999px; background: var(--plum-mid); color: #fff; font-size: 13px; margin-bottom: 6px; }
+  #story .who:empty { display: none; }
+  #story p { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.55; word-break: keep-all; min-height: 4.65em; }
+  #story .dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 4px; }
+  #story .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(91,66,144,.25); }
+  #story .dots i.on { background: var(--plum-mid); }
+  #story .tap { font-size: 12px; color: var(--ink-muted); }
+  #story .skip { position: absolute; top: 10px; right: 14px; font-size: 13px; color: var(--ink-muted); text-decoration: underline; cursor: pointer; }
+  .region small.chap { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 3px; }
+  .region small.chap .ico { width: 14px; height: 14px; margin: 0; }
+  .story-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  @media (prefers-reduced-motion: reduce) { #story .card { animation: none; } }
   #tutorial .ok { display: none; }
   #tutorial.card { left: 50%; right: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(86vw, 340px); padding: 16px 18px 14px;
     text-align: center; pointer-events: auto; box-shadow: 0 0 0 100vmax rgba(24,15,45,.5), 0 6px 0 rgba(53,41,87,.32); animation: tutin .28s ease-out; }
@@ -799,6 +820,8 @@
   <div id="banner">미션 완료! 밤이 일찍 와요 <img class="ico" src="img/ui/moon.svg" alt=""></div>
   <div id="dex-new"></div>
 </div>
+<div id="story" class="hidden"><div class="card"><span class="skip" id="story-skip">건너뛰기</span><div class="chap" id="story-chap"></div>
+  <img class="pic" id="story-pic" alt=""><b class="who" id="story-who"></b><p id="story-text"></p><div class="dots" id="story-dots"></div><span class="tap">눌러서 계속</span></div></div>
 <div id="tutorial" class="hidden"><img class="pic" id="tut-img" src="img/tut/move.svg" alt=""><span class="step" id="tut-step"></span><span id="tut-text"></span><br><span class="btn ok" id="tut-ok">알겠어요</span><span class="skip" id="tut-skip">설명 건너뛰기</span></div>
 <div id="title" class="overlay">
   <div class="scene" aria-hidden="true"><!-- a storybook dusk: sky, moon, stars, and a little village of the map's places on the hills -->
@@ -872,6 +895,8 @@
       <h4>소리</h4>
       <div class="sound-row"><div class="chip" id="btn-sfx2"></div><div class="chip" id="btn-music2"></div><div class="chip" id="btn-sndtest">소리 확인</div></div>
       <p class="sndstat" id="snd-status"></p>
+      <h4>이야기 다시 보기</h4>
+      <div class="story-row" id="story-list"></div>
       <h4>개인정보는 이렇게 다뤄요</h4>
       <p>로그인하지 않으면 게임 기록은 이 휴대폰에만 저장돼요.</p>
       <p>게임을 더 좋게 만들려고 플레이 통계(앱을 연 때, 튜토리얼 진행, 레벨별 점수·별·실패 이유, 앱 오류)를 서버로 보내요. 이 통계는 휴대폰마다 무작위로 만든 번호로만 묶이고, 이름·이메일·계정과는 연결되지 않아요.</p>
@@ -985,6 +1010,7 @@
 <script src="shop.js"></script>
 <script src="store.js"></script>
 <script src="dex.js"></script>
+<script src="story.js"></script>
 <script src="level.js"></script>
 <script src="badges.js"></script>
 <script src="challenge.js"></script>
@@ -1044,7 +1070,7 @@
   resize();
 
   // ---------- storage (iOS UserDefaults in the app, localStorage in a browser; loaded at boot) ----------
-  const Shop = window.DuskShop, Store = window.DuskStore, Dex = window.DuskDex, Badges = window.DuskBadges, Level = window.DuskLevel, Sound = window.DuskSound, Challenge = window.DuskChallenge;
+  const Shop = window.DuskShop, Store = window.DuskStore, Dex = window.DuskDex, Story = window.DuskStory, Badges = window.DuskBadges, Level = window.DuskLevel, Sound = window.DuskSound, Challenge = window.DuskChallenge;
   const save = (key, v) => { Store.kv.set(key, v); };
   let bestStars = {};
   let bestScore = {};
@@ -3059,7 +3085,9 @@
     // Ladder pages are regions: name, icon, stars collected there, its own rule; a locked region says how it opens.
     const region = ev ? null : REGIONS[page], rule = list[from].rule;
     const got = list.slice(from, from + size).reduce((a, s) => a + (bestStars[s.id] || 0), 0);
-    const title = region ? `<span class="region"><b>${mapIco(region.theme)} ${page + 1}. ${list[from].name.replace(/^\d+\. /, '')}</b>` +
+    const ch = region && Story.chapterOf(region.theme), lt = ch && Story.letters(Store.wallet, ch);
+    const chap = ch ? `<small class="chap">${ico('letter')} ${ch.n}장 ${ch.title} · 편지 ${lt.got}/${lt.all}</small>` : '';
+    const title = region ? `<span class="region">${chap}<b>${mapIco(region.theme)} ${page + 1}. ${list[from].name.replace(/^\d+\. /, '')}</b>` +
       `<small>${C.isUnlocked(listIds, from, bestStars) ? `${ico('star')} ${got}/${size * 3}` : `${from}레벨을 깨면 열려요`}</small>` +
       `<i class="rbar"><i style="width:${Math.round(got / (size * 3) * 100)}%"></i></i>` +
       (rule ? `<small class="rule">${ico('sparkle')} ${rule.name}</small>` : '') + '</span>' : `<span>${mapIco(ev.theme)} ${ev.title}</span>`;
@@ -3080,6 +3108,7 @@
     }));
     renderSheet();
     show('select');
+    storyDue();
     if (scrollTo) { const n = $('map').querySelector('.node.sel'); if (n) n.scrollIntoView({ block: 'center' }); }
   }
   // Where the ten nodes of a page swing, left and right of the middle, in percent of the half width.
@@ -3151,7 +3180,49 @@
     show('twist');
   }
 
+  // The story (story.js): which parts were played, kept on this phone. Tests see none unless they ask (__DUSK_TEST__.story).
+  const storySeen = new Set((() => { try { return JSON.parse(localStorage.getItem('dusk-story') || '[]'); } catch (e) { return []; } })());
+  const storyOn = () => !(window.__DUSK_TEST__ && !window.__DUSK_TEST__.story);
+  const storyMark = id => { storySeen.add(id); try { localStorage.setItem('dusk-story', JSON.stringify([...storySeen])); } catch (e) { /* plays again next time */ } };
+  const storyPic = pic => { const [k, v] = pic.split(':'); return k === 'ghost' ? `img/art/ghost-${v}.webp` : k === 'map' ? `img/map/${v}.png` : `img/dex/${v}.png`; };
+  let storyRun = null; // { panels, k, ch, part, done }
+  function playStory(id, done = () => {}) {
+    const [n, part] = id.split('-'), ch = Story.CHAPTERS[+n - 1];
+    storyRun = { panels: part === 'in' ? ch.intro : ch.outro, k: 0, ch, part, id, done };
+    An.track('story', { id });
+    $('story').classList.remove('hidden'); storyShow();
+  }
+  function storyShow() {
+    const r = storyRun, p = r.panels[r.k];
+    $('story-chap').innerHTML = r.k ? '' : `${r.ch.n}장<b>${r.ch.title}</b>${r.part === 'in' ? (r.ch.toName ? `받는 분: ${r.ch.toName}` : '') : '배달 완료!'}`;
+    $('story-pic').src = storyPic(p.pic); $('story-pic').classList.toggle('map', p.pic.startsWith('map:'));
+    $('story-who').textContent = p.who; $('story-text').textContent = p.text;
+    $('story-dots').innerHTML = r.panels.map((_, k) => `<i class="${k === r.k ? 'on' : ''}"></i>`).join('');
+    const c = $('story').querySelector('.card'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
+  }
+  function storyEnd() {
+    const r = storyRun; if (!r) return;
+    storyRun = null; storyMark(r.id); $('story').classList.add('hidden'); r.done();
+  }
+  // A chapter is delivered when the boss of its last map is beaten; its closing panels play on the map screen after.
+  // Several at once (an old save): only the latest plays, the others go straight to the rewatch list.
+  function storyDue() {
+    if (listKey !== 'main' || !storyOn() || storyRun) return;
+    const due = Story.CHAPTERS.filter(c => !storySeen.has(`${c.n}-out`) && STAGES.some((s, i) => s.theme === Story.lastTheme(c) && s.twist === 'boss' && bestStars[s.id] > 0));
+    if (!due.length) return;
+    due.slice(0, -1).forEach(c => storyMark(`${c.n}-out`));
+    playStory(`${due[due.length - 1].n}-out`);
+  }
+  function renderStoryList() {
+    const parts = Story.CHAPTERS.flatMap(c => ['in', 'out'].filter(p => storySeen.has(`${c.n}-${p}`)).map(p => `<span class="chip" data-s="${c.n}-${p}">${c.n}장 ${p === 'in' ? '시작' : '끝'}</span>`));
+    $('story-list').innerHTML = parts.join('') || '<p>아직 본 이야기가 없어요. 레벨을 깨며 모아 봐요!</p>';
+    $('story-list').querySelectorAll('.chip').forEach(el => el.addEventListener('pointerup', () => playStory(el.dataset.s)));
+  }
   function start(i, boosts = []) {
+    if (list === STAGES && storyOn()) { // a chapter opens with its panels, once (not over level 1's first try: the tutorial teaches first)
+      const ch = Story.chapterOf(list[i].theme), tutFirst = i === 0 && !(bestStars[STAGES[0].id] > 0);
+      if (ch && !tutFirst && !storySeen.has(`${ch.n}-in`)) return playStory(`${ch.n}-in`, () => start(i, boosts));
+    }
     // A run costs a heart (Shop.HEARTS), except level 1's first try with its tutorial. Tests play free unless they ask.
     const free = (list === STAGES && i === 0 && !(bestStars[STAGES[0].id] > 0)) || (window.__DUSK_TEST__ && !window.__DUSK_TEST__.hearts);
     if (!free) {
@@ -3713,7 +3784,9 @@
   $('btn-shop-map').addEventListener('pointerup', () => openShop('select'));
   $('btn-select-back').addEventListener('pointerup', () => { state = 'title'; show('title'); });
   $('btn-dex').addEventListener('pointerup', whenReady(openDex));
-  $('btn-info').addEventListener('pointerup', () => { show('info'); renderSndStatus(); });
+  $('btn-info').addEventListener('pointerup', () => { show('info'); renderSndStatus(); renderStoryList(); });
+  $('story').addEventListener('pointerup', e => { if (!storyRun || e.target.id === 'story-skip') return; if (++storyRun.k >= storyRun.panels.length) storyEnd(); else storyShow(); });
+  $('story-skip').addEventListener('pointerup', () => storyEnd());
   $('btn-sndtest').addEventListener('pointerup', () => { Sound.sfx.coin(); setTimeout(renderSndStatus, 300); });
   $('btn-missions').addEventListener('pointerup', whenReady(() => { renderMissions(); show('missions'); }));
   $('btn-missions-back').addEventListener('pointerup', () => { state = 'title'; show('title'); });
