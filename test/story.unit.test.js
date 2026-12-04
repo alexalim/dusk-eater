@@ -38,6 +38,12 @@ test('the opening is a few full-screen paintings, each painted and under one sub
   }
 });
 
+test('every region has its picture-book line for the region page, none repeated', () => {
+  const lines = St.REGIONS.map(r => Story.placeOf(r.theme));
+  lines.forEach((v, k) => assert.ok(v.length >= 12 && v.length <= 40, `${St.REGIONS[k].theme}: fits the page (${v.length})`));
+  assert.equal(new Set(lines).size, lines.length);
+});
+
 test('letters are book entries: the chapters share out every ladder entry, and the count follows the wallet', () => {
   const ladder = Dex.ENTRIES.filter(e => St.REGIONS.some(r => r.theme === e.theme)).map(e => e.id).sort();
   assert.deepEqual(Story.CHAPTERS.flatMap(c => Story.lettersOf(c)).sort(), ladder);

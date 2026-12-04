@@ -281,6 +281,26 @@
   #letter .tap { display: block; clear: both; margin-top: 8px; text-align: center; font-size: 12px; color: var(--ink-muted); }
   #dex-new small { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; color: #f4ecff; white-space: normal; }
   @media (prefers-reduced-motion: reduce) { #letter .paper { animation: none; } }
+  /* A region's page (tapping the map screen's region card): its painting on its own ground colors, the chapter, a
+     picture-book line about the place, its rule told as what happens there, and the stars and letters gathered. */
+  #place { position: fixed; inset: 0; z-index: 905; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(24,15,45,.6); }
+  #place .paper { width: min(86vw, 340px); box-sizing: border-box; padding: 0 0 12px; border-radius: 20px; overflow: hidden; text-align: center; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--paper-line); box-shadow: 0 6px 0 rgba(53,41,87,.35); animation: tutin .28s ease-out; }
+  #place .art { height: 150px; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, var(--tint, #b9a3e3), var(--tint2, #7b4f9e)); }
+  #place .art img { height: 136px; filter: drop-shadow(0 6px 10px rgba(24,15,45,.35)); }
+  #place .chap { display: inline-flex; align-items: center; gap: 4px; margin: 12px 0 0; font: 13px var(--display); color: var(--plum-mid); }
+  #place .chap .ico { width: 14px; height: 14px; margin: 0; }
+  #place .name { display: block; margin: 2px 16px 0; font: 22px var(--title); }
+  #place p { margin: 8px 18px 0; font-size: 15px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
+  #place .rule { margin: 12px 16px 0; padding: 10px 12px; border-radius: 14px; background: #efe6ff; text-align: left; font-size: 13px; line-height: 1.5; word-break: keep-all; }
+  #place .rule:empty { display: none; }
+  #place .rule b { display: flex; align-items: center; gap: 5px; margin-bottom: 2px; font: 14px var(--display); color: var(--plum-mid); }
+  #place .rule .ico { width: 15px; height: 15px; margin: 0; }
+  #place .stats { display: flex; justify-content: center; gap: 8px; margin: 12px 16px 0; }
+  #place .stats span { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 999px; background: #fff; border: 2px solid var(--paper-line); font-size: 14px; font-weight: 800; }
+  #place .stats .ico { width: 16px; height: 16px; margin: 0; }
+  #place .tap { display: block; margin-top: 10px; font-size: 12px; color: var(--ink-muted); }
+  @media (prefers-reduced-motion: reduce) { #place .paper { animation: none; } }
   #tutorial .ok { display: none; }
   #tutorial.card { left: 50%; right: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(86vw, 340px); padding: 16px 18px 14px;
     text-align: center; pointer-events: auto; box-shadow: 0 0 0 100vmax rgba(24,15,45,.5), 0 6px 0 rgba(53,41,87,.32); animation: tutin .28s ease-out;
@@ -600,6 +620,8 @@
   .pager .chip { background: rgba(255,255,255,.2); color: #fff; }
   .region { display: flex; flex-direction: column; align-items: center; gap: 1px; flex: 1; min-width: 0; }
   .region b { font-family: var(--title); font-weight: 400; font-size: 18px; }
+  #select .pager .region { cursor: pointer; } /* it opens the region's page (#place) */
+  .region b .more { margin-left: 4px; font-style: normal; opacity: .7; }
   .region small { font-size: 12px; color: rgba(255,255,255,.85); font-weight: 700; }
   .pager .chip.off { opacity: .35; }
   .sheet { box-sizing: border-box; width: min(100%, 380px); display: flex; flex-direction: column; gap: 8px; text-align: left;
@@ -858,6 +880,9 @@
 </div>
 <div id="letter" class="hidden"><div class="paper"><img class="pic" id="letter-pic" alt=""><span class="to" id="letter-to"></span>
   <p id="letter-text"></p><span class="from" id="letter-from"></span><span class="tap">눌러서 닫기</span></div></div>
+<div id="place" class="hidden"><div class="paper"><div class="art" id="place-art"><img id="place-img" alt=""></div>
+  <small class="chap" id="place-chap"></small><b class="name" id="place-name"></b><p id="place-intro"></p>
+  <div class="rule" id="place-rule"></div><div class="stats" id="place-stats"></div><span class="tap">눌러서 닫기</span></div></div>
 <div id="story" class="hidden"><div class="card"><span class="skip" id="story-skip">건너뛰기</span><div class="chap" id="story-chap"></div>
   <img class="pic" id="story-pic" alt=""><b class="who" id="story-who"></b><p id="story-text"></p><div class="dots" id="story-dots"></div><span class="tap">눌러서 계속</span></div></div>
 <div id="tutorial" class="hidden"><img class="pic" id="tut-img" src="img/tut/move.svg" alt=""><span class="step" id="tut-step"></span><div class="say"><span class="who"><img class="face" id="tut-face" src="img/ui/face-happy.svg" alt="">더스크</span><span id="tut-text"></span></div><span class="btn ok" id="tut-ok">알겠어요</span><span class="skip" id="tut-skip">설명 건너뛰기</span></div>
@@ -3136,7 +3161,7 @@
     const got = list.slice(from, from + size).reduce((a, s) => a + (bestStars[s.id] || 0), 0);
     const ch = region && Story.chapterOf(region.theme), lt = ch && Story.letters(Store.wallet, ch);
     const chap = ch ? `<small class="chap">${ico('letter')} ${ch.n}장 ${ch.title} · 편지 ${lt.got}/${lt.all}</small>` : '';
-    const title = region ? `<span class="region">${chap}<b>${mapIco(region.theme)} ${page + 1}. ${list[from].name.replace(/^\d+\. /, '')}</b>` +
+    const title = region ? `<span class="region">${chap}<b>${mapIco(region.theme)} ${page + 1}. ${list[from].name.replace(/^\d+\. /, '')}<i class="more">›</i></b>` +
       `<small>${C.isUnlocked(listIds, from, bestStars) ? `${ico('star')} ${got}/${size * 3}` : `${from}레벨을 깨면 열려요`}</small>` +
       `<i class="rbar"><i style="width:${Math.round(got / (size * 3) * 100)}%"></i></i>` +
       // a region without a rule (map 1) keeps the rule's room, so the card is the same height on every page (tester, after
@@ -3152,6 +3177,8 @@
       if (el.dataset.l === listKey) return;
       useList(el.dataset.l); chosen.clear(); openSelectAt(lastUnlocked());
     }));
+    const regionEl = $('map').querySelector('.pager .region');
+    if (regionEl) regionEl.addEventListener('pointerup', () => openPlace(region, from, size, got));
     $('map').querySelectorAll('.pager .chip').forEach(el => el.addEventListener('pointerup', () => {
       const to = Math.max(0, Math.min(pages - 1, page + +el.dataset.p));
       if (to === page) return;
@@ -3180,6 +3207,21 @@
     if (ov.scrollTop < hide) ov.scrollTop = hide;
   }
   // Where the ten nodes of a page swing, left and right of the middle, in percent of the half width.
+  // A region's page: what the place is (story.js PLACES), what happens there (its rule's line), and what was gathered.
+  function openPlace(region, from, size, got) {
+    if (!region) return;
+    const th = THEMES[list[from].theme], ch = Story.chapterOf(region.theme), rule = list[from].rule, open = C.isUnlocked(listIds, from, bestStars);
+    const art = $('place-art'); art.style.setProperty('--tint', th.ground[0]); art.style.setProperty('--tint2', th.ground[2] || th.ground[0]);
+    $('place-img').src = `img/map/${th.theme}.png`;
+    $('place-chap').innerHTML = ch ? `${ico('letter')} ${ch.n}장 ${ch.title}` : '';
+    $('place-name').textContent = list[from].name.replace(/^\d+\. /, '');
+    $('place-intro').textContent = Story.placeOf(region.theme);
+    $('place-rule').innerHTML = rule ? `<b>${ico('sparkle')} ${rule.name}</b>${rule.text}` : '';
+    const mine = Dex.ENTRIES.filter(e => e.theme === region.theme), have = mine.filter(e => (Store.wallet.dex || []).includes(e.id)).length;
+    $('place-stats').innerHTML = open ? `<span>${ico('star')} ${got}/${size * 3}</span><span>${ico('letter')} 편지 ${have}/${mine.length}</span>`
+      : `<span>${from}레벨을 깨면 열려요</span>`;
+    $('place').classList.remove('hidden');
+  }
   const PATH_X = [0, 26, 36, 26, 0, -26, -36, -26, 0, 24];
   // Open the map on the page that holds the selected level, scrolled to it.
   function openSelectAt(i) { selected = i; page = Math.floor(i / pageSize()); openSelect(true); }
@@ -3864,6 +3906,7 @@
   $('story').addEventListener('pointerup', e => { if (!storyRun || e.target.id === 'story-skip') return; if (++storyRun.k >= storyRun.panels.length) storyEnd(); else storyShow(); });
   $('story-skip').addEventListener('pointerup', () => storyEnd());
   $('letter').addEventListener('pointerup', () => $('letter').classList.add('hidden'));
+  $('place').addEventListener('pointerup', () => $('place').classList.add('hidden'));
   $('btn-sndtest').addEventListener('pointerup', () => { Sound.sfx.coin(); setTimeout(renderSndStatus, 300); });
   $('btn-missions').addEventListener('pointerup', whenReady(() => { renderMissions(); show('missions'); }));
   $('btn-missions-back').addEventListener('pointerup', () => { state = 'title'; show('title'); });

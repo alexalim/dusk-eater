@@ -89,6 +89,38 @@
     { art: 's4-in', text: '그늘을 냠냠 먹으면 그림자 친구가 편지를 맡겨 줘요. 자, 첫 배달을 떠나 볼까요?' },
   ];
 
+  // Each region in one picture-book line (the map screen's region card opens it with the painting, the rule and the
+  // letters there): what the place is like, so a region is somewhere before it is a set of levels.
+  const PLACES = {
+    town: '낮은 지붕과 나무 그늘이 골목마다 이어진 조용한 동네예요.',
+    city: '높은 빌딩 사이로 그림자가 길게 눕는 바쁜 도심이에요.',
+    oasis: '빌딩 숲 한가운데 분수가 노래하는 작은 쉼터예요.',
+    hanok: '기와지붕 처마 그늘이 시원한 오래된 마을이에요.',
+    campus: '시계탑이 시간을 알려 주는 넓은 캠퍼스예요.',
+    snow: '하얀 눈이 소복이 쌓인 산속 마을이에요.',
+    arctic: '끝없는 얼음 들판에 차가운 바람이 부는 북극이에요.',
+    antarctic: '펭귄들이 줄지어 걷는 남극의 작은 기지예요.',
+    market: '맛있는 냄새가 나는 가게들이 빼곡한 전통시장이에요.',
+    crossing: '사람과 버스가 사방으로 오가는 큰 교차로예요.',
+    stadium: '응원 소리가 울리는 경기장 앞 너른 광장이에요.',
+    harbor: '안개 속에서 배와 크레인이 쉬어 가는 항구예요.',
+    construction: '크레인이 쉴 새 없이 움직이는 공사장이에요.',
+    park: '대관람차가 빙글빙글 도는 신나는 놀이공원이에요.',
+    beach: '파라솔이 줄지어 핀 반짝이는 해변이에요.',
+    seabed: '해초와 산호 사이로 물고기가 사는 바닷속 마을이에요.',
+    desert: '뜨거운 모래 언덕 너머에 작은 오아시스가 있어요.',
+    savanna: '기린과 코끼리가 사는 황금빛 초원이에요.',
+    farm: '밀밭과 헛간이 있는 느긋한 시골 농장이에요.',
+    playground: '미끄럼틀과 그네가 기다리는 동네 놀이터예요.',
+    aquarium: '머리 위로 고래가 헤엄치는 커다란 수족관이에요.',
+    onsen: '김이 모락모락 피어오르는 따뜻한 온천 마을이에요.',
+    nightmarket: '연등 불빛 아래 먹거리가 가득한 야시장이에요.',
+    airport: '비행기가 쉼 없이 뜨고 내리는 공항이에요.',
+    space: '별 사이에 떠 있는 반짝이는 우주 정거장이에요.',
+    lunar: '회색 모래 위로 지구가 떠오르는 고요한 달이에요.',
+  };
+  const placeOf = theme => PLACES[theme] || '';
+
   const byTheme = {};
   CHAPTERS.forEach(c => c.themes.forEach(t => { byTheme[t] = c; }));
   const chapterOf = theme => byTheme[theme] || null;
@@ -100,7 +132,7 @@
 
   const letterOf = id => LETTERS[id] || null; // a book entry's letter (letters.js)
 
-  const api = { CHAPTERS, OPENING, chapterOf, lettersOf, letters, lastTheme, letterOf };
+  const api = { CHAPTERS, OPENING, PLACES, placeOf, chapterOf, lettersOf, letters, lastTheme, letterOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DuskStory = api;
 })(this);
