@@ -3112,7 +3112,10 @@
     const title = region ? `<span class="region">${chap}<b>${mapIco(region.theme)} ${page + 1}. ${list[from].name.replace(/^\d+\. /, '')}</b>` +
       `<small>${C.isUnlocked(listIds, from, bestStars) ? `${ico('star')} ${got}/${size * 3}` : `${from}레벨을 깨면 열려요`}</small>` +
       `<i class="rbar"><i style="width:${Math.round(got / (size * 3) * 100)}%"></i></i>` +
-      (rule ? `<small class="rule">${ico('sparkle')} ${rule.name}</small>` : '') + '</span>' : `<span>${mapIco(ev.theme)} ${ev.title}</span>`;
+      // a region without a rule (map 1) keeps the rule's room, so the card is the same height on every page (tester, after
+      // build 155: "맵1은 다른 맵이랑 구조가 달라")
+      (rule ? `<small class="rule">${ico('sparkle')} ${rule.name}</small>` : `<small class="rule" style="visibility:hidden" aria-hidden="true">${ico('sparkle')} 규칙</small>`) +
+      '</span>' : `<span>${mapIco(ev.theme)} ${ev.title}</span>`;
     const pager = pages > 1 ? `<div class="pager"><span class="chip${page ? '' : ' off'}" data-p="-1">‹</span>${title}` +
       `<span class="chip${page < pages - 1 ? '' : ' off'}" data-p="1">›</span></div>` : '';
     $('map').innerHTML = `${tabs}${progress}${pager}<div class="levels" style="--rows:${size}">${scene}${road}${cells}${me}</div>`;
