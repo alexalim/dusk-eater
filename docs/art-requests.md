@@ -1,6 +1,6 @@
 # 원화 요청서 — 이미지 AI 프롬프트 모음
 
-게임에 넣을 그림 30장을 이미지 AI로 만들 때 쓰는 프롬프트입니다. 지금 게임 캐릭터(`design/art/ghost-*.png`)와 지도 그림을 만든 화풍에 맞췄습니다.
+게임에 넣을 그림 33장을 이미지 AI로 만들 때 쓰는 프롬프트입니다. 지금 게임 캐릭터(`design/art/ghost-*.png`)와 지도 그림을 만든 화풍에 맞췄습니다.
 
 **넣는 방법**: 받은 그림을 아래 표의 **파일 이름**으로 `design/art/` 아래 해당 폴더에 넣고 Claude에게 "원화 넣었어"라고 말하면 됩니다. 크기 조정, 배경 지우기, 압축은 Claude가 합니다. 그림이 아직 없는 자리는 지금 쓰는 임시 그림이 그대로 나옵니다.
 
@@ -87,6 +87,43 @@ tiny stubby arms, a soft golden glow; wearing a tiny navy postman cap with a gol
 | `cloud.png` | `design/art/casters/` | 구름 판 (모든 지도) | `a fluffy cute white cloud with a sleepy smile, soft lavender shading, small sparkles, floating, single object, transparent background` |
 
 > `cloud.png`는 지금 Claude가 3D로 만든 임시 그림이 들어 있습니다. 새 그림으로 덮어쓰면 됩니다.
+
+---
+
+## 5. 오프닝 그림 — 4장
+
+처음 "시작"을 누르면 1레벨 전에 나오는 그림책 첫 장면입니다. 화면 가운데에 그림 전체가 나오고, 아래에 자막이 한 줄 붙습니다. **가로 4:3**이고 배경까지 꽉 채운 그림입니다. 지금은 장(章) 그림을 빌려 쓰고 있어서 1·2컷에도 더스크가 보입니다. 이 그림들이 오면 **1·2컷에는 더스크가 나오지 않습니다.**
+
+| 파일 | 폴더 | 자막 | 프롬프트 |
+|---|---|---|---|
+| `opening-1.png` | `design/art/story/` | 해가 질 무렵, 세상 모든 것에는 그림자 친구가 하나씩 생겨요. | 공통 뒤에: `a quiet Korean neighborhood at dusk seen from a low angle, long purple shadows stretching from a cat, a bench, a tree and a lamp post, each shadow with tiny cute eyes, no ghost, no people in focus` |
+| `opening-2.png` | `design/art/story/` | 그림자 친구들은 늘 곁에 있었지만, 한 번도 "고마워"라고 말해 본 적이 없대요. | 공통 뒤에: `close-up of little shadow creatures with tiny eyes sitting quietly beside the things that cast them (a shopping basket, a bicycle, a potted plant), looking up a little shy and wistful, soft evening light, no ghost` |
+| `opening-3.png` | `design/art/story/` | 그때 작은 유령 더스크가 우체부 모자를 썼어요. "내가 대신 전해 줄게!" | 공통 + 더스크 설명 뒤에: `Dusk floating up from the shade, putting the tiny postman cap on with both hands and smiling, the mailbag still empty, shadow friends gathering around with sparkling eyes` |
+| `opening-4.png` | `design/art/story/` | 그늘을 냠냠 먹으면 그림자 친구가 편지를 맡겨 줘요. 자, 첫 배달을 떠나 볼까요? | 공통 + 더스크 설명 뒤에: `Dusk happily gulping a patch of purple shade while a small shadow friend hands over a glowing envelope, the road ahead winding into a warm sunset town` |
+
+---
+
+## 6. 로딩 그림 — 1장
+
+앱을 켤 때 기다리는 동안 나오는 그림입니다. **세로 9:16**이고 배경까지 꽉 채웁니다. **아래쪽 4분의 1을 비워 두면** 진행 막대와 글자가 그 위에 들어갑니다.
+
+| 파일 | 폴더 | 프롬프트 (공통 + 더스크 설명 뒤에) |
+|---|---|---|
+| `loading.png` | `design/art/story/` | `tall vertical poster: Dusk the postman ghost flying over a dreamy dusk sky above a tiny round town, a trail of glowing envelopes fluttering behind, big crescent moon, soft clouds, empty calm sky area at the bottom quarter` |
+
+> 이 그림은 화면에 연결하는 작업이 따로 필요합니다. 그림을 넣어 주시면 Claude가 로딩 화면을 바꿉니다.
+
+---
+
+## 7. 날아가는 편지 — 1장
+
+장이 끝날 때 다음 지역으로 편지가 날아가는 연출에 씁니다. **배경 없이(투명) 편지 하나만** 그립니다.
+
+| 파일 | 폴더 | 프롬프트 (공통 뒤에) |
+|---|---|---|
+| `letter-fly.png` | `design/art/story/` | `a single glowing golden envelope with a small star seal, flying diagonally with a soft sparkly trail and two tiny paper wings, single object, transparent background` |
+
+> 이 그림도 연출을 새로 만들어야 합니다. 그림을 넣어 주시면 Claude가 장 끝 장면에 연결합니다.
 
 ---
 
