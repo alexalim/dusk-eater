@@ -29,6 +29,15 @@ test('every chapter opens and closes with short panels whose pictures exist', ()
   }
 });
 
+test('the opening is a few full-screen paintings, each painted and under one subtitle line', () => {
+  const www = path.join(__dirname, '..', 'www');
+  assert.ok(Story.OPENING.length >= 3 && Story.OPENING.length <= 5);
+  for (const p of Story.OPENING) {
+    assert.ok(fs.existsSync(path.join(www, 'img', 'story', `${p.art}.webp`)), p.art);
+    assert.ok(p.text.length > 0 && p.text.length <= 60, `a subtitle fits two lines (${p.text.length})`);
+  }
+});
+
 test('letters are book entries: the chapters share out every ladder entry, and the count follows the wallet', () => {
   const ladder = Dex.ENTRIES.filter(e => St.REGIONS.some(r => r.theme === e.theme)).map(e => e.id).sort();
   assert.deepEqual(Story.CHAPTERS.flatMap(c => Story.lettersOf(c)).sort(), ladder);

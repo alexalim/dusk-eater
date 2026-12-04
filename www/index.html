@@ -235,7 +235,7 @@
   #story { position: fixed; inset: 0; z-index: 900; display: flex; align-items: center; justify-content: center; padding: 20px;
     background: radial-gradient(circle at 50% 30%, rgba(123,79,158,.9), rgba(24,15,45,.96)); }
   #story .card { position: relative; width: min(88vw, 360px); box-sizing: border-box; padding: 16px 18px 12px; border-radius: 18px; text-align: center;
-    background: var(--paper); border: 2px solid var(--paper-line); box-shadow: 0 6px 0 rgba(53,41,87,.35); color: var(--ink); animation: tutin .3s ease-out; }
+    background: var(--paper); border: 2px solid var(--paper-line); box-shadow: 0 6px 0 rgba(53,41,87,.35); color: var(--ink); animation: tutin .3s ease-out; rotate: none; } /* not the book's .card tilt */
   #story .chap { font: 13px var(--display); color: var(--plum-mid); margin: 0 0 8px; min-height: 1em; }
   #story .chap b { display: block; font: 22px var(--title); color: var(--ink); }
   #story .pic { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 14px; background: #efe6ff; margin-bottom: 10px; }
@@ -251,7 +251,25 @@
   .region small.chap { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 3px; }
   .region small.chap .ico { width: 14px; height: 14px; margin: 0; }
   .story-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-  @media (prefers-reduced-motion: reduce) { #story .card { animation: none; } }
+  /* The opening (story.js OPENING) plays like a picture book's first pages: the painting fills the screen, slowly drifting
+     closer, and one line sits on it as a subtitle. */
+  #story.film { padding: 0; background: #120a22; }
+  #story.film .card { position: absolute; inset: 0; width: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; animation: filmin .6s ease-out; }
+  /* a phone stands up and the paintings lie down: the whole painting in the middle, the same painting blurred around it */
+  #story.film .card::before { content: ''; position: absolute; inset: -40px; background: var(--film) center / cover; filter: blur(20px) brightness(.55); }
+  #story.film .pic { position: absolute; left: 0; right: 0; top: 0; bottom: 140px; width: 100%; height: auto; max-height: calc(100% - 140px); aspect-ratio: 4 / 3; margin: auto; border-radius: 0;
+    background: none; object-fit: cover; box-shadow: 0 10px 40px rgba(0,0,0,.45); animation: filmzoom 9s ease-out both; }
+  #story.film .card::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(18,10,34,.85)); pointer-events: none; }
+  #story.film p { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: calc(env(safe-area-inset-bottom) + 76px); min-height: 0; text-align: center;
+    color: #fff; font-size: 18px; line-height: 1.6; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+  #story.film .chap, #story.film .who { display: none; }
+  #story.film .dots { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 44px); margin: 0; }
+  #story.film .dots i { background: rgba(255,255,255,.35); } #story.film .dots i.on { background: #fff; }
+  #story.film .tap { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 18px); color: rgba(255,255,255,.7); }
+  #story.film .skip { z-index: 1; top: calc(env(safe-area-inset-top) + 14px); right: 18px; color: rgba(255,255,255,.8); }
+  @keyframes filmin { from { opacity: 0; } }
+  @keyframes filmzoom { from { transform: scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { #story .card { animation: none; } #story.film .pic { animation: none; } }
   /* A book entry's letter (letters.js): its shadow's thank-you, on letter paper, opened by tapping a found card. */
   #letter { position: fixed; inset: 0; z-index: 910; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(24,15,45,.6); }
   #letter .paper { position: relative; width: min(84vw, 320px); box-sizing: border-box; padding: 18px 20px 12px; border-radius: 6px 22px 6px 22px; text-align: left; color: var(--ink);
@@ -3237,20 +3255,25 @@
   const storyPic = pic => { const [k, v] = pic.split(':'); return k === 'ghost' ? `img/art/ghost-${v}.webp` : k === 'map' ? `img/map/${v}.png` : `img/dex/${v}.png`; };
   let storyRun = null; // { panels, k, ch, part, done }
   function playStory(id, done = () => {}) {
-    const [n, part] = id.split('-'), ch = Story.CHAPTERS[+n - 1];
-    storyRun = { panels: part === 'in' ? ch.intro : ch.outro, k: 0, ch, part, id, done };
+    if (id === 'open') storyRun = { panels: Story.OPENING, k: 0, ch: null, part: 'open', id, done }; // the opening: no chapter
+    else {
+      const [n, part] = id.split('-'), ch = Story.CHAPTERS[+n - 1];
+      storyRun = { panels: part === 'in' ? ch.intro : ch.outro, k: 0, ch, part, id, done };
+    }
     An.track('story', { id });
+    $('story').classList.toggle('film', id === 'open');
     $('story').classList.remove('hidden'); storyShow();
   }
   function storyShow() {
     const r = storyRun, p = r.panels[r.k];
-    $('story-chap').innerHTML = r.k ? '' : `${r.ch.n}장<b>${r.ch.title}</b>${r.part === 'in' ? (r.ch.toName ? `받는 분: ${r.ch.toName}` : '') : '배달 완료!'}`;
-    const img = $('story-pic'), alt = storyPic(p.pic);
-    img.onerror = p.art ? () => { img.onerror = null; img.src = alt; img.classList.toggle('map', p.pic.startsWith('map:')); } : null; // not painted yet
-    img.src = p.art ? `img/story/${p.art}.webp` : alt; img.classList.toggle('map', !p.art && p.pic.startsWith('map:'));
-    $('story-who').textContent = p.who; $('story-text').textContent = p.text;
+    $('story-chap').innerHTML = r.k || !r.ch ? '' : `${r.ch.n}장<b>${r.ch.title}</b>${r.part === 'in' ? (r.ch.toName ? `받는 분: ${r.ch.toName}` : '') : '배달 완료!'}`;
+    const img = $('story-pic'), alt = p.pic ? storyPic(p.pic) : 'img/art/ghost-hold.webp';
+    img.onerror = p.art ? () => { img.onerror = null; img.src = alt; img.classList.toggle('map', (p.pic || '').startsWith('map:')); } : null; // not painted yet
+    img.src = p.art ? `img/story/${p.art}.webp` : alt; img.classList.toggle('map', !p.art && (p.pic || '').startsWith('map:'));
+    img.onload = () => $('story').querySelector('.card').style.setProperty('--film', `url("${img.src}")`); // the blurred backdrop (#story.film)
+    $('story-who').textContent = p.who || ''; $('story-text').textContent = p.text;
     $('story-dots').innerHTML = r.panels.map((_, k) => `<i class="${k === r.k ? 'on' : ''}"></i>`).join('');
-    const c = $('story').querySelector('.card'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
+    [$('story').querySelector('.card'), img].forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }); // each panel comes in afresh (the film's slow zoom too)
   }
   function storyEnd() {
     const r = storyRun; if (!r) return;
@@ -3266,13 +3289,14 @@
     playStory(`${due[due.length - 1].n}-out`);
   }
   function renderStoryList() {
-    const parts = Story.CHAPTERS.flatMap(c => ['in', 'out'].filter(p => storySeen.has(`${c.n}-${p}`)).map(p => `<span class="chip" data-s="${c.n}-${p}">${c.n}장 ${p === 'in' ? '시작' : '끝'}</span>`));
+    const parts = (storySeen.has('open') ? ['<span class="chip" data-s="open">처음 이야기</span>'] : []).concat(Story.CHAPTERS.flatMap(c => ['in', 'out'].filter(p => storySeen.has(`${c.n}-${p}`)).map(p => `<span class="chip" data-s="${c.n}-${p}">${c.n}장 ${p === 'in' ? '시작' : '끝'}</span>`)));
     $('story-list').innerHTML = parts.join('') || '<p>아직 본 이야기가 없어요. 레벨을 깨며 모아 봐요!</p>';
     $('story-list').querySelectorAll('.chip').forEach(el => el.addEventListener('pointerup', () => playStory(el.dataset.s)));
   }
   function start(i, boosts = []) {
     if (list === STAGES && storyOn()) { // a chapter opens with its panels, once (not over level 1's first try: the tutorial teaches first)
       const ch = Story.chapterOf(list[i].theme), tutFirst = i === 0 && !(bestStars[STAGES[0].id] > 0);
+      if (tutFirst && !storySeen.has('open')) return playStory('open', () => start(i, boosts)); // the opening, before the very first level
       if (ch && !tutFirst && !storySeen.has(`${ch.n}-in`)) return playStory(`${ch.n}-in`, () => start(i, boosts));
     }
     // A run costs a heart (Shop.HEARTS), except level 1's first try with its tutorial. Tests play free unless they ask.
