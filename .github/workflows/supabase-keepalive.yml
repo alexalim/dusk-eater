@@ -1,0 +1,41 @@
+# Keeps the free Supabase project awake. A free project pauses after about a week without traffic, and then sign-in,
+# sync and rankings fail quietly inside the app. Twice a week this sends one read to the database with the app's own
+# publishable key (www/config.js, the same key the app ships with; no secret is used).
+# The read is expected to be refused by row-level grants (anon cannot read profiles): Postgres still runs the query,
+# which is the activity that counts. A paused or broken project answers 5xx or not at all, and the run fails, so
+# GitHub's failed-run email is the alarm.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '17 0 * * 1,4' # Monday and Thursday, 09:17 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: www/config.js
+          sparse-checkout-cone-mode: false
+      - name: One read against the database
+        run: |
+          eval "$(node -e '
+            global.window = {}; require("./www/config.js");
+            const c = window.DuskConfig;
+            console.log(`URL=${JSON.stringify(c.supabaseUrl)}; KEY=${JSON.stringify(c.supabaseKey)}`);
+          ')"
+          echo "::add-mask::$KEY"
+          code=$(curl -sS -o body.txt -w '%{http_code}' --max-time 30 \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            "$URL/rest/v1/profiles?select=id&limit=1") || code=000
+          echo "HTTP $code"; head -c 300 body.txt; echo
+          if [ "$code" -ge 500 ] || [ "$code" = 000 ]; then
+            echo "::error::Supabase did not answer (HTTP $code). The project may be paused: restore it in the dashboard."
+            exit 1
+          fi
