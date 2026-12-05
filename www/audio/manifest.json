@@ -19,7 +19,7 @@
       "midi": "midi/bgm_title.mid",
       "loop_samples": 3024000,
       "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_night.m4a",
@@ -39,7 +39,7 @@
       "midi": "midi/bgm_night.mid",
       "loop_samples": 4704000,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_boss.m4a",
@@ -59,7 +59,7 @@
       "midi": "midi/bgm_boss.mid",
       "loop_samples": 3456000,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_town.m4a",
@@ -80,7 +80,7 @@
       "midi": "midi/bgm_town.mid",
       "loop_samples": 4233600,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_city.m4a",
@@ -101,7 +101,7 @@
       "midi": "midi/bgm_city.mid",
       "loop_samples": 3763200,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_oasis.m4a",
@@ -122,7 +122,7 @@
       "midi": "midi/bgm_oasis.mid",
       "loop_samples": 4515840,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_hanok.m4a",
@@ -144,7 +144,7 @@
       "midi": "midi/bgm_hanok.mid",
       "loop_samples": 3528000,
       "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_campus.m4a",
@@ -165,7 +165,7 @@
       "midi": "midi/bgm_campus.mid",
       "loop_samples": 4032000,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_snow.m4a",
@@ -187,7 +187,7 @@
       "midi": "midi/bgm_snow.mid",
       "loop_samples": 3628800,
       "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_market.m4a",
@@ -209,7 +209,7 @@
       "midi": "midi/bgm_market.mid",
       "loop_samples": 3763200,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_crossing.m4a",
@@ -230,7 +230,7 @@
       "midi": "midi/bgm_crossing.mid",
       "loop_samples": 3763200,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_stadium.m4a",
@@ -250,7 +250,7 @@
       "midi": "midi/bgm_stadium.mid",
       "loop_samples": 3456000,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_harbor.m4a",
@@ -272,7 +272,7 @@
       "midi": "midi/bgm_harbor.mid",
       "loop_samples": 3386880,
       "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_construction.m4a",
@@ -293,7 +293,7 @@
       "midi": "midi/bgm_construction.mid",
       "loop_samples": 3763200,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_park.m4a",
@@ -314,7 +314,7 @@
       "midi": "midi/bgm_park.mid",
       "loop_samples": 3024000,
       "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_beach.m4a",
@@ -336,7 +336,7 @@
       "midi": "midi/bgm_beach.mid",
       "loop_samples": 4233600,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_desert.m4a",
@@ -358,7 +358,7 @@
       "midi": "midi/bgm_desert.mid",
       "loop_samples": 4704000,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_farm.m4a",
@@ -380,7 +380,7 @@
       "midi": "midi/bgm_farm.mid",
       "loop_samples": 4032000,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_playground.m4a",
@@ -401,7 +401,7 @@
       "midi": "midi/bgm_playground.mid",
       "loop_samples": 2822400,
       "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_aquarium.m4a",
@@ -424,7 +424,7 @@
       "midi": "midi/bgm_aquarium.mid",
       "loop_samples": 3628800,
       "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_onsen.m4a",
@@ -446,7 +446,7 @@
       "midi": "midi/bgm_onsen.mid",
       "loop_samples": 4838400,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_nightmarket.m4a",
@@ -468,7 +468,7 @@
       "midi": "midi/bgm_nightmarket.mid",
       "loop_samples": 4032000,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_airport.m4a",
@@ -489,7 +489,7 @@
       "midi": "midi/bgm_airport.mid",
       "loop_samples": 3763200,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_space.m4a",
@@ -511,7 +511,7 @@
       "midi": "midi/bgm_space.mid",
       "loop_samples": 4704000,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     },
     {
       "file": "bgm/bgm_xmas.m4a",
@@ -533,7 +533,7 @@
       "midi": "midi/bgm_xmas.mid",
       "loop_samples": 3024000,
       "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k"
+      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
     }
   ],
   "sfx": {

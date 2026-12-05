@@ -88,3 +88,6 @@ No attribution is required; sources are listed for provenance.
   eat_bicycle (Bell bike 1 #0028), eat_sheep (Sheep 1 #2343), eat_cow (Cow moos #0546), eat_chicken (Hen imitated to the
   mouth 1 #2203), eat_gull (Gulls on the harbor #2573), sunlight (Frying pan 2 #0144), eat_cat (Little meow of a cat #0494)
 Every effect file is now a recording or a rendered instrument; nothing in sfx/ is synthesized.
+
+Size pass (2026-12-06): every `bgm/*.m4a` (all 39) decoded and re-encoded with FFmpeg AAC at 96 kbps (was ~130 kbps), 65 MB to
+49 MB. No new source audio; durations within 1 ms and loudness within 0.1 LU of the 130 kbps files.
