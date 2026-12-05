@@ -23,7 +23,8 @@
     --ink: #2f2447; --ink-muted: #776891; --plum: #3a2860; --plum-mid: #5b4290; --peach: #ff9e7d;
     --font: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     --display: 'HS SanTokki', var(--font);
-    --title: 'BM Kkubulim', var(--display); /* the big words: screen titles, the end of a run, combos and streaks */
+    --title: 'Bagel Fat One', var(--display); /* the big words: screen titles, the end of a run, combos and streaks */
+    --say: 'Hi Melody', var(--font); /* what Dusk says: the tutorial's bubble, the talk bubble, the "출발!" over a level */
   }
   /* Display face: one weight only, so never fake-bolded. No text under 12 px (tester: small text did not read), but
      the tiny tags on level nodes. */
@@ -31,15 +32,19 @@
   .node .num, .hex, .rw, .gem, .item .nm, .item .pr, .sheet .name, .region, #skin-box .nm, #dex-new, #banner,
   #end-title, #result, .card .nm, .bcat small, .dexset b, .boost .row {
     font-family: var(--display); font-weight: 400; font-synthesis: none; }
-  /* Fonts (fonts/LICENSE.txt), three faces the testers picked, each one weight (every weight maps to it, nothing is
+  /* Fonts (fonts/LICENSE.txt), four faces the testers picked, each one weight (every weight maps to it, nothing is
      fake-bolded: a smeared bold is worse than none):
-       BM Kkubulim (--title)   the big words: screen titles, the end of a run, combos, streaks, region and level names
+       Bagel Fat One (--title)  the big words: screen titles, the end of a run, combos, streaks (tester: the old title face
+                                "안 귀여운 것 같아"); plump, so it holds up under the 2 px outline. Small names (region and level
+                                names, the score line) stay on SanTokki: under ~20 px its counters close up.
        HS SanTokki 2.0 (--display)  buttons, numbers, chips, labels
-       Gowun Dodum (--font)    reading text
-     Kkubulim (SIL OFL with a Reserved Font Name) and SanTokki ship exactly as downloaded, not subset or converted. */
-  @font-face { font-family: 'BM Kkubulim'; src: url(fonts/BMKkubulimTTF.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+       Gowun Dodum (--font)     reading text
+       Hi Melody (--say)        Dusk's own words in speech bubbles; thin, so never outlined
+     SanTokki ships exactly as downloaded; the other three are subset (tools/fonts/subset.py). */
+  @font-face { font-family: 'Bagel Fat One'; src: url(fonts/bagel-fat-one.woff) format('woff'); font-weight: 100 900; font-display: swap; }
   @font-face { font-family: 'HS SanTokki'; src: url(fonts/HSSanTokki2.0.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
-  h1, h2, #end-title, #result, .sheet .name { font-family: var(--title); } /* and #hitcount, #streak, .lvhead, #twist h4, .region b where they are styled */
+  @font-face { font-family: 'Hi Melody'; src: url(fonts/hi-melody.woff) format('woff'); font-weight: 100 900; size-adjust: 115%; font-display: swap; }
+  h1, h2, #end-title { font-family: var(--title); } /* and #hitcount, #streak, .lvhead, #twist h4 where they are styled */
   @font-face { font-family: 'Gowun Dodum'; src: url(fonts/gowun-dodum.woff) format('woff'); font-weight: 100 900; size-adjust: 106%; font-display: swap; }
   html, body {
     margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
@@ -311,6 +316,7 @@
   /* On the card Dusk says the step: a name tag with Dusk's face over a speech bubble, so the lesson is told, not listed. */
   #tutorial .who { display: none; }
   #tutorial.card .say { position: relative; margin-top: 16px; padding: 16px 14px 12px; border-radius: 18px; background: #fff; border: 2px solid var(--paper-line); text-align: left; }
+  #tutorial.card #tut-text { font: 18px / 1.45 var(--say); }
   #tutorial.card .who { position: absolute; top: -14px; left: 12px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 12px 2px 4px; border-radius: 999px;
     background: var(--plum-mid); color: #fff; font: 13px / 22px var(--display); }
   #tutorial.card .who .face { width: 22px; height: 22px; border-radius: 50%; background: #efe6ff; }
@@ -414,7 +420,7 @@
   /* Onboarding: progress bar, the character talking, one card, one button. */
   .obtalk { display: flex; align-items: center; gap: 12px; width: min(100%, 340px); margin-top: 12px; }
   .obtalk .face-big { width: 108px; height: 108px; flex: none; }
-  .bubble { position: relative; flex: 1; padding: 12px 14px; border-radius: 16px; background: var(--paper); color: var(--ink); font: 17px var(--display); text-align: left; line-height: 1.4; word-break: keep-all; }
+  .bubble { position: relative; flex: 1; padding: 12px 14px; border-radius: 16px; background: var(--paper); color: var(--ink); font: 18px var(--say); text-align: left; line-height: 1.4; word-break: keep-all; }
   .bubble::before { content: ''; position: absolute; left: -8px; top: 50%; transform: translateY(-50%); border: 8px solid transparent; border-right-color: var(--paper); border-left: 0; }
   .obcard { width: min(100%, 340px); box-sizing: border-box; padding: 20px 18px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
     display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -565,7 +571,7 @@
     box-shadow: 0 5px 0 rgba(0,0,0,.3), inset 0 -6px 0 rgba(53,41,87,.16), inset 0 5px 0 rgba(255,255,255,.4); }
   .node.boss { width: 72px; height: 72px; top: calc(var(--k) * 66px - 7px); }
   .node .say { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); padding: 5px 11px; border-radius: 10px; background: #fff; color: #2a1a05;
-    font: 13px var(--display); white-space: nowrap; box-shadow: 0 2px 0 rgba(0,0,0,.25); animation: bob 1.3s ease-in-out infinite; }
+    font: 14px var(--say); white-space: nowrap; box-shadow: 0 2px 0 rgba(0,0,0,.25); animation: bob 1.3s ease-in-out infinite; }
   .node .say::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #fff; border-bottom: 0; }
   @keyframes bob { 50% { transform: translateX(-50%) translateY(-4px); } }
   .levels .me { position: absolute; width: 62px; height: 62px; top: calc(var(--k) * 66px - 2px); left: calc(50% + var(--x) * 1% + var(--side) * 56px); transform: translateX(-50%); pointer-events: none; }
@@ -619,7 +625,7 @@
     background: linear-gradient(135deg, var(--plum-mid), #8a6bd0); color: var(--paper); box-shadow: 0 4px 0 var(--plum); position: sticky; top: 0; z-index: 2; }
   .pager .chip { background: rgba(255,255,255,.2); color: #fff; }
   .region { display: flex; flex-direction: column; align-items: center; gap: 1px; flex: 1; min-width: 0; }
-  .region b { font-family: var(--title); font-weight: 400; font-size: 18px; }
+  .region b { font-family: var(--display); font-weight: 400; font-size: 18px; }
   #select .pager .region { cursor: pointer; } /* it opens the region's page (#place) */
   .region b .more { margin-left: 4px; font-style: normal; opacity: .7; }
   .region small { font-size: 12px; color: rgba(255,255,255,.85); font-weight: 700; }
@@ -823,7 +829,7 @@
   #boot img { width: 150px; height: 150px; object-fit: contain; animation: float 3.2s ease-in-out infinite; filter: drop-shadow(0 10px 14px rgba(20,10,50,.45)); }
   #boot .bfoot { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 22px 14px; border-radius: 18px;
     background: rgba(255,249,240,.92); border: 2px solid #e8d5be; box-shadow: 0 4px 0 rgba(53,41,87,.35); }
-  #boot p { margin: 0; font: 17px var(--title); color: #2f2447; }
+  #boot p { margin: 0; font: 17px var(--display); color: #2f2447; }
   #boot .bstep { font: 13px var(--display); color: #5b4290; font-variant-numeric: tabular-nums; min-height: 1.3em; } /* what the boot is doing now, with its count */
   #boot .bbar { width: 190px; height: 12px; border-radius: 999px; background: #f3e4cf; border: 2px solid #d9c3a5; overflow: hidden; }
   #boot .bbar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffd25c, #ff9e7d);
@@ -3791,7 +3797,7 @@
   (function bootDone() {
     const el = $('boot'); if (!el) return;
     const t0 = performance.now(), logo = document.querySelector('#title .logo');
-    const fonts = document.fonts ? ['46px "BM Kkubulim"', '20px "HS SanTokki"', '15px "Gowun Dodum"'].map(f => document.fonts.load(f, '가나다 Dusk')) : [];
+    const fonts = document.fonts ? ['46px "Bagel Fat One"', '20px "HS SanTokki"', '15px "Gowun Dodum"', '17px "Hi Melody"'].map(f => document.fonts.load(f, '가나다 Dusk')) : [];
     // Named steps under the bar (tester: "리소스 다운로드, 무결성 검사중 … 로딩때 있지 않아?"), each the real work it names:
     // the fonts; the pictures (the character and every map's picture, decoded); an integrity check that reads every
     // sound effect and the title track and makes sure none is missing or empty; the saved progress. The label shows the
