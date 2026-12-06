@@ -429,6 +429,19 @@
   /* The update card: same character-and-card look as onboarding, centred, two buttons (one when the update is required). */
   #update { gap: 18px; background: radial-gradient(circle at 50% 30%, #3b2070 0%, #170a2e 70%); }
   #update .btns { width: min(100%, 300px); margin-top: 8px; }
+  /* A feature opening: light rays behind a big tile, the ribbon over it, Dusk's line under it. */
+  #unlock { gap: 18px; background: radial-gradient(circle at 50% 38%, #4a2a86 0%, #170a2e 70%); }
+  #unlock::before { content: ''; position: absolute; left: 50%; top: 38%; width: 520px; height: 520px; margin: -260px 0 0 -260px; pointer-events: none;
+    background: repeating-conic-gradient(rgba(255,236,170,.16) 0 10deg, transparent 10deg 24deg); border-radius: 50%;
+    -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); animation: unlockspin 14s linear infinite; }
+  @keyframes unlockspin { to { transform: rotate(360deg); } }
+  #unlock .ribbon { position: relative; font: 28px var(--title); color: #fff3dc; -webkit-text-stroke: 1.5px var(--plum); animation: unlockpop .5s cubic-bezier(.2,1.6,.4,1) both; }
+  #unlock .tile.big { position: relative; flex: none; flex-direction: column; gap: 6px; width: 132px; padding: 18px 10px 14px; font: 20px var(--display); color: var(--ink); animation: unlockpop .5s .12s cubic-bezier(.2,1.6,.4,1) both; }
+  #unlock .tile.big img { width: 64px; height: 64px; }
+  #unlock .obtalk { position: relative; animation: unlockpop .4s .3s ease-out both; }
+  #unlock .tap { position: relative; margin: 0; font-size: 13px; color: rgba(255,255,255,.6); }
+  @keyframes unlockpop { from { opacity: 0; transform: scale(.6); } }
+  @media (prefers-reduced-motion: reduce) { #unlock::before, #unlock .ribbon, #unlock .tile.big, #unlock .obtalk { animation: none; } }
   /* Celebration step: a dark violet glow, the face popping in, the stars landing one after another. */
   #cheer { background: radial-gradient(circle at 50% 38%, #3b2070 0%, #170a2e 65%); justify-content: center; gap: 18px; }
   #cheer .cheer-face { width: 168px; height: 168px; animation: cheerpop .6s cubic-bezier(.2, 1.6, .4, 1) both; }
@@ -921,6 +934,12 @@
   <div class="obcard"><img class="ico big" src="img/ui/gift.svg" alt=""><p id="up-body"></p></div>
   <div class="btns"><div class="btn hero" id="btn-update">업데이트</div><div class="btn ghost" id="btn-update-later">나중에</div></div>
 </div>
+<div id="unlock" class="overlay hidden"><!-- a feature opens: ribbon, its icon and name, and Dusk saying what it is (unlockThen) -->
+  <div class="ribbon">새로 열렸어요!</div>
+  <div class="tile big"><img id="unlock-ico" src="img/ui/book.svg" alt=""><span id="unlock-name"></span></div>
+  <div class="obtalk"><img class="face-big" id="unlock-face" src="img/ui/face-excited.svg" alt=""><div class="bubble" id="unlock-say"></div></div>
+  <p class="tap">화면을 누르면 계속해요</p>
+</div>
 <div id="daily" class="overlay hidden">
   <div class="dexwin">
     <div class="dexhead"><span>출석 보상</span><span class="x" id="btn-daily-back" aria-label="닫기" style="margin-left: auto">×</span></div>
@@ -1027,7 +1046,7 @@
   </div>
 </div>
 <div id="account" class="overlay hidden"><h2>계정</h2><div class="panel" id="account-body"></div>
-  <p id="account-msg"></p><div class="btns"><div class="btn ghost" id="btn-account-back">돌아가기</div></div></div>
+  <p id="account-msg"></p><div class="btns"><div class="btn ghost" id="btn-account-restore">구매 복원</div><div class="btn ghost" id="btn-account-back">돌아가기</div></div></div>
 <div id="ranking" class="overlay hidden"><h2 id="rank-title">랭킹</h2>
   <div class="tabs"><span class="chip on" data-r="friends">친구</span><span class="chip" data-r="all">전체</span></div>
   <ol class="panel rank" id="rank-list"></ol>
@@ -1082,6 +1101,7 @@
 <script src="letters.js"></script>
 <script src="story.js"></script>
 <script src="level.js"></script>
+<script src="unlock.js"></script>
 <script src="badges.js"></script>
 <script src="challenge.js"></script>
 <script src="sound.js"></script>
@@ -1140,7 +1160,7 @@
   resize();
 
   // ---------- storage (iOS UserDefaults in the app, localStorage in a browser; loaded at boot) ----------
-  const Shop = window.DuskShop, Store = window.DuskStore, Dex = window.DuskDex, Story = window.DuskStory, Badges = window.DuskBadges, Level = window.DuskLevel, Sound = window.DuskSound, Challenge = window.DuskChallenge;
+  const Shop = window.DuskShop, Store = window.DuskStore, Dex = window.DuskDex, Story = window.DuskStory, Badges = window.DuskBadges, Level = window.DuskLevel, Unlock = window.DuskUnlock, Sound = window.DuskSound, Challenge = window.DuskChallenge;
   const save = (key, v) => { Store.kv.set(key, v); };
   let bestStars = {};
   let bestScore = {};
@@ -3079,7 +3099,8 @@
   setInterval(() => { if (!$('title').classList.contains('hidden') && !document.hidden) tagRoll(false); }, 6000); // only while it can be read
   function show(id) {
     if (id && id !== 'pause') { Sound.music.mode('title'); Sound.music.rush(false); if (id === 'title') Sound.music.tune('town'); } // menus get the quiet arrangement
-    for (const o of ['title', 'update', 'select', 'pause', 'cheer', 'end', 'no3d', 'shop', 'account', 'ranking', 'dex', 'badges', 'info', 'levelinfo', 'twist', 'cont', 'daily', 'missions', 'hearts']) $(o).classList.toggle('hidden', o !== id);
+    if (id === 'title' || id === 'select') renderLocks();
+    for (const o of ['title', 'update', 'select', 'pause', 'cheer', 'end', 'no3d', 'shop', 'account', 'ranking', 'dex', 'badges', 'info', 'levelinfo', 'twist', 'cont', 'daily', 'missions', 'hearts', 'unlock']) $(o).classList.toggle('hidden', o !== id);
     $('hud').classList.toggle('hidden', id !== null && id !== 'pause');
     if (id !== null) $('tutorial').classList.add('hidden');
   }
@@ -3133,7 +3154,7 @@
 
   function openSelect(scrollTo = false) {
     state = 'menu'; $('snow').classList.add('hidden'); fallShow(false); // the snowfall is part of the world, not of the menus
-    const live = liveEvents();
+    const live = featureOpen('events') ? liveEvents() : [];
     if (listKey !== 'main' && !live.some(ev => ev.id === listKey)) { useList('main'); selected = lastUnlocked(); page = Math.floor(selected / pageSize()); }
     const ev = EVENTS.find(e => e.id === listKey);
     const tabs = live.length ? `<div class="tabs"><span class="chip${ev ? '' : ' on'}" data-l="main">레벨</span>` +
@@ -3245,7 +3266,8 @@
       return `<div class="boost${on ? ' on' : ''}${affordable ? '' : ' off'}" data-b="${b.id}">
         <span class="row"><b>${b.name}</b>${price}</span><small>${b.desc}</small></div>`;
     }).join('');
-    const rank = open && Account.user ? `<span class="chip" id="btn-rank">${ico('trophy')} 랭킹</span>` : '';
+    if (!featureOpen('boosts')) chosen.clear();
+    const rank = open && Account.user && featureOpen('ranking') ? `<span class="chip" id="btn-rank">${ico('trophy')} 랭킹</span>` : '';
     // What is special about the level, as short tags (QA report, item 2: the sheet's paragraphs pushed Go off the
     // screen). A tag's explanation opens on tap; the twist card and the run's opening banner still say it in full.
     const tags = [];
@@ -3258,7 +3280,7 @@
       <div class="desc">${open ? s.desc : '앞 레벨에서 별 1개를 따면 열려요.'}</div>` +
       (open && tags.length ? `<div class="tags">${tags.map((t, k) => `<span class="tag${t.hard ? ' hard' : ''}" data-k="${k}">${t.label}</span>`).join('')}</div><div class="tagtip hidden" id="sheet-tip"></div>` : '') +
       (open ? `<ul>${s.goals.map(g => `<li>${goalLabel(g)}</li>`).join('')}</ul>
-        <div class="boosts">${boosts}</div><div class="gobar"><div class="btn" id="btn-go">출발</div></div>` : '');
+        ${featureOpen('boosts') ? `<div class="boosts">${boosts}</div>` : ''}<div class="gobar"><div class="btn" id="btn-go">출발</div></div>` : '');
     if (!open) return;
     $('sheet').querySelectorAll('.tag').forEach(el => el.addEventListener('pointerup', () => {
       const tip = $('sheet-tip'), on = el.classList.contains('on');
@@ -3704,13 +3726,17 @@
     renderShop(); show('shop');
   }
 
-  $('btn-restore').addEventListener('pointerup', async () => {
+  // Restore purchases sits in the shop and on the account screen: the shop opens at level 5 (unlock.js), and a player who
+  // reinstalled must find it from the first screen (and so must App Review).
+  const restoreInto = msgId => async () => {
     if (busy) return;
-    busy = true; $('shop-msg').textContent = '구매 내역을 확인하는 중…';
+    busy = true; $(msgId).textContent = '구매 내역을 확인하는 중…';
     const ok = await Store.restore();
     busy = false;
-    $('shop-msg').textContent = ok ? '구매 내역을 복원했어요.' : '복원하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요.';
-  });
+    $(msgId).textContent = ok ? '구매 내역을 복원했어요.' : '복원하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요.';
+  };
+  $('btn-restore').addEventListener('pointerup', restoreInto('shop-msg'));
+  $('btn-account-restore').addEventListener('pointerup', restoreInto('account-msg'));
   $('btn-shop-back').addEventListener('pointerup', () => {
     closeSkinBox();
     if (shopReturn === 'select') openSelect(); else { state = 'title'; show('title'); }
@@ -3726,7 +3752,7 @@
     getSave: () => ({ stars: bestStars, best: bestScore, wallet: Store.wallet, updatedAt: meta.updatedAt, syncedAt: meta.syncedAt }),
     async applySave(m, now) {
       applying = true;
-      bestStars = m.stars; bestScore = m.best; save('dusk-stars', bestStars); save('dusk-best', bestScore);
+      bestStars = m.stars; bestScore = m.best; save('dusk-stars', bestStars); save('dusk-best', bestScore); quietUnlocks(); renderLocks();
       await Store.update(m.wallet);
       lastWallet = JSON.stringify(Store.wallet); applying = false;
       meta = { updatedAt: m.updatedAt, syncedAt: now }; save('dusk-sync-meta', meta);
@@ -3754,6 +3780,7 @@
     bestScore = (await Store.kv.get('dusk-best')) || {};
     meta = Object.assign(meta, await Store.kv.get('dusk-sync-meta'));
     await Store.init();
+    quietUnlocks(); renderLocks();
     if (await Store.isTestBuild()) testBuild = true;
     lastWallet = JSON.stringify(Store.wallet);
     $('shop-demo').classList.toggle('hidden', !Store.demo);
@@ -3780,12 +3807,41 @@
     try { if (localStorage.getItem('dusk-tip-' + key)) return false; localStorage.setItem('dusk-tip-' + key, '1'); } catch (e) { return false; }
     return true;
   }
+  // ---------- features that open with progress (unlock.js) ----------
+  // Open or not follows the ladder levels cleared; only "already announced" is kept here. The E2E harness sees everything
+  // open unless a test asks for { locks: true }, so older checks that go straight to the shop keep working.
+  const featureOpen = id => { const T = window.__DUSK_TEST__; return (T && !T.locks) || Unlock.isOpen(id, Unlock.cleared(STAGES, bestStars)); };
+  let unlockSeen = [];
+  try { unlockSeen = JSON.parse(localStorage.getItem('dusk-unlock-seen')) || []; } catch (e) { /* no storage: announced again, harmless */ }
+  function markUnlocked(ids) {
+    unlockSeen = [...new Set([...unlockSeen, ...ids])];
+    try { localStorage.setItem('dusk-unlock-seen', JSON.stringify(unlockSeen)); } catch (e) { /* see above */ }
+  }
+  // Progress that arrives from storage or the cloud is not news: what it opens is marked announced without a word.
+  const quietUnlocks = () => markUnlocked(Unlock.due(Unlock.cleared(STAGES, bestStars), unlockSeen).map(f => f.id));
+  // Buttons for features not open yet are not there at all, so the first title screen is Start (and the account chip,
+  // always there: a player who reinstalled signs in from it to get their progress back).
+  function renderLocks() {
+    for (const [el, id] of [['btn-dex', 'dex'], ['btn-missions', 'missions'], ['btn-shop-title', 'shop'], ['btn-shop-map', 'shop'],
+      ['btn-badges', 'badges']]) $(el).classList.toggle('hidden', !featureOpen(id));
+  }
+  // After a run's end screen: each newly opened feature gets a ribbon and a line from Dusk, one tap each, then `f`.
+  function unlockThen(f) {
+    const T = window.__DUSK_TEST__, news = T && !T.locks ? [] : Unlock.due(Unlock.cleared(STAGES, bestStars), unlockSeen);
+    if (!news.length) return f();
+    const [x] = news; markUnlocked([x.id]);
+    $('unlock-face').src = faceSrc(x.mood); $('unlock-ico').src = `img/ui/${x.ico}.svg`;
+    $('unlock-name').textContent = x.name; $('unlock-say').textContent = x.say;
+    const ov = $('unlock'), at = performance.now();
+    ov.onpointerup = () => { if (performance.now() - at < 500) return; ov.onpointerup = null; Sound.sfx.tap(); unlockThen(f); }; // a tap carried over from the end screen does not skip it
+    show('unlock'); Sound.sfx.star(); An.track('unlock', { feature: x.id });
+  }
   // The end screen's buttons: on the first day the gift comes first, then the button does what it says.
   function afterGift(f) {
     const T = window.__DUSK_TEST__;
     return () => {
-      if (dailyAfterRun && Shop.dailyDue(Store.wallet, dayKey()) && (!T || T.daily)) { dailyAfterRun = false; dailyThen = f; openDaily(); return; }
-      dailyAfterRun = false; f();
+      if (dailyAfterRun && Shop.dailyDue(Store.wallet, dayKey()) && (!T || T.daily)) { dailyAfterRun = false; dailyThen = () => unlockThen(f); openDaily(); return; }
+      dailyAfterRun = false; unlockThen(f);
     };
   }
 
