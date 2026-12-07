@@ -40,9 +40,11 @@
        HS SanTokki 2.0 (--display)  buttons, numbers, chips, labels
        Gowun Dodum (--font)     reading text
        Hi Melody (--say)        Dusk's own words in speech bubbles; thin, so never outlined
-     SanTokki ships exactly as downloaded; the other three are subset (tools/fonts/subset.py). */
-  @font-face { font-family: 'Bagel Fat One'; src: url(fonts/bagel-fat-one.woff) format('woff'); font-weight: 100 900; font-display: swap; }
-  @font-face { font-family: 'HS SanTokki'; src: url(fonts/HSSanTokki2.0.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+     SanTokki ships exactly as downloaded; the other three are subset (tools/fonts/subset.py).
+     The loading screen's two faces are `block`: its words wait a moment for them instead of showing in a plain face
+     and then jumping (tester: "폰트 등 적용 않은 순수 화면 먼저 보이고 … 깜빡"). */
+  @font-face { font-family: 'Bagel Fat One'; src: url(fonts/bagel-fat-one.woff) format('woff'); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: 'HS SanTokki'; src: url(fonts/HSSanTokki2.0.ttf) format('truetype'); font-weight: 100 900; font-display: block; }
   @font-face { font-family: 'Hi Melody'; src: url(fonts/hi-melody.woff) format('woff'); font-weight: 100 900; size-adjust: 115%; font-display: swap; }
   h1, h2, #end-title { font-family: var(--title); } /* and #hitcount, #streak, .lvhead, #twist h4 where they are styled */
   @font-face { font-family: 'Gowun Dodum'; src: url(fonts/gowun-dodum.woff) format('woff'); font-weight: 100 900; size-adjust: 106%; font-display: swap; }
@@ -858,8 +860,10 @@
   (function () {
     const boot = document.getElementById('boot');
     if (window.__DUSK_TEST__) return boot.remove(); // automated runs go straight to the game
-    // a tap skips the wait (tester: "the loading screen should go away when tapped"); the game keeps loading behind it
-    boot.addEventListener('pointerup', () => { boot.classList.add('done'); setTimeout(() => boot.remove(), 450); }, { once: true });
+    // a tap skips the wait (tester: "the loading screen should go away when tapped"); the game keeps loading behind it.
+    // It only asks: bootDone (below) still holds the screen for the faces and saved progress, at most 1.5 s, so the
+    // title never shows up bare and then fills in (tester: "폰트 등 적용 않은 순수 화면 먼저 보이고 … 깜빡").
+    boot.addEventListener('pointerup', () => { boot.dataset.skip = '1'; boot.dispatchEvent(new Event('skip')); }, { once: true });
   })();
 </script>
 <canvas id="c"></canvas>
@@ -3775,12 +3779,14 @@
   });
 
   // Menus wait until saved progress and the store have loaded.
+  // `starsLoaded`: the stars are in and the title's buttons match them (the boot screen waits for this, not the store).
+  let starsIn; const starsLoaded = new Promise(r => { starsIn = r; });
   const ready = (async () => {
     bestStars = (await Store.kv.get('dusk-stars')) || {};
     bestScore = (await Store.kv.get('dusk-best')) || {};
+    quietUnlocks(); renderLocks(); starsIn();
     meta = Object.assign(meta, await Store.kv.get('dusk-sync-meta'));
     await Store.init();
-    quietUnlocks(); renderLocks();
     if (await Store.isTestBuild()) testBuild = true;
     lastWallet = JSON.stringify(Store.wallet);
     $('shop-demo').classList.toggle('hidden', !Store.demo);
@@ -3883,7 +3889,10 @@
       label.textContent = st ? `${st.label}… ${st.done}/${st.n}` : bad.length ? `준비 완료 · 확인 못 한 파일 ${bad.length}개` : '준비 완료!';
     }
     show(); n--; // the first label, before anything is done
-    Promise.race([Promise.allSettled(tasks), new Promise(r => setTimeout(r, 8000))]).then(() => setTimeout(() => {
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const skipped = new Promise(r => el.dataset.skip ? r() : el.addEventListener('skip', r, { once: true }));
+    const essentials = Promise.all([...fonts, starsLoaded].map(j => Promise.resolve(j).catch(() => {})));
+    Promise.race([Promise.allSettled(tasks), sleep(8000), skipped]).then(() => Promise.race([essentials, sleep(1500)])).then(() => setTimeout(() => {
       el.classList.add('done'); setTimeout(() => el.remove(), 500);
     }, Math.max(0, 600 - (performance.now() - t0))));
   })();
