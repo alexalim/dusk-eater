@@ -4,7 +4,8 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 www, out = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2])
 URL = (www / 'index.html').as_uri()
-GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+# file access: opened as file://, a painting loaded from a file (img/casters) would taint its canvas and never reach the GPU; the app's own origin has no such limit
+GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files']
 res = []
 def rec(sid, name, ok, detail=''):
     res.append((sid, name, ok, detail)); print(f"{'PASS' if ok else 'FAIL'} {sid} {name} :: {detail}", flush=True)
@@ -33,6 +34,9 @@ _first = json.loads(_sp.check_output(['node', '-e', "const S=require('./www/stag
 CITY, HANOK, SNOW, CROSS, HARB, PARK, DESERT, FARM = (_first[t] for t in ['city', 'hanok', 'snow', 'crossing', 'harbor', 'park', 'desert', 'farm'])
 def frames_wait(pg, n=3):
     pg.evaluate(f'new Promise(r => {{ let k = {n}; const f = () => --k <= 0 ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }})')
+def skip_tutorial(pg):
+    # level 1 opens its tutorial as a card with the world held still; checks that only want to play there skip it
+    pg.evaluate("document.querySelector('#tut-skip').dispatchEvent(new PointerEvent('pointerup'))"); frames_wait(pg)
 def decline_continue(pg):
     # a run that did not clear its level offers a paid continue first; these checks want the plain end screen
     if pg.is_visible('#cont'): pg.tap('#btn-cont-no'); frames_wait(pg, 4)
@@ -49,7 +53,7 @@ with sync_playwright() as p:
     sheet = pg.evaluate("document.querySelector('#sheet').textContent")
     rec('S1', 'title->levels, level 2 locked, locked node shows no start', t and 'locked' in locked[1] and 'locked' not in locked[0] and still and go_locked is None and '별 1개' in sheet, str(locked))
     # S2 touch drag moves the player
-    pg.query_selector_all('.node')[0].tap(); frames_wait(pg); pg.tap('#btn-go'); frames_wait(pg)
+    pg.query_selector_all('.node')[0].tap(); frames_wait(pg); pg.tap('#btn-go'); frames_wait(pg); skip_tutorial(pg)
     # buildings are solid, so drag toward the most open side (the spawn usually hugs a building's shade)
     way = pg.evaluate(f'''(() => {{ const s = {A}.s, p = s.player;
       const free = (dx, dy) => {{ let d = 0; while (d < 400 && !s.buildings.some(b => b.state === 0 && p.x + dx * d > b.x - p.r && p.x + dx * d < b.x + b.w + p.r
@@ -123,7 +127,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(ms)
         cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}); frames_wait(pg, 10)
     V = lambda: pg.evaluate(f'[{A}.view.zoom, {A}.view.fp, {A}.view.t]')
-    pg.evaluate(f'{A}.start(0)'); frames_wait(pg)
+    pg.evaluate(f'{A}.start(0)'); frames_wait(pg); skip_tutorial(pg)
     x0 = pg.evaluate(f'{A}.s.player.x')
     pinch(100, 150); z1 = V()
     moved = abs(pg.evaluate(f'{A}.s.player.x') - x0)
@@ -183,14 +187,14 @@ with sync_playwright() as p:
     sun1 = pg.evaluate("document.querySelector('#sun').style.left")  # steps 1-2: clock still frozen
     ate = pg.evaluate(f'{A}.s.stats.total')
     pg.evaluate(f'{A}.tut.t = 10'); frames_wait(pg, 3); t1b = T(); ok(); frames_wait(pg, 3)  # the timed "stay in shade" step
-    # step 3 waits for a swallow: if the drag already swallowed something it passes at once
-    expect_b = 2 if ate == 0 else 3
+    # step 3 waits for a swallow, under its own card: even if the drag already swallowed something, it holds at 2 until 알겠어요
+    expect_b = 2
     pg.evaluate(f'{A}.s.stats.total = 1'); frames_wait(pg, 8); ok(); frames_wait(pg, 8)
     t2 = T(); sun2 = pg.evaluate("document.querySelector('#sun').style.left")
     pg.evaluate(f'{A}.start(1)'); frames_wait(pg, 3); lv2 = T()
     pg.evaluate(f'{A}.start(0)'); frames_wait(pg, 3); pg.tap('#tut-skip'); frames_wait(pg, 3); skipped = T()
     rec('S16', 'level 1 tutorial: frozen clock until first swallow, steps advance, none on level 2, skippable',
-        card0 and held == 0 and t0[0] == 0 and t0[2] and '끌면' in t0[1] and t1[0] == 1 and t1b[0] >= expect_b and sun0 == sun1 == '0%' and t2[0] >= 3 and sun2 != '0%'
+        card0 and held == 0 and t0[0] == 0 and t0[2] and '끌어서' in t0[1] and t1[0] == 1 and t1b[0] >= expect_b and sun0 == sun1 == '0%' and t2[0] >= 3 and sun2 != '0%'
         and lv2[0] is None and not lv2[2] and skipped[0] is None and not skipped[2],
         f'card={card0} held={held} start={t0[:1]} after_drag={t1[0]} ate_while_dragging={ate} after_wait={t1b[0]} sun {sun0}->{sun1}->{sun2} after_swallow={t2[0]} level2={lv2[0]} skipped={skipped[0]}')
     # S17 Christmas event: no tab before Dec 1; a tab and 10 levels from Dec 1; 15 event stars grant the santa skin once;
@@ -221,7 +225,7 @@ with sync_playwright() as p:
         nov == [] and dec == ['main', 'xmas'] and nodes == 10 and '0/30' in note0 and owned == [False] * 4 + [True]
         and '크리스마스' in note and '획득' in note1 and jan == [[], 'main'],
         f'nov={nov} dec={dec} nodes={nodes} owned_after_each={owned} note={note!r} jan={jan}')
-    pg.evaluate("window.__DUSK_TEST__.today = null"); pg.evaluate(f'{A}.useList("main"); {A}.start(0)'); frames_wait(pg)
+    pg.evaluate("window.__DUSK_TEST__.today = null"); pg.evaluate(f'{A}.useList("main"); {A}.start(0)'); frames_wait(pg); skip_tutorial(pg)
     # S18 third person: heading up the screen turns the body all the way round (back to the camera), not just sideways
     pg.evaluate(f"{A}.input.keys.add('ArrowUp')"); frames_wait(pg, 40)
     look = pg.evaluate(f'(() => {{ const l = {A}.s.player.look + Math.PI / 2; return Math.abs(Math.atan2(Math.sin(l), Math.cos(l))); }})()')
@@ -320,7 +324,7 @@ with sync_playwright() as p:
           const things = s.objects.filter(o => o.state === 0).concat(s.guards);
           // HUD pieces drawn over the ground (banners, timers, warnings) would read as "bright": skip points under them
           document.getElementById('warn').style.visibility = 'hidden'; // the sunlight edge glow tints the frame; not ground
-          const covers = ['#banner', '#status', '#hudcard', '#goals', '#stats', '#sunbar', '#tutorial', '#dex-new']
+          const covers = ['#banner', '#status', '#hudcard', '#goals', '#stats', '#sunbar', '#tutorial', '#dex-new', '#btn-spit']
             .map(q => document.querySelector(q)).filter(e => e && !e.classList.contains('hidden') && getComputedStyle(e).opacity !== '0')
             .map(e => e.getBoundingClientRect()).filter(r => r.width && r.height);
           const covered = (sx, sy) => covers.some(r => sx > r.left - 4 && sx < r.right + 4 && sy > r.top - 4 && sy < r.bottom + 4);
@@ -332,6 +336,8 @@ with sync_playwright() as p:
             if (things.some(o => Math.hypot(o.x - x, o.y - y) < o.r + 12)) continue;
             if ((A.shards || []).some(h => h.state === 0 && Math.hypot(h.x - x, h.y - y) < 40)) continue; // a light shard's ring and pillar
             if (s.buildings.some(b => { if (b.state !== 0 || b.r >= s.player.r * 0.85) return false; const R = Math.hypot(b.w, b.d) / 2, d = Math.hypot(b.x + b.w / 2 - x, b.y + b.d / 2 - y); return Math.abs(d - R) < 9; })) continue;
+            // hard against a wall the sampled pixel is the wall's own edge, not ground (3 units: narrower than the 4-unit band of light QA-9 was)
+            if (s.buildings.some(b => b.state === 0 && x > b.x - 3 && x < b.x + b.w + 3 && y > b.y - 3 && y < b.y + b.d + 3)) continue;
             if (Math.hypot(s.player.x - x, s.player.y - y) < s.player.r * 1.6) continue;
             // the character's picture card stands up from its feet: seen from the tilted camera it covers the ground behind it
             // (smaller y) up to about its height and its half width to each side
