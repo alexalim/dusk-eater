@@ -1259,13 +1259,12 @@
     };
     // Each kind has a painted picture too (img/casters, tools/casters/pack.py), in the characters' own style (tester: the
     // flat shapes, the map and the characters "each go their own way"): the flat shape shows until it has loaded.
-    const FLAT_ONLY = new Set(['penguin', 'hotair', 'earth']); // the whale (aquarium, seabed) has its painting
     const casterTex = {}, casterBase = icon => casterTex[icon] || (casterTex[icon] = (() => {
       const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
       g.save(); g.scale(2, 2); g.shadowColor = 'rgba(30,12,60,.35)'; g.shadowBlur = 4; g.shadowOffsetY = 3; CASTER_ART[icon](g); g.restore();
       const tex = new T.CanvasTexture(c), img = new Image();
       img.onload = () => { g.clearRect(0, 0, 256, 256); g.drawImage(img, 0, 0, 256, 256); tex.needsUpdate = true; };
-      if (!FLAT_ONLY.has(icon)) img.src = `img/casters/${icon}.png`; // the newest have no painting yet: no request for a missing file
+      img.src = `img/casters/${icon}.png`; // every caster has its painting (the penguin, the balloon and the earth came last)
       return tex;
     })());
     // A caster that travels faces where it goes: the picture is mirrored when its heading and the way it was painted
