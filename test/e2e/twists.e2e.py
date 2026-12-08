@@ -115,8 +115,9 @@ with sync_playwright() as p:
     ended = pg.evaluate(f'[{A}.s.state, document.querySelector("#cheer").classList.contains("hidden") && document.querySelector("#end").classList.contains("hidden")]')  # the celebration step is up
     # every region's boss is its own figure: the hanok one is a dokkaebi, the snow one a scary snowman
     kinds = pg.evaluate("(() => { const S = window.DuskStages; const b = t => S.STAGES.find(s => s.twist === 'boss' && s.theme === t).boss; return [b('town').id, b('hanok').name, b('snow').name, new Set(S.STAGES.filter(s => s.boss).map(s => s.boss.id)).size]; })()")
+    regions = pg.evaluate('window.DuskStages.REGIONS.length')
     rec('W5', 'boss is bigger than a fresh player, says how big to grow, counts toward its goal when swallowed, and ends the run; each map has its own boss',
-        boss and boss[0] > boss[2] * 0.85 and boss[1] > 150 and 'm 넘게' in pill and eaten == 1 and ended == ['end', False] and kinds == ['keeper', '도깨비', '무서운 눈사람', 21],
+        boss and boss[0] > boss[2] * 0.85 and boss[1] > 150 and 'm 넘게' in pill and eaten == 1 and ended == ['end', False] and kinds == ['keeper', '도깨비', '무서운 눈사람', regions],  # one boss of its own per map
         f'boss={boss} pill={pill!r} eaten={eaten} ended={ended} kinds={kinds}')
 
     # W8 last-stretch rush: the final 10 s of any run score double, with a countdown pill; not before
@@ -237,8 +238,9 @@ with sync_playwright() as p:
     bands = {'beach': (2, 12), 'desert': (2, 12), 'farm': (3, 12), 'city': (15, 36), 'crossing': (15, 36)}
     noon = {}
     for i, th in enumerate(pg.evaluate("window.DuskStages.REGIONS.map(r => r.theme)")):
-        # the snow map's blizzard (its own rule) hides the sun from 34 s to 40 s: read its standing shade just after
-        pg.evaluate(f'{A}.start({i * 10})'); pg.evaluate(f"{A}.skipTo({41 if th == 'snow' else 38})"); frames_wait(pg, 2)
+        # a blizzard map (snow, arctic: its own rule) hides the sun from 34 s to 40 s: read its standing shade just after
+        blizzard = pg.evaluate(f"(window.DuskStages.STAGES[{i * 10}].rule || {{}}).kind === 'blizzard'")
+        pg.evaluate(f'{A}.start({i * 10})'); pg.evaluate(f"{A}.skipTo({41 if blizzard else 38})"); frames_wait(pg, 2)
         noon[th] = pg.evaluate(f'''(() => {{ const s = {A}.s; let n = 0, k = 0;
           for (let x = 15; x < 1785; x += 30) for (let y = 15; y < 1785; y += 30) {{
             if (s.buildings.some(b => b.state === 0 && x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.d)) continue;
@@ -427,12 +429,12 @@ with sync_playwright() as p:
     page = "(() => { const q = e => [...document.querySelectorAll(e)]; return [q('.levels .scene').length, q('.levels .landmark').map(i => i.getAttribute('src')), q('.region .rule').map(e => e.innerText.trim()), q('.region .rbar i').length]; })()"
     pages = {}
     for _ in range(4):
-        name = pg.inner_text('.region b').strip(); pages[name.split('. ')[1]] = pg.evaluate(page)
+        name = pg.inner_text('.region b').strip().rstrip('›').strip(); pages[name.split('. ')[1]] = pg.evaluate(page)  # the name ends in › (it opens the region's page)
         pg.tap('.pager .chip[data-p="-1"]'); frames_wait(pg)
     pg.evaluate(f'{A}.start(0)'); frames_wait(pg)
     town, city = pages.get('조용한 마을'), pages.get('도심 빌딩숲')
     rec('W30', 'level map: every region page has its scenery and star bar; the city page shows its rule on a chip, the first region none',
-        len(pages) >= 2 and all(v[0] == 1 and len(v[1]) == 2 and v[3] == 1 for v in pages.values()) and town == [1, ['img/map/town.png'] * 2, [], 1]
+        len(pages) >= 2 and all(v[0] == 1 and len(v[1]) == 2 and v[3] == 1 for v in pages.values()) and town[:2] == [1, ['img/map/town.png'] * 2] and not any(town[2]) and town[3] == 1  # its rule chip keeps its room, empty
         and city == [1, ['img/map/city.png'] * 2, ['방송 헬리콥터'], 1], f'pages={pages}')
 
     # W31 a season event: on April 1 the cherry blossom event has a tab under its own name; its levels are a ladder map

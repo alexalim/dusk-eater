@@ -47,7 +47,7 @@ with sync_playwright() as p:
     mint_pr = pg.inner_text('.item[data-skin=mint] .pr'); car_pr = pg.inner_text('.item[data-skin=car] .pr')
     car_art = pg.inner_html('.item[data-skin=car] .swatch'); plain_art = pg.inner_html('.item[data-skin=mint] .swatch')
     rec('H1', 'shop lists 33 skins in three sections with painted pictures (santa locked to its event, 7 level skins with their level, 3 hidden as ???, paid ones priced in won and gems, the car for gems only, painted like the rest) + 3 gem packs, demo notice shown', pg.is_visible('#shop') and pg.is_visible('#shop-demo')
-        and len(skins) == 33 and cats == 3 and painted == 32 and '이벤트' in santa and hidden == ['???'] * 3 and lvl == ['Lv.5', 'Lv.10', 'Lv.20'] and len(packs) == 3 and all('₩' in x for x in prices)
+        and len(skins) == 33 and cats == 3 and painted == 33 and '이벤트' in santa and hidden == ['???'] * 3 and lvl == ['Lv.5', 'Lv.10', 'Lv.20'] and len(packs) == 3 and all('₩' in x for x in prices)
         and '₩' in mint_pr and '300' in mint_pr and '600' in car_pr and '₩' not in car_pr
         and 'data:image/webp' in car_art and '#8fd3e8' not in car_art, str(prices) + f' mint={mint_pr!r} car={car_pr!r}')
 

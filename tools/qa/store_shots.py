@@ -8,7 +8,8 @@ URL = (www / 'index.html').as_uri(); A = 'window.__DUSK_TEST__.api'
 BOT = re.search(r"BOT = r'''(.*?)'''", open(pathlib.Path(__file__).with_name('difficulty.py')).read(), re.S).group(1)
 # play `secs` seconds, then on (up to 20 s more) until the body stands in shade, so no red sun ring is in the picture
 BOT = BOT.replace('(i) => {', '([i, secs]) => {').replace('n < 60 * 60 * 4', '(n < 30 * secs || (A.s.player.lit && n < 30 * (secs + 20)))')
-GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+# file access: opened as file://, a caster's painting (img/casters) would taint its canvas and the shot would show the flat drawing instead
+GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files']
 def frames(pg, n=3): pg.evaluate(f'new Promise(r => {{ let k = {n}; const f = () => --k <= 0 ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }})')
 with sync_playwright() as p:
     b = p.chromium.launch(args=GL)

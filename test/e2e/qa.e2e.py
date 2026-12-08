@@ -310,7 +310,7 @@ with sync_playwright() as p:
     b, pg, errs = page(p)
     # sample times are 3/4 of the old 120-second marks, so they land at the same point of today's 90-second day
     for si, sec in [(0, 9), (0, 41), (0, 71), (HARB, 22), (HARB, 71), (CITY, 37), (SNOW, 22), (SNOW, 52), (DESERT, 22), (FARM, 37)]:
-      t = sec
+      t = sec; best = None
       for attempt in range(5):  # a random map with no shadow in view (the farm has few buildings) proves nothing: roll another;
         # at noon on a scarce map even three rolls can come up empty (shade hides under the trees' own exclusion radius), so
         # the last two rolls move to the afternoon, where the same map throws long shadows
@@ -372,9 +372,11 @@ with sync_playwright() as p:
             ok = sum((l < thr) == v for l, v in arr); agree += ok; total += len(arr)
             det.append(f'{kind[:5]} lit~{statistics.median(lit):.0f} shade~{statistics.median(sha):.0f} n={len(arr)}')
         rate = agree / total if total else 0
+        if best is None or total > best[0]: best = (total, rate, by, raw, t, det)
         if total >= 60: break
         print(f'   S9 stage{si} t={t}s: only {total} usable points (no shadow in view?), rolling another map')
-      if True:  # scored on the last roll
+      total, rate, by, raw, t, det = best  # scored on the roll with the most points (a last roll can come up empty)
+      if True:
         thr = {kd: (statistics.median([l for l, v in a if not v] or [0]) + statistics.median([l for l, v in a if v] or [0])) / 2 for kd, a in by.items()}
         bad = [(v, ib, ed) for l, v, kd, ib, ed in raw if (l < thr[kd]) != v]
         print('   mismatches:', len(bad), '| rule-shade-but-bright', sum(1 for v, ib, ed in bad if v), '| rule-lit-but-dark', sum(1 for v, ib, ed in bad if not v),

@@ -27,6 +27,13 @@ def open_page(b, w=390, h=844):
     pg.goto(URL); pg.evaluate(f'{A}.ready'); frames_wait(pg)
     return pg, errs
 
+def skip_tutorial(pg):
+    # level 1 opens its tutorial as a card with the world held still: nothing is swallowed until it is skipped
+    pg.evaluate("document.querySelector('#tut-skip').dispatchEvent(new PointerEvent('pointerup'))"); frames_wait(pg)
+
+def close_letter(pg):
+    pg.evaluate("(() => { const l = document.querySelector('#letter'); if (!l.classList.contains('hidden')) l.dispatchEvent(new PointerEvent('pointerup')); })()"); frames_wait(pg)
+
 def reload(pg):
     pg.reload(); pg.evaluate(f'{A}.ready'); frames_wait(pg)
 
@@ -44,7 +51,7 @@ with sync_playwright() as p:
     pg.tap('#btn-dex-back'); frames_wait(pg)
 
     # X2 swallowing a new kind in play registers it at once and says so on screen
-    pg.evaluate(f'{A}.start(0)'); frames_wait(pg)
+    pg.evaluate(f'{A}.start(0)'); frames_wait(pg); skip_tutorial(pg)
     kind = pg.evaluate(f'(() => {{ const o = {A}.s.objects.find(o => o.state === 0); o.state = 1; o.ft = 0.99; return o.type; }})()')
     frames_wait(pg, 4)
     toast = pg.inner_text('#dex-new')
@@ -62,7 +69,8 @@ with sync_playwright() as p:
     # the line above the tabs names the friend for a moment, then clears (TestFlight: an icon used to stay there);
     # read it at once — a slow software GPU can take longer than the message lasts to draw a few frames
     said = pg.inner_html('#dex-msg'); frames_wait(pg)
-    pg.tap(f'.card[data-dex={kind}]'); frames_wait(pg)
+    close_letter(pg)  # a found card also opens its shadow's letter over the book
+    pg.tap(f'.card[data-dex={kind}]'); frames_wait(pg); close_letter(pg)
     g1 = wallet(pg)['gems']
     pg.wait_for_function("document.querySelector('#dex-msg').innerHTML === ''", timeout=4000)
     reload(pg); g2 = wallet(pg)['gems']
@@ -78,7 +86,7 @@ with sync_playwright() as p:
     # X7 swallowing the last missing kind of a set unlocks its hidden skin: toast, set bar, shop card all reveal it
     set1 = pg.evaluate('window.DuskDex.SETS[0]')
     pg.tap('#btn-dex-back'); frames_wait(pg)
-    pg.evaluate(f'{A}.start(0)'); frames_wait(pg)
+    pg.evaluate(f'{A}.start(0)'); frames_wait(pg); skip_tutorial(pg)
     last = pg.evaluate(f'(() => {{ const o = {A}.s.objects.find(o => o.state === 0 && !{A}.Store.wallet.dex.includes(o.type)); return o.type; }})()')
     pg.evaluate(f"{A}.Store.update(Object.assign({{}}, {A}.Store.wallet, {{ dex: {json.dumps(set1['entries'])}.filter(id => id !== '{last}') }}))")
     before = pg.evaluate(f"window.DuskDex.dueSkins({A}.Store.wallet).length")
@@ -107,7 +115,7 @@ with sync_playwright() as p:
     # B1 a finished run feeds the lifetime records; crossing a threshold names the new badge on the end screen,
     # the title button counts it, and its gems are paid once from the badge window
     pg.evaluate(f"{A}.Store.update(Object.assign({{}}, {A}.Store.wallet, {{ stats: {{ eaten: 299 }} }}))")
-    pg.evaluate(f'{A}.start(0)'); frames_wait(pg)
+    pg.evaluate(f'{A}.start(0)'); frames_wait(pg); skip_tutorial(pg)
     pg.evaluate(f'(() => {{ const o = {A}.s.objects.find(o => o.state === 0); o.state = 1; o.ft = 0.99; }})()'); frames_wait(pg, 4)
     pg.evaluate(f'{A}.skipTo(119.99)'); frames_wait(pg, 8)
     decline_continue(pg)
@@ -136,7 +144,7 @@ with sync_playwright() as p:
     # L1 a finished run adds experience: the end screen shows the gain and a level-up note, the title chip shows the level
     pg.evaluate(f"{A}.Store.update(Object.assign({{}}, {A}.Store.wallet, {{ stats: Object.assign({{}}, {A}.Store.wallet.stats, {{ xp: 119 }}) }}))")
     g0 = wallet(pg)['gems']
-    pg.evaluate(f'{A}.start(0)'); frames_wait(pg)
+    pg.evaluate(f'{A}.start(0)'); frames_wait(pg); skip_tutorial(pg)
     pg.evaluate(f'(() => {{ const o = {A}.s.objects.find(o => o.state === 0); o.state = 1; o.ft = 0.99; }})()'); frames_wait(pg, 4)
     pg.evaluate(f'{A}.skipTo(119.99)'); frames_wait(pg, 8)
     decline_continue(pg)
@@ -152,7 +160,7 @@ with sync_playwright() as p:
     pg.tap('#btn-sfx2'); pg.tap('#btn-music2'); frames_wait(pg)
     labels = [pg.inner_text('#btn-sfx2'), pg.inner_text('#btn-music2')]
     pg.tap('#btn-info-back'); frames_wait(pg)
-    pg.evaluate(f'{A}.start(0)'); frames_wait(pg)
+    pg.evaluate(f'{A}.start(0)'); frames_wait(pg); skip_tutorial(pg)
     pg.evaluate(f'(() => {{ const o = {A}.s.objects.find(o => o.state === 0); o.state = 1; o.ft = 0.99; }})()'); frames_wait(pg, 4)
     reload(pg); kept = pg.evaluate('window.DuskSound.on')
     pg.tap('#btn-info'); frames_wait(pg); pg.tap('#btn-sfx2'); pg.tap('#btn-music2'); pg.tap('#btn-info-back'); frames_wait(pg)
