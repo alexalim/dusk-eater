@@ -81,12 +81,12 @@
   ];
 
   // The opening, before the very first level: full-screen paintings under one line each, like a picture book's first
-  // pages (index.html #story.film). Today's paintings stand in; none of them gives a later chapter away.
+  // pages (index.html #story.film). Its own four paintings: no Dusk in the first two, the cap goes on in the third.
   const OPENING = [
-    { art: 's3-in', text: '해가 질 무렵, 세상 모든 것에는 그림자 친구가 하나씩 생겨요.' },
-    { art: 's6-in', text: '그림자 친구들은 늘 곁에 있었지만, 한 번도 "고마워"라고 말해 본 적이 없대요.' },
-    { art: 's1-in', text: '그때 작은 유령 더스크가 우체부 모자를 썼어요. "내가 대신 전해 줄게!"' },
-    { art: 's4-in', text: '그늘을 냠냠 먹으면 그림자 친구가 편지를 맡겨 줘요. 자, 첫 배달을 떠나 볼까요?' },
+    { art: 'opening-1', text: '해가 질 무렵, 세상 모든 것에는 그림자 친구가 하나씩 생겨요.' },
+    { art: 'opening-2', text: '그림자 친구들은 늘 곁에 있었지만, 한 번도 "고마워"라고 말해 본 적이 없대요.' },
+    { art: 'opening-3', text: '그때 작은 유령 더스크가 우체부 모자를 썼어요. "내가 대신 전해 줄게!"' },
+    { art: 'opening-4', text: '그늘을 냠냠 먹으면 그림자 친구가 편지를 맡겨 줘요. 자, 첫 배달을 떠나 볼까요?' },
   ];
 
   // Each region in one picture-book line (the map screen's region card opens it with the painting, the rule and the
