@@ -27,17 +27,16 @@
     --say: 'Hi Melody', var(--font); /* what Dusk says: the tutorial's bubble, the talk bubble, the "출발!" over a level */
   }
   /* Display face: one weight only, so never fake-bolded. No text under 12 px (tester: small text did not read), but
-     the tiny tags on level nodes. */
-  h1, h2, h3, h4, .btn, .chip, .tile, .pill, .gain, .badge, .dexhead, .dextab, #goals, #warn, #btn-pause, #tutorial .step,
-  .node .num, .hex, .rw, .gem, .item .nm, .item .pr, .sheet .name, .region, #skin-box .nm, #dex-new, #banner,
-  #end-title, #result, .card .nm, .bcat small, .dexset b, .boost .row {
+     the tiny tags on level nodes. Only numbers and the big buttons (tester, 2026-12-08: "토끼 폰트를 좀 덜어야 겠다",
+     "화면이 좀 어수선해 보여"); labels, chips, goals, banners and names read in the body face. */
+  h1, h2, .btn, .gain, .badge, #btn-pause, .node .num, .hex, .rw, .gem, .item .pr, #end-title, #result {
     font-family: var(--display); font-weight: 400; font-synthesis: none; }
   /* Fonts (fonts/LICENSE.txt), four faces the testers picked, each one weight (every weight maps to it, nothing is
      fake-bolded: a smeared bold is worse than none):
        Bagel Fat One (--title)  the big words: screen titles, the end of a run, combos, streaks (tester: the old title face
                                 "안 귀여운 것 같아"); plump, so it holds up under the 2 px outline. Small names (region and level
                                 names, the score line) stay on SanTokki: under ~20 px its counters close up.
-       HS SanTokki 2.0 (--display)  buttons, numbers, chips, labels
+       HS SanTokki 2.0 (--display)  numbers and the big buttons only (it was on every label too: too busy)
        Gowun Dodum (--font)     reading text
        Hi Melody (--say)        Dusk's own words in speech bubbles; thin, so never outlined
      SanTokki ships exactly as downloaded; the other three are subset (tools/fonts/subset.py).
@@ -224,7 +223,7 @@
   #btn-spit i { display: inline-block; width: 8px; height: 8px; margin: 0 2px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink-muted); box-sizing: border-box; }
   #btn-spit i.on { background: var(--star); border-color: var(--ink); }
   #btn-spit::after { content: '뱉기'; position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); padding: 0 8px; border-radius: 999px;
-    font: 12px / 18px var(--display); color: var(--ink); background: var(--paper); border: 2px solid var(--paper-line); white-space: nowrap; }
+    font: 12px / 18px var(--font); color: var(--ink); background: var(--paper); border: 2px solid var(--paper-line); white-space: nowrap; }
   /* The tutorial is a paper note from Dusk in the lower left, clear of the spit button on the right. */
   #tutorial { position: fixed; left: max(14px, env(safe-area-inset-left)); right: calc(env(safe-area-inset-right) + 98px); bottom: calc(env(safe-area-inset-bottom) + 22px);
     max-width: 340px; box-sizing: border-box; padding: 12px 14px; border-radius: 18px;
@@ -243,7 +242,7 @@
     background: radial-gradient(circle at 50% 30%, rgba(123,79,158,.9), rgba(24,15,45,.96)); }
   #story .card { position: relative; width: min(88vw, 360px); box-sizing: border-box; padding: 16px 18px 12px; border-radius: 18px; text-align: center;
     background: var(--paper); border: 2px solid var(--paper-line); box-shadow: 0 6px 0 rgba(53,41,87,.35); color: var(--ink); animation: tutin .3s ease-out; rotate: none; } /* not the book's .card tilt */
-  #story .chap { font: 13px var(--display); color: var(--plum-mid); margin: 0 0 8px; min-height: 1em; }
+  #story .chap { font: 13px var(--font); color: var(--plum-mid); margin: 0 0 8px; min-height: 1em; }
   #story .chap b { display: block; font: 22px var(--title); color: var(--ink); }
   #story .pic { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 14px; background: #efe6ff; margin-bottom: 10px; }
   #story .pic.map { object-fit: cover; }
@@ -282,7 +281,7 @@
   #letter .paper { position: relative; width: min(84vw, 320px); box-sizing: border-box; padding: 18px 20px 12px; border-radius: 6px 22px 6px 22px; text-align: left; color: var(--ink);
     background: repeating-linear-gradient(#fffaf0 0 27px, #eadcc4 27px 28px); border: 2px solid var(--paper-line); box-shadow: 0 6px 0 rgba(53,41,87,.35); rotate: -1deg; animation: tutin .28s ease-out; }
   #letter .pic { float: right; width: 72px; height: 72px; object-fit: contain; margin: -6px -6px 4px 8px; }
-  #letter .to, #letter .from { display: block; font: 14px var(--display); color: var(--plum-mid); }
+  #letter .to, #letter .from { display: block; font: 14px var(--font); color: var(--plum-mid); }
   #letter .from { text-align: right; margin-top: 6px; }
   #letter p { clear: none; margin: 10px 0 0; font-size: 17px; font-weight: 700; line-height: 28px; word-break: keep-all; }
   #letter .tap { display: block; clear: both; margin-top: 8px; text-align: center; font-size: 12px; color: var(--ink-muted); }
@@ -301,13 +300,13 @@
     background: var(--paper); border: 2px solid var(--paper-line); box-shadow: 0 6px 0 rgba(53,41,87,.35); animation: tutin .28s ease-out; }
   #place .art { height: 150px; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, var(--tint, #b9a3e3), var(--tint2, #7b4f9e)); }
   #place .art img { height: 136px; filter: drop-shadow(0 6px 10px rgba(24,15,45,.35)); }
-  #place .chap { display: inline-flex; align-items: center; gap: 4px; margin: 12px 0 0; font: 13px var(--display); color: var(--plum-mid); }
+  #place .chap { display: inline-flex; align-items: center; gap: 4px; margin: 12px 0 0; font: 13px var(--font); color: var(--plum-mid); }
   #place .chap .ico { width: 14px; height: 14px; margin: 0; }
   #place .name { display: block; margin: 2px 16px 0; font: 22px var(--title); }
   #place p { margin: 8px 18px 0; font-size: 15px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
   #place .rule { margin: 12px 16px 0; padding: 10px 12px; border-radius: 14px; background: #efe6ff; text-align: left; font-size: 13px; line-height: 1.5; word-break: keep-all; }
   #place .rule:empty { display: none; }
-  #place .rule b { display: flex; align-items: center; gap: 5px; margin-bottom: 2px; font: 14px var(--display); color: var(--plum-mid); }
+  #place .rule b { display: flex; align-items: center; gap: 5px; margin-bottom: 2px; font: 14px var(--font); color: var(--plum-mid); }
   #place .rule .ico { width: 15px; height: 15px; margin: 0; }
   #place .stats { display: flex; justify-content: center; gap: 8px; margin: 12px 16px 0; }
   #place .stats span { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 999px; background: #fff; border: 2px solid var(--paper-line); font-size: 14px; font-weight: 800; }
@@ -326,7 +325,7 @@
   #tutorial.card .say { position: relative; margin-top: 16px; padding: 16px 14px 12px; border-radius: 18px; background: #fff; border: 2px solid var(--paper-line); text-align: left; }
   #tutorial.card #tut-text { font: 18px / 1.45 var(--say); }
   #tutorial.card .who { position: absolute; top: -14px; left: 12px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 12px 2px 4px; border-radius: 999px;
-    background: var(--plum-mid); color: #fff; font: 13px / 22px var(--display); }
+    background: var(--plum-mid); color: #fff; font: 13px / 22px var(--font); }
   #tutorial.card .who .face { width: 22px; height: 22px; border-radius: 50%; background: #efe6ff; }
   @keyframes tutin { from { opacity: 0; transform: translate(-50%, -46%) scale(.94); } }
   @media (prefers-reduced-motion: reduce) { #tutorial.card { animation: none; } }
@@ -403,7 +402,7 @@
   }
   #title h1 { font: 46px / 1.05 var(--title); letter-spacing: 0; color: #fff3dc; -webkit-text-stroke: 2px var(--plum);
     text-shadow: 0 4px 0 var(--plum), 0 0 24px rgba(255,214,160,.45); }
-  #title .ribbon { margin-top: -4px; padding: 5px 26px; font: 15px var(--display); color: #3d1a12; background: linear-gradient(#ffcfae, #ff9e7d);
+  #title .ribbon { margin-top: -4px; padding: 5px 26px; font: 15px var(--font); color: #3d1a12; background: linear-gradient(#ffcfae, #ff9e7d);
     clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%); filter: drop-shadow(0 3px 0 #c9603f); }
   #title .tagline { text-wrap: balance; margin: 2px 0 0; padding: 12px 16px; max-width: 300px; border-radius: 6px 18px 6px 18px; color: var(--ink); background: var(--paper);
     border: 2px solid var(--paper-line); box-shadow: 0 4px 0 rgba(53,41,87,.3); font-size: 14px; line-height: 1.55; rotate: -1.2deg; transition: opacity .45s ease; }
@@ -444,7 +443,7 @@
     -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); animation: unlockspin 14s linear infinite; }
   @keyframes unlockspin { to { transform: rotate(360deg); } }
   #unlock .ribbon { position: relative; font: 28px var(--title); color: #fff3dc; -webkit-text-stroke: 1.5px var(--plum); animation: unlockpop .5s cubic-bezier(.2,1.6,.4,1) both; }
-  #unlock .tile.big { position: relative; flex: none; flex-direction: column; gap: 6px; width: 132px; padding: 18px 10px 14px; font: 20px var(--display); color: var(--ink); animation: unlockpop .5s .12s cubic-bezier(.2,1.6,.4,1) both; }
+  #unlock .tile.big { position: relative; flex: none; flex-direction: column; gap: 6px; width: 132px; padding: 18px 10px 14px; font: 20px var(--font); color: var(--ink); animation: unlockpop .5s .12s cubic-bezier(.2,1.6,.4,1) both; }
   #unlock .tile.big img { width: 64px; height: 64px; }
   #unlock .obtalk { position: relative; animation: unlockpop .4s .3s ease-out both; }
   #unlock .tap { position: relative; margin: 0; font-size: 13px; color: rgba(255,255,255,.6); }
@@ -543,13 +542,13 @@
   .mission .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: var(--ink); }
   .mission .bar { height: 10px; border-radius: 999px; background: var(--paper-dim); overflow: hidden; }
   .mission .bar i { display: block; height: 100%; background: linear-gradient(90deg, #b78cff, #ffd25c); }
-  .mission .claim { flex: none; padding: 6px 12px; border-radius: 999px; font-family: var(--display); font-size: 13px; background: #ecdcc4; color: #8a7a9e; }
+  .mission .claim { flex: none; padding: 6px 12px; border-radius: 999px; font-family: var(--font); font-size: 13px; background: #ecdcc4; color: #8a7a9e; }
   .mission .claim.ready { background: var(--star); color: #2a1a05; cursor: pointer; animation: wiggle 1.6s ease-in-out infinite; }
   .chestrow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #fff6d6; box-shadow: 0 0 0 2px #ffc83d inset; margin-bottom: 10px; }
   .chestrow .ico { width: 36px; height: 36px; }
   /* The monthly quest card on top of the missions: a purple panel with its own bar, and the badges already won. */
   .mcard { padding: 14px; border-radius: 18px; background: linear-gradient(135deg, var(--plum-mid), #8a6bd0); color: var(--paper); box-shadow: 0 4px 0 var(--plum); margin: 6px 0 12px; }
-  .mcard .mhead { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--display); font-size: 19px; }
+  .mcard .mhead { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font); font-size: 19px; }
   .mcard .mhead small { font-size: 12px; opacity: .85; }
   .dexwin .mcard p { margin: 6px 0 8px; color: var(--paper); font-size: 13px; line-height: 1.5; }
   .mcard p .gem svg, .mcard .mrow .gem svg { width: 1em; height: 1em; vertical-align: -0.12em; }
@@ -558,7 +557,7 @@
   .mcard .mrow { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 13px; }
   /* what the month gives is a plain label on the purple card; it only becomes a button (yellow pill) once it can be claimed
      (tester: "11월의 배지 — 버튼인 거야? 눌러도 반응 없음") */
-  .mcard .claim { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 6px 0; border-radius: 999px; font-family: var(--display); font-size: 13px; color: #fff; }
+  .mcard .claim { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 6px 0; border-radius: 999px; font-family: var(--font); font-size: 13px; color: #fff; }
   .mcard .claim.ready { padding: 6px 12px; background: var(--star); color: #2a1a05; cursor: pointer; }
   .mcard .claim .ico { width: 16px; height: 16px; vertical-align: -3px; }
   .mtitle { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0 8px; } .mtitle b { font-size: 16px; } .mtitle small { color: #a595b5; font-size: 12px; }
@@ -603,11 +602,11 @@
   .node.boss:not(.locked) { background: linear-gradient(#e2b8ff, #b78cff); box-shadow: 0 0 0 2px #ffd25c inset; }
   .node.hard:not(.locked) { box-shadow: 0 0 0 2px #ff8a5c inset; }
   .node.hard:not(.locked)::after { content: '어려움'; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); font-size: 12px;
-    padding: 0 5px; border-radius: 6px; background: #ff8a5c; color: #2a1a05; font-family: var(--display); white-space: nowrap; }
+    padding: 0 5px; border-radius: 6px; background: #ff8a5c; color: #2a1a05; font-family: var(--font); white-space: nowrap; }
   .node.boss.hard:not(.locked)::after { content: '아주 어려움'; background: #ff6bd0; }
   .sheet .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .sheet .tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; cursor: pointer;
-    background: rgba(255,210,92,.14); border: 1px solid rgba(255,210,92,.3); font: 13px var(--display); color: var(--text); }
+    background: rgba(255,210,92,.14); border: 1px solid rgba(255,210,92,.3); font: 13px var(--font); color: var(--text); }
   .sheet .tag .ico { width: 15px; height: 15px; margin: 0; }
   .sheet .tag.hard { background: rgba(255,138,92,.18); border-color: rgba(255,138,92,.45); color: #ffb08a; }
   .sheet .tag.on { box-shadow: 0 0 0 2px var(--star) inset; }
@@ -629,7 +628,7 @@
     display: flex; flex-direction: column; gap: 10px; text-align: left; }
   .panel small { color: var(--muted); font-size: 13px; line-height: 1.45; word-break: keep-all; }
   .login { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 12px;
-    font: 16px var(--display); border: 0; cursor: pointer; }
+    font: 16px var(--font); border: 0; cursor: pointer; }
   .login.apple { background: #000; color: #fff; } .login.google { background: #fff; color: #1f1f1f; }
   .login.kakao { background: #fee500; color: rgba(0,0,0,.85); }
   .code { font: 800 28px ui-monospace, monospace; letter-spacing: 4px; color: var(--star); }
@@ -646,7 +645,7 @@
     background: linear-gradient(135deg, var(--plum-mid), #8a6bd0); color: var(--paper); box-shadow: 0 4px 0 var(--plum); position: sticky; top: 0; z-index: 2; }
   .pager .chip { background: rgba(255,255,255,.2); color: #fff; }
   .region { display: flex; flex-direction: column; align-items: center; gap: 1px; flex: 1; min-width: 0; }
-  .region b { font-family: var(--display); font-weight: 400; font-size: 18px; }
+  .region b { font-family: var(--font); font-weight: 400; font-size: 18px; }
   #select .pager .region { cursor: pointer; } /* it opens the region's page (#place) */
   .region b .more { margin-left: 4px; font-style: normal; opacity: .7; }
   .region small { font-size: 12px; color: rgba(255,255,255,.85); font-weight: 700; }
@@ -783,7 +782,7 @@
   .hexnew::before { content: ''; position: absolute; inset: -7px; border-radius: 50%; z-index: -1;
     background: radial-gradient(circle, rgba(255,214,92,.95) 0, rgba(255,200,61,.55) 45%, transparent 72%); animation: newglow 1.1s ease-in-out infinite alternate; }
   .hexnew i { position: absolute; left: 50%; top: -11px; transform: translateX(-50%) rotate(-6deg); padding: 1px 6px; border-radius: 999px;
-    background: #e8384a; color: #fff; font: 11px / 15px var(--display); font-style: normal; white-space: nowrap; box-shadow: 0 2px 0 #a3202e; pointer-events: none; }
+    background: #e8384a; color: #fff; font: 11px / 15px var(--font); font-style: normal; white-space: nowrap; box-shadow: 0 2px 0 #a3202e; pointer-events: none; }
   @keyframes newglow { from { opacity: .55; scale: .9; } to { opacity: 1; scale: 1.08; } }
   .hexes { padding-top: 10px; } /* room for the tag above the first row */
   #dex-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; touch-action: pan-y; padding: 2px 12px 12px; }
