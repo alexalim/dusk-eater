@@ -288,6 +288,12 @@
   #letter .tap { display: block; clear: both; margin-top: 8px; text-align: center; font-size: 12px; color: var(--ink-muted); }
   #dex-new small { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; color: #f4ecff; white-space: normal; }
   @media (prefers-reduced-motion: reduce) { #letter .paper { animation: none; } }
+  /* A chapter's end (its closing panels): the delivered letter's golden envelope flies off toward the next map. */
+  #letterfly { position: fixed; left: 50%; top: 52%; width: 132px; height: 132px; margin: -66px 0 0 -66px; z-index: 905; pointer-events: none;
+    animation: letterfly 1.7s cubic-bezier(.45, 0, .25, 1) forwards; }
+  @keyframes letterfly { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 22% { transform: scale(1.1) rotate(-6deg); opacity: 1; }
+    45% { transform: translate(4vw, -4vh) scale(1) rotate(-2deg); opacity: 1; } 100% { transform: translate(48vw, -62vh) scale(.45) rotate(10deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #letterfly { display: none; } }
   /* A region's page (tapping the map screen's region card): its painting on its own ground colors, the chapter, a
      picture-book line about the place, its rule told as what happens there, and the stars and letters gathered. */
   #place { position: fixed; inset: 0; z-index: 905; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(24,15,45,.6); }
@@ -3352,6 +3358,11 @@
   function storyEnd() {
     const r = storyRun; if (!r) return;
     storyRun = null; storyMark(r.id); $('story').classList.add('hidden'); r.done();
+    if (r.part === 'out') { // the chapter is delivered: its letter flies on toward the next map (gone after 1.7 s)
+      const old = $('letterfly'); if (old) old.remove();
+      const fly = document.createElement('img'); fly.id = 'letterfly'; fly.alt = ''; fly.src = 'img/story/letter-fly.webp';
+      fly.addEventListener('animationend', () => fly.remove()); document.body.appendChild(fly);
+    }
   }
   // A chapter is delivered when the boss of its last map is beaten; its closing panels play on the map screen after.
   // Several at once (an old save): only the latest plays, the others go straight to the rewatch list.
