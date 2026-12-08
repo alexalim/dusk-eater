@@ -3984,6 +3984,32 @@
   $('btn-shop-map').addEventListener('pointerup', () => openShop('select'));
   $('btn-select-back').addEventListener('pointerup', () => { state = 'title'; show('title'); });
   $('btn-dex').addEventListener('pointerup', whenReady(openDex));
+  // Screen readers and keyboards (a11y): every control answers 'pointerup' (a finger lifting), and most are <div>s. So
+  // (1) each one is marked as a button and can take focus, now and whenever a screen draws new ones, and (2) a click
+  // or an Enter/Space that came with no real finger (VoiceOver's double-tap, a keyboard, Switch Control) is passed on
+  // as that same 'pointerup'. A real tap already sent its own before its click, so that click is let go. This goes by
+  // the tap, never by time: a tap that opens a heavy screen can hold its click back for seconds on a busy phone, and the
+  // late click then lands on whatever the new screen put under the finger.
+  const A11Y = '[id^="btn-"], .chip, .x, #tut-skip, #tut-ok, #story-skip, #skin-box-act, #skin-box-gems, #skin-box-close';
+  const a11yMark = root => { for (const el of [root, ...root.querySelectorAll(A11Y)]) {
+    if (!el.matches || !el.matches(A11Y) || el.tagName === 'BUTTON' || el.hasAttribute('role')) continue;
+    el.setAttribute('role', 'button'); el.tabIndex = 0;
+  } };
+  a11yMark(document.body);
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) a11yMark(n); }).observe(document.body, { childList: true, subtree: true });
+  let tapClickDue = false; // a real finger lifted and its click has not come yet (a new touch, or a drag that makes none, clears it)
+  document.addEventListener('pointerdown', e => { if (e.isTrusted) tapClickDue = false; }, true);
+  document.addEventListener('pointerup', e => { if (e.isTrusted) tapClickDue = true; }, true);
+  const pressFor = el => el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+  document.addEventListener('click', e => {
+    if (!e.isTrusted) return;
+    if (tapClickDue) { tapClickDue = false; return; }
+    pressFor(e.target);
+  }, true);
+  document.addEventListener('keydown', e => {
+    const el = e.target; if ((e.key !== 'Enter' && e.key !== ' ') || el.tagName === 'BUTTON' || el.getAttribute('role') !== 'button') return;
+    e.preventDefault(); pressFor(el); // a native <button> turns Enter/Space into a click itself (above)
+  });
   $('btn-info').addEventListener('pointerup', () => { show('info'); renderSndStatus(); renderStoryList(); });
   $('story').addEventListener('pointerup', e => { if (!storyRun || e.target.id === 'story-skip') return; if (++storyRun.k >= storyRun.panels.length) storyEnd(); else storyShow(); });
   $('story-skip').addEventListener('pointerup', () => storyEnd());
