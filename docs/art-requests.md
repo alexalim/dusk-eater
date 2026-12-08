@@ -127,6 +127,40 @@ tiny stubby arms, a soft golden glow; wearing a tiny navy postman cap with a gol
 
 ---
 
+## 9. 다시 만들 설명 그림 — 2장 (2026-12-08)
+
+게임에 넣어 보니 두 장이 작은 설명 카드에서 뜻이 잘 전해지지 않습니다. 설명 카드의 그림 칸은 **높이 약 120px**(가로 약 190px)로 작습니다. 그래서 **큰 모양 3~4개만** 두고, 칸 나누기나 도표는 쓰지 않습니다. 나머지 조건은 §3과 같습니다: 가로 16:10, 연보라 단색 배경(#efe6ff), 모자·가방 없는 게임 속 더스크.
+
+| 파일 | 폴더 | 무엇이 문제였나 | 알려 줄 내용 |
+|---|---|---|---|
+| `pinch.png` | `design/art/tut/` | 작은 더스크 → 큰 더스크로만 보여서 `grow.png`(먹을수록 커져요)와 거의 같음 | 손가락으로 **화면을 확대**하는 것. 더스크만 커지는 게 아니라 주변까지 함께 커져야 함 |
+| `day.png` | `design/art/tut/` | 여러 칸짜리 도표라 작은 카드에서 안 보임 | 해가 움직이면 **그림자도 움직인다**는 것 하나만 |
+
+**pinch.png** (공통 + 더스크 설명에서 모자·가방 빼고 뒤에)
+
+```
+two identical cute cartoon smartphones side by side. Left phone: a zoomed-out top-down view of a tiny lavender town with
+small houses, round trees and a tiny Dusk on the road. Right phone: the exact same scene zoomed in, so the houses, the trees
+and Dusk all look bigger together and fill the screen, Dusk the same size compared to the houses in both phones.
+Two cartoon fingers spreading apart on the right phone's screen with small outward arrows, a big golden arrow from the left
+phone to the right phone, a small magnifying glass with a plus sign above. Large simple shapes, few elements, readable at a
+very small size, plain lavender background
+```
+
+**day.png** (공통 + 더스크 설명에서 모자·가방 빼고 뒤에)
+
+```
+one simple scene, no panels and no diagram: a single cute lavender house standing on the ground with a long purple shadow
+stretching to the right, a big friendly cartoon sun in the upper left with a curved golden dotted arrow arcing to the upper
+right to show where the sun moves next, a faint see-through outline of the same shadow pointing to the left to show the shadow
+swinging around, Dusk happily hiding inside the purple shadow. Large simple shapes, very few elements, readable at a very
+small size, plain lavender background
+```
+
+> 확인 방법: 그림을 가로 190px 정도로 줄여 봤을 때도 무엇을 알려 주는지 바로 보이면 됩니다.
+
+---
+
 ## 만들 때 팁
 
 - **캐릭터 시트를 먼저** 만들고, 이후 그림마다 그 시트를 참고 이미지로 넣으면 더스크가 그림마다 같게 나옵니다.
