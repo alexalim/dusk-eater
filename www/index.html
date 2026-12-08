@@ -596,7 +596,7 @@
     background: #fff; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
   .node.boss:not(.locked) { background: linear-gradient(#e2b8ff, #b78cff); box-shadow: 0 0 0 2px #ffd25c inset; }
   .node.hard:not(.locked) { box-shadow: 0 0 0 2px #ff8a5c inset; }
-  .node.hard:not(.locked)::after { content: '어려움'; position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%); font-size: 10px;
+  .node.hard:not(.locked)::after { content: '어려움'; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); font-size: 12px;
     padding: 0 5px; border-radius: 6px; background: #ff8a5c; color: #2a1a05; font-family: var(--display); white-space: nowrap; }
   .node.boss.hard:not(.locked)::after { content: '아주 어려움'; background: #ff6bd0; }
   .sheet .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -612,7 +612,7 @@
   .node.space { background: #9fb0d8; } .node.seabed { background: #6fc2d0; } .node.arctic { background: #bcd8ec; } .node.antarctic { background: #a8c4dc; } .node.savanna { background: #e0c070; } .node.lunar { background: #c0c0cc; } .node.aquarium { background: #7fd6e8; } .node.onsen { background: #c8a888; } .node.nightmarket { background: #e8a03a; } .node.airport { background: #c8d0dc; } .node.playground { background: #ffd25c; }
   .node.city { background: #a9b8d6; } .node.park { background: #ff9ec4; } .node.snow { background: #e3eef9; } .node.farm { background: #b6d98a; }
   .node .num { font-size: 18px; font-weight: 900; line-height: 1; }
-  .node .stars { font-size: 10px; letter-spacing: 0; color: #2a1a05; }
+  .node .stars { font-size: 12px; letter-spacing: 0; color: #2a1a05; }
   .node .stars .off { color: rgba(42,26,5,.25); }
   .node.sel { box-shadow: 0 0 0 3px var(--star), 0 0 16px rgba(255,210,92,.55); }
   .levels .node.locked { background: #635b85; color: rgba(255,255,255,.8); /* lighter, with a ring: on the dark panel the old gray sank */
@@ -4145,9 +4145,15 @@
   }
   // Sound switches (pause screen and info box), saved on this phone.
   // The sound check (info screen): plays a coin and says what the audio is doing, so a silent phone can be told apart:
-  // a context that never started, files that did not decode, or a track that failed.
+  // a context that never started, files that did not decode, or a track that failed. Those details are for test builds;
+  // a player in the store's build gets one plain line (QA report: the counts and the last error read as a fault).
   function renderSndStatus() {
     const st = Sound.status();
+    if (!testBuild) {
+      $('snd-status').textContent = st.state === 'running' ? (st.failed ? '소리 몇 개를 불러오지 못했어요. 앱을 껐다 켜 보세요.' : '소리가 잘 나오고 있어요.')
+        : st.state === 'suspended' || st.state === 'none' ? '화면을 한 번 누르면 소리가 켜져요.' : '소리가 잠깐 끊겼어요. 앱을 껐다 켜 보세요.';
+      return;
+    }
     const state = { running: '켜짐', suspended: '대기 중(화면을 누르면 켜져요)', interrupted: '끊김', closed: '꺼짐', none: '아직 안 켜짐' }[st.state] || st.state;
     $('snd-status').textContent = `상태 ${state} · 효과음 ${st.ok}/${st.total} (실패 ${st.failed}, 불러오는 중 ${st.loading}) · 음악 ${st.track}${st.lastError ? ` · 마지막 오류 ${st.lastError}` : ''}`;
   }
