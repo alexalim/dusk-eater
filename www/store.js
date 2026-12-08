@@ -7,6 +7,7 @@
   const cap = root.Capacitor;
   const IAP = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.NativePurchases;
   const Prefs = cap && cap.Plugins && cap.Plugins.Preferences;
+  const BuildEnv = IAP && cap.registerPlugin ? cap.registerPlugin('BuildEnv') : null; // the app's own, native only
 
   // Key-value storage. The app uses iOS UserDefaults (localStorage in a web view can be purged by iOS).
   const kv = {
@@ -117,11 +118,19 @@
     },
     // Wallet changes that are not purchases (equip, boosts, star rewards).
     update: w => commit(w),
-    // TestFlight and Xcode installs report a non-production App Store environment. Every phone so far reported
-    // "not a test build" (analytics, 2026-12-08), so how the answer came is kept in `buildEnv` for the open event:
-    // no purchases plugin, the environment Apple gave, or why Apple refused (iOS 15 has no app transaction at all).
-    buildEnv: { iap: !!IAP, env: '', err: '' },
+    // TestFlight and Xcode installs. First the receipt file's name (BuildEnv, SceneDelegate.swift): "sandboxReceipt"
+    // there, "receipt" from the App Store, read on the phone. StoreKit's app transaction asks Apple's servers and was
+    // refused on a TestFlight phone ("Unable to Complete Request", analytics 2026-12-08), so it is only the fallback.
+    // How the answer came is kept in `buildEnv` for the open event.
+    buildEnv: { iap: !!IAP, rc: '', env: '', err: '' },
     async isTestBuild() {
+      if (BuildEnv) {
+        try {
+          const { receipt } = await BuildEnv.get();
+          api.buildEnv.rc = String(receipt || 'none');
+          if (receipt === 'sandboxReceipt') return true;
+        } catch (e) { api.buildEnv.rc = 'err'; }
+      }
       if (!IAP || !IAP.getAppTransaction) { api.buildEnv.err = IAP ? 'no getAppTransaction' : 'no plugin'; return false; }
       try {
         const { appTransaction } = await IAP.getAppTransaction();
