@@ -831,18 +831,18 @@
   /* Boot screen (tester: "a loading screen on first launch"): up from the first paint of the page until the fonts, the
      character's picture, the saved progress and a first frame are ready. It continues the native launch screen's colours
      (design/splash.svg) so nothing flashes, then fades out. Never under 0.6 s, never over 8 s; tests never see it. */
-  /* The picture is the tester's painted places made into one storybook village at dusk (tools/boot/compose.py, one
-     ~100 KB file so the boot screen itself loads at once); the title, the character and the bar sit on it. */
+  /* The picture is the painted loading poster (design/art/story/loading.png -> img/loading.webp, tools/story/pack.py, about
+     50 KB so the boot screen itself loads at once): Dusk the postman over a tiny town, its bottom quarter empty sky. Dusk
+     is in the painting, so the screen draws no character of its own; the title and the bar sit in that empty quarter. */
   #boot { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; gap: 10px;
-    padding: calc(env(safe-area-inset-top) + 13vh) 24px calc(env(safe-area-inset-bottom) + 6vh);
-    background: #22164d url(img/boot.webp) center bottom / cover no-repeat; transition: opacity .45s ease-out; }
+    padding: 0 24px calc(env(safe-area-inset-bottom) + 5vh);
+    background: #f2b9b3 url(img/loading.webp) center top / cover no-repeat; transition: opacity .45s ease-out; }
   /* a wide screen (an iPad held sideways) shows the whole picture by its height, the sides filled with its own sky */
-  @media (min-aspect-ratio: 3/4) { #boot { background: url(img/boot.webp) center bottom / auto 100% no-repeat, linear-gradient(#22164d, #3d2a78 30%, #7b4f9e 55%, #4a3378 70%, #2e2152); } }
+  @media (min-aspect-ratio: 3/4) { #boot { background: url(img/loading.webp) center top / auto 100% no-repeat, linear-gradient(#2e2160, #7b5aa8 45%, #e9a7b8 80%, #f6c4b0); } }
   #boot.done { opacity: 0; pointer-events: none; }
   #boot .tap { font: 12px var(--display); color: #776891; }
-  #boot h1 { margin: 0; font: 48px / 1.05 var(--title); color: #fff3dc; -webkit-text-stroke: 2px #3a2860; text-shadow: 0 4px 0 #3a2860, 0 0 26px rgba(255,214,160,.5); }
-  #boot img { width: 150px; height: 150px; object-fit: contain; animation: float 3.2s ease-in-out infinite; filter: drop-shadow(0 10px 14px rgba(20,10,50,.45)); }
-  #boot .bfoot { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 22px 14px; border-radius: 18px;
+  #boot h1 { margin: auto 0 0; font: 48px / 1.05 var(--title); color: #fff3dc; -webkit-text-stroke: 2px #3a2860; text-shadow: 0 4px 0 #3a2860, 0 0 26px rgba(255,214,160,.5); }
+  #boot .bfoot { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 22px 14px; border-radius: 18px;
     background: rgba(255,249,240,.92); border: 2px solid #e8d5be; box-shadow: 0 4px 0 rgba(53,41,87,.35); }
   #boot p { margin: 0; font: 17px var(--display); color: #2f2447; }
   #boot .bstep { font: 13px var(--display); color: #5b4290; font-variant-numeric: tabular-nums; min-height: 1.3em; } /* what the boot is doing now, with its count */
@@ -855,7 +855,7 @@
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><h1>Dusk Eater</h1><img src="img/art/ghost-eat.webp" alt=""><div class="bfoot"><p>옛날 옛적, 해 질 녘 마을에…</p><div class="bbar"><i id="boot-bar"></i></div><span class="bstep" id="boot-step">시작하는 중…</span><span class="tap">화면을 누르면 바로 시작해요</span></div></div>
+<div id="boot" aria-hidden="true"><h1>Dusk Eater</h1><div class="bfoot"><p>옛날 옛적, 해 질 녘 마을에…</p><div class="bbar"><i id="boot-bar"></i></div><span class="bstep" id="boot-step">시작하는 중…</span><span class="tap">화면을 누르면 바로 시작해요</span></div></div>
 <script>
   (function () {
     const boot = document.getElementById('boot');
