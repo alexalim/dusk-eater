@@ -436,36 +436,39 @@
 
   // COUNT: every region of ten (defined below REGIONS)
   const CURVE = 150; // the difficulty curve tops out at level 150 (the first fifteen maps): later levels hold that
-  // The ladder is six regions of 25 levels, easiest map first. `score` is the first-star target at
-  // the region's first and last level (tuned with the novice/full bots).
+  // The ladder is regions of ten levels, easiest map first. `score` is the first-star target at the region's first and
+  // last level. Every map asks the same share of what can be scored on it: 1/120 of the greedy bot's median score at
+  // the first level and 1/60 at the last (tools/qa/difficulty.py, 12-14 runs a map, December 2026). Before, the maps
+  // had drifted apart: the city asked 5x its share (a third star of 78,400-195,200, a size star of 61 m), the hanok,
+  // market and stadium half of theirs.
   const REGION_SIZE = 10;
   const REGIONS = [
-    { theme: 'town', score: [1000, 2500] },
-    { theme: 'city', score: [11500, 28700] },
-    { theme: 'oasis', score: [2400, 5900] },
-    { theme: 'hanok', score: [700, 1000] },
-    { theme: 'campus', score: [1300, 2300] },
-    { theme: 'snow', score: [2000, 4900] },
-    { theme: 'arctic', score: [1500, 3500], key: 'AR' }, // the poles and the savanna came later and sit where they belong
-    { theme: 'antarctic', score: [1500, 3500], key: 'AN' }, // (tester: "초원, 남극, 북극"); `key` gives their levels ids of their own
-    { theme: 'market', score: [700, 1000] },
-    { theme: 'crossing', score: [2000, 5000] },
-    { theme: 'stadium', score: [500, 800] },
-    { theme: 'harbor', score: [1000, 2100] },
-    { theme: 'construction', score: [700, 1300] },
-    { theme: 'park', score: [900, 2200] },
-    { theme: 'beach', score: [1200, 3000] },
-    { theme: 'seabed', score: [1100, 2300], key: 'UW' }, // the seabed village (tester: "해저 마을"), right after the beach
-    { theme: 'desert', score: [1100, 1800] },
-    { theme: 'savanna', score: [1100, 2000], key: 'SV' },
-    { theme: 'farm', score: [800, 1300] },
-    { theme: 'playground', score: [900, 1800] },
-    { theme: 'aquarium', score: [1000, 2000] },
-    { theme: 'onsen', score: [900, 1700] },
-    { theme: 'nightmarket', score: [900, 1800] },
-    { theme: 'airport', score: [800, 1500] },
-    { theme: 'space', score: [1000, 2200] },
-    { theme: 'lunar', score: [1000, 2200], key: 'MO' }, // the moon (tester: "맵에 달 추가"), right after the space station
+    { theme: 'town', score: [1600, 3200] },
+    { theme: 'city', score: [2300, 4600] },
+    { theme: 'oasis', score: [1600, 3200] },
+    { theme: 'hanok', score: [1300, 2600] },
+    { theme: 'campus', score: [1100, 2200] },
+    { theme: 'snow', score: [1600, 3200] },
+    { theme: 'arctic', score: [1200, 2500], key: 'AR' }, // the poles and the savanna came later and sit where they belong
+    { theme: 'antarctic', score: [900, 1700], key: 'AN' }, // (tester: "초원, 남극, 북극"); `key` gives their levels ids of their own
+    { theme: 'market', score: [800, 1600] },
+    { theme: 'crossing', score: [1800, 3600] },
+    { theme: 'stadium', score: [800, 1500] },
+    { theme: 'harbor', score: [1400, 2800] },
+    { theme: 'construction', score: [900, 1800] },
+    { theme: 'park', score: [1300, 2600] },
+    { theme: 'beach', score: [1100, 2200] },
+    { theme: 'seabed', score: [900, 1700], key: 'UW' }, // the seabed village (tester: "해저 마을"), right after the beach
+    { theme: 'desert', score: [1400, 2700] },
+    { theme: 'savanna', score: [1200, 2500], key: 'SV' },
+    { theme: 'farm', score: [700, 1500] },
+    { theme: 'playground', score: [1200, 2300] },
+    { theme: 'aquarium', score: [800, 1600] },
+    { theme: 'onsen', score: [1300, 2600] },
+    { theme: 'nightmarket', score: [1500, 2900] },
+    { theme: 'airport', score: [900, 1900] },
+    { theme: 'space', score: [1300, 2500] },
+    { theme: 'lunar', score: [1200, 2300], key: 'MO' }, // the moon (tester: "맵에 달 추가"), right after the space station
   ];
   const COUNT = 260; // 26 regions of ten
   // Level ids stay what they were when a region is slipped in between (saved stars and best scores are kept by id): the
