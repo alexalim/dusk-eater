@@ -3973,7 +3973,9 @@
     clearTimeout(slow); $('btn-title').classList.remove('wait'); $('btn-title').textContent = '시작';
     const u = await updateCheck; // already settled in the common case; capped at 4 s by the fetch
     An.setBuild(appBuild, testBuild);
-    An.track('open', { first: !onboarded() && !Object.keys(bestStars).length, stars: Object.values(bestStars).reduce((a, b) => a + b, 0), reach: lastUnlockedMain() + 1 });
+    const be = Store.buildEnv || {}; // how the test-build answer came (store.js isTestBuild)
+    An.track('open', { first: !onboarded() && !Object.keys(bestStars).length, stars: Object.values(bestStars).reduce((a, b) => a + b, 0), reach: lastUnlockedMain() + 1,
+      tf: testBuild, iap: !!be.iap, env: be.env || '', why: be.err || '' });
     if (u && (u.kind === 'force' || state === 'title')) openUpdate(u); // a required update interrupts even a run
     else popups();
   });

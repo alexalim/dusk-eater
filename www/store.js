@@ -117,11 +117,17 @@
     },
     // Wallet changes that are not purchases (equip, boosts, star rewards).
     update: w => commit(w),
-    // TestFlight and Xcode installs report a non-production App Store environment.
+    // TestFlight and Xcode installs report a non-production App Store environment. Every phone so far reported
+    // "not a test build" (analytics, 2026-12-08), so how the answer came is kept in `buildEnv` for the open event:
+    // no purchases plugin, the environment Apple gave, or why Apple refused (iOS 15 has no app transaction at all).
+    buildEnv: { iap: !!IAP, env: '', err: '' },
     async isTestBuild() {
-      if (!IAP || !IAP.getAppTransaction) return false;
-      try { const { appTransaction } = await IAP.getAppTransaction(); return !!appTransaction && appTransaction.environment !== 'Production'; }
-      catch { return false; }
+      if (!IAP || !IAP.getAppTransaction) { api.buildEnv.err = IAP ? 'no getAppTransaction' : 'no plugin'; return false; }
+      try {
+        const { appTransaction } = await IAP.getAppTransaction();
+        api.buildEnv.env = String((appTransaction && appTransaction.environment) || 'none');
+        return !!appTransaction && appTransaction.environment !== 'Production';
+      } catch (e) { api.buildEnv.err = String((e && (e.message || e.errorMessage)) || e).slice(0, 120); return false; }
     },
   };
   root.DuskStore = api;
