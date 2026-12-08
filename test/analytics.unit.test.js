@@ -3,8 +3,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const A = require('../www/analytics.js');
 
-test('the allowlist matches the server (0004_events.sql)', () => {
-  const sql = require('node:fs').readFileSync(require('node:path').join(__dirname, '../supabase/migrations/0004_events.sql'), 'utf8');
+test('the allowlist matches the server (the latest migration that defines log_events)', () => {
+  const fs = require('node:fs'), path = require('node:path'), dir = path.join(__dirname, '../supabase/migrations');
+  const sql = fs.readdirSync(dir).sort().map(f => fs.readFileSync(path.join(dir, f), 'utf8')).filter(s => /function public\.log_events/.test(s)).pop();
   const server = sql.match(/e->>'n' in \(([^)]*)\)/)[1].match(/'([a-z_]+)'/g).map(s => s.slice(1, -1));
   assert.deepEqual([...A.NAMES].sort(), server.sort());
 });

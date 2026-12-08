@@ -6,7 +6,7 @@
 // to the live table; tests can pass __DUSK_TEST__.analytics = { send(batch) } to see what would be sent.
 (function (root) {
   'use strict';
-  const NAMES = ['open', 'onboard', 'daily', 'tutorial', 'start', 'end', 'quit', 'error'];
+  const NAMES = ['open', 'onboard', 'daily', 'tutorial', 'start', 'end', 'quit', 'error', 'story', 'unlock', 'hearts_out']; // the last three: 0005
   const MAX_BATCH = 50, FLUSH_MS = 20000, MAX_QUEUE = 200;
 
   // Pure: the request body for one batch (what log_events takes).
