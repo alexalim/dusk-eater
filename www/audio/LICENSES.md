@@ -42,10 +42,8 @@ eat_cat, eat_chicken, eat_gull, eat_sheep, eat_camel, eat_cow, eat_zombie) and y
 Last bubble pass: tick, hit, shard, spit, grow, night and eat_reindeer are bubbles from the same script too. The voice
 files (voice_*) stay in the bundle but are no longer played, nor are rain and wind (sound.js).
 
-Christmas track (`bgm_xmas.m4a`): its two tunes are public-domain carols — "Jingle Bells" (James Lord Pierpont,
-published 1857) and "Deck the Halls" (traditional Welsh air "Nos Galan"; English words 1862). Only the melodies
-are taken from them, written out as notes in `tools/audio/score.mjs`; the harmony and arrangement are new. No
-recording or later arrangement of either carol was used.
+Christmas track (`bgm_xmas.m4a`): until 2026-12-09 this was an arrangement of the public-domain carols "Jingle
+Bells" and "Deck the Halls" written out in `tools/audio/score.mjs`; it is now the Gemini track listed below.
 
 Special-stage tracks (`bgm_*_pd.m4a`, levels 3, 6 and 9 of a map): public-domain melodies written out as notes in
 `tools/audio/score.mjs`, newly harmonized and arranged — Dvořák "Going Home" (Symphony No. 9, 1893; d. 1904), 아리랑
@@ -100,26 +98,24 @@ the audio just before the loop start, then -3.9 dB to -16 LUFS and AAC 96 kbps (
 64 bars from its full-band entry (16.020 s, 115 BPM), -4.4 dB to -16 LUFS. The town track also plays on the seasonal maps.
 `bgm_hanok.m4a` is "은행나무 뜰" (Ginkgo Courtyard), from the gugak-fusion hanok prompt: the 2:58 file cut to the 72 bars
 from the first downbeat after its opening pause (10.770 s, 112.5 BPM) to the start of the outro, -4.1 dB to -16 LUFS.
-`bgm_market.m4a` is "Market Day at Dawn", from the trot market prompt: the 2:58 file cut to the 68 bars from the first
-bar line after its pickup (1.580 s, 115 BPM) up to the big return after the breakdown, -3.7 dB to -16 LUFS.
+`bgm_market.m4a` is "Sunlight on the Stall", for the traditional market: the 2:31 file cut to the 56 bars from its
+ninth bar (18.700 s, 105 BPM) to the bar before the last two, -3.8 dB to -16 LUFS.
 `bgm_beach.m4a` is "Sand Between Toes", from the bossa-nova beach prompt: the 2:38 file cut to the 64 bars from its
 full-band entry (4.620 s, 109 BPM), -4.0 dB to -16 LUFS.
 `bgm_snow.m4a` is "Mittens on the Sill", from the winter music-box snow prompt: the 2:58 file cut to the 67 bars from
 the downbeat after its first pause (24.230 s, 113.3 BPM) to the start of the outro, -4.9 dB to -16 LUFS.
-`bgm_nightmarket.m4a` is "Lanterns On The Cobblestone", from the night-market prompt: the 2:58 file cut to the 64 bars
-from its full-band entry (4.275 s, 105 BPM), -3.9 dB to -16 LUFS.
+`bgm_nightmarket.m4a` is "Night Market Shuffle", from the night-market prompt: the 2:30 file cut to the 56 bars from
+its sixth bar (11.554 s, 105 BPM) to three bars before the end, -3.7 dB to -16 LUFS.
 `bgm_onsen.m4a` is "Where Steam Meets Stone", from the onsen prompt: the 1:58 file cut to the 48 bars from its first
 downbeat (0.425 s, 106.7 BPM) to the start of the outro, -4.6 dB to -16 LUFS.
 `bgm_space.m4a` is "Orbiting the Glass Moon", for the space station: the 3:00 file cut from its full-band entry
 (19.960 s, 104.6 BPM) through the breakdown to just before the big return (143.920 s), -4.0 dB to -16 LUFS.
 `bgm_stadium.m4a` is "Confetti Parade", from the brass-marching stadium prompt: the 3:00 file cut from the hit after
 its first short break (8.105 s, 105 BPM) to just before the matching hit after the second break, -3.8 dB to -16 LUFS.
-`bgm_night.m4a` (the dark stretch on every map) is "Velvet Lies", from the mystery-jazz night prompt: the 2:41 file cut
-to the 57 bars from the bar line of its full-band entry (7.950 s, 96 BPM) to the start of the outro, -3.9 dB to -16 LUFS.
+`bgm_night.m4a` (the dark stretch on every map) is "Sleepy Village Lane": the 2:26 file cut to the 52 bars from the bar
+where the band comes in (13.262 s, 110.9 BPM) to the start of the soft outro, -4.8 dB to -16 LUFS.
 `bgm_seabed.m4a` is "Sunlight on the Reef", from the underwater-ambient seabed prompt: the 3:00 file cut to the 53 bars
 from the section after its opening dip (12.040 s, 106.7 BPM) to the end of the second loud section, -4.7 dB to -16 LUFS.
-`bgm_park.m4a` is "Midnight Carousel", from the carousel amusement-park prompt: the 2:30 file cut to the 53 bars from
-the downbeat after its opening silence (12.030 s, 106.7 BPM) to the end of the second loud section, -5.3 dB to -16 LUFS.
 `bgm_oasis.m4a` is "Sunlight and Small Birds": the 2:38 file cut to the 60 bars from its first full-band downbeat
 (12.120 s, 108.8 BPM) to the matching downbeat late in the track, -3.6 dB to -16 LUFS.
 `bgm_campus.m4a` is "Sunbeams On The Quad", from the indie-pop campus prompt: the 2:36 file cut to the 61 bars from its
@@ -132,6 +128,28 @@ full-band entry (9.745 s, 111.6 BPM) to just before the big return after the bre
 full-band entry (12.080 s, 100 BPM) to just before the matching hit late in the track, -4.1 dB to -16 LUFS.
 `bgm_construction.m4a` is "Tools at Play", from the funk construction prompt: the 2:32 file cut to the 60 bars from the
 band's first bar line (8.074 s, 105 BPM) through the closing break, -3.5 dB to -16 LUFS.
-`bgm_playground.m4a` is "Cotton Candy Afternoon", from the toy-pop playground prompt: the 2:36 file cut to the 46 bars
+`bgm_park.m4a` is "Cotton Candy Afternoon" (made for the playground, moved to the amusement park): the 2:36 file cut to the 46 bars
 from the bar where the full band comes in (4.685 s, 105 BPM) to the bar where it returns after the breakdown, -4.0 dB to -16 LUFS.
+`bgm_savanna.m4a` is "Under the Acacia", from the African-acoustic savanna prompt: the 3:01 file cut to the 58 bars from
+its full-band entry (19.930 s, 113.5 BPM) through the long quiet section to the bar where the band returns, -3.7 dB to -16 LUFS.
+`bgm_farm.m4a` is "Morning on the Porch Swing", from the bluegrass farm prompt: the 2:18 file cut to the 48 bars from its
+opening downbeat (0.100 s, 105 BPM) to just before the hit after the short break, -3.7 dB to -16 LUFS.
+`bgm_playground.m4a` is "Three O'Clock Swings", from the toy-pop playground prompt: the 2:19 file cut to the 43 bars from
+the bar where the full band comes in (9.228 s, 105 BPM) to the bar where it returns after the break, -3.8 dB to -16 LUFS.
+`bgm_airport.m4a` is "Morning at the Tarmac", from the lounge-jazz airport prompt: the 2:32 file cut to the 41 bars from the
+bar where the band comes in (8.888 s, 111.6 BPM) to the matching bar after the second break, -3.7 dB to -16 LUFS.
+`bgm_lunar.m4a` is "Lunar Puddle Jumper", for the moon: the 2:28 file cut to the 52 bars from its first verse bar after the
+intro (7.726 s, 100 BPM) to the start of the outro, -4.4 dB to -16 LUFS.
+`bgm_boss.m4a` is "The Clumsy Giant's Pursuit", from the boss prompt: the 2:19 file cut to the 29 bars from its first break
+(48.006 s, 110 BPM) to the matching break after the second loud section, -3.7 dB to -16 LUFS.
+`bgm_xmas.m4a` is "Beneath the Wreath", from the Christmas prompt: the 2:27 file cut to the 60 bars from its fifth bar
+(8.535 s, 114 BPM) to the bar before the outro, -4.5 dB to -16 LUFS.
+`bgm_arctic.m4a` is "Hearth and Snowfall", for the arctic: the 2:32 file cut to the 52 bars from its eleventh bar
+(23.603 s, 102.8 BPM) to the start of the soft outro, -4.8 dB to -16 LUFS.
+`bgm_aquarium.m4a` is "Light Through The Glass", for the aquarium: the 2:40 file cut to the 64 bars from its third bar
+(4.690 s, 112.1 BPM) to just before the dip near the end, -4.6 dB to -16 LUFS.
+`bgm_title.m4a` (menus) is "Midnight Carousel", made from the carousel amusement-park prompt: the 2:30 file cut to the 53 bars from
+the downbeat after its opening silence (12.030 s, 106.7 BPM) to the end of the second loud section, -5.3 dB to -16 LUFS.
+`bgm_desert.m4a` is "Lanterns On The Cobblestone", made from the night-market prompt: the 2:58 file cut to the 64 bars
+from its full-band entry (4.275 s, 105 BPM), -3.9 dB to -16 LUFS.
 Use in the paid app is subject to Google's terms for generated music: to be confirmed before release.
