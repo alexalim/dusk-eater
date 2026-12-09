@@ -7,7 +7,9 @@
   const cap = root.Capacitor;
   const IAP = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.NativePurchases;
   const Prefs = cap && cap.Plugins && cap.Plugins.Preferences;
-  const BuildEnv = IAP && cap.registerPlugin ? cap.registerPlugin('BuildEnv') : null; // the app's own, native only
+  // The app's own native plugin (SceneDelegate.swift). The page has no @capacitor/core, so the injected bridge has
+  // no registerPlugin (build 167 sent rc='' for that reason); nativePromise is always there and calls it by name.
+  const BuildEnv = IAP && cap.nativePromise ? { get: () => cap.nativePromise('BuildEnv', 'get', {}) } : null;
 
   // Key-value storage. The app uses iOS UserDefaults (localStorage in a web view can be purged by iOS).
   const kv = {
