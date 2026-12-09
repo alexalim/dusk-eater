@@ -23,23 +23,13 @@
     },
     {
       "file": "bgm/bgm_night.m4a",
-      "bpm": 72,
-      "duration": 106.6667,
-      "lufs": -16.1,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60
-      ],
-      "true_peak_dbtp": -1.9,
-      "midi": "midi/bgm_night.mid",
-      "loop_samples": 4704000,
+      "bpm": 96,
+      "duration": 142.507,
+      "lufs": -16.0,
+      "true_peak_dbtp": -2.6,
+      "loop_samples": 6284559,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (\"Velvet Lies\", 2026-12-09): 57 bars from the bar line of the full-band entry (7.950 s) to the start of the outro, cut as a loop, last 40 ms blended into the audio before the loop start, -3.9 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_boss.m4a",
@@ -63,280 +53,133 @@
     },
     {
       "file": "bgm/bgm_town.m4a",
-      "bpm": 80,
-      "duration": 96.0,
-      "lufs": -16.1,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60,
-        73
-      ],
-      "true_peak_dbtp": -1.9,
-      "midi": "midi/bgm_town.mid",
-      "loop_samples": 4233600,
+      "bpm": 115,
+      "duration": 133.67,
+      "lufs": -16.0,
+      "true_peak_dbtp": -4.2,
+      "loop_samples": 5894847,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (shared track \"Afternoon in Bloom\", 2026-12-09): 64 bars from the full-band entry (16.020 s) cut as a loop, last 40 ms blended into the audio before the loop start, -4.4 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_city.m4a",
-      "bpm": 90,
-      "duration": 85.3333,
-      "lufs": -16.1,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60,
-        71
-      ],
-      "true_peak_dbtp": -2.7,
-      "midi": "midi/bgm_city.mid",
-      "loop_samples": 3763200,
+      "bpm": 105,
+      "duration": 146.2784,
+      "lufs": -16.0,
+      "true_peak_dbtp": -2.2,
+      "loop_samples": 6450877,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (shared track \"Golden Hour Commute\", 2026-12-09): 64 bars from the full-band entry (17.845 s) cut as a loop, last 40 ms blended into the audio before the loop start, -3.9 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_oasis.m4a",
-      "bpm": 75,
-      "duration": 102.4,
-      "lufs": -16.1,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60,
-        73
-      ],
-      "true_peak_dbtp": -2.7,
-      "midi": "midi/bgm_oasis.mid",
-      "loop_samples": 4515840,
+      "bpm": 108.8,
+      "duration": 132.425,
+      "lufs": -16.0,
+      "true_peak_dbtp": -1.3,
+      "loop_samples": 5839943,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (\"Sunlight and Small Birds\", 2026-12-09): 60 bars from the first full-band downbeat (12.120 s) to the matching downbeat late in the track, cut as a loop, last 40 ms blended into the audio before the loop start, -3.6 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_hanok.m4a",
-      "bpm": 72,
-      "duration": 80.0,
-      "lufs": -16.1,
-      "programs": [
-        42,
-        43,
-        46,
-        47,
-        48,
-        49,
-        60,
-        73,
-        77
-      ],
-      "true_peak_dbtp": -3.2,
-      "midi": "midi/bgm_hanok.mid",
-      "loop_samples": 3528000,
-      "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "bpm": 112.5,
+      "duration": 153.611,
+      "lufs": -16.0,
+      "true_peak_dbtp": -2.5,
+      "loop_samples": 6774245,
+      "meter": "4/4",
+      "method": "Gemini music generation (\"은행나무 뜰\", 2026-12-09): 72 bars from the first downbeat after the opening pause (10.770 s) to the outro, cut as a loop, last 40 ms blended into the audio before the loop start, -4.1 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_campus.m4a",
-      "bpm": 84,
-      "duration": 91.4286,
-      "lufs": -16.1,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60,
-        68
-      ],
-      "true_peak_dbtp": -2.1,
-      "midi": "midi/bgm_campus.mid",
-      "loop_samples": 4032000,
+      "bpm": 105,
+      "duration": 139.365,
+      "lufs": -16.0,
+      "true_peak_dbtp": -2.2,
+      "loop_samples": 6145996,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (\"Sunbeams On The Quad\", 2026-12-09): 61 bars from the full-band entry (6.940 s) to just before the big return after the last break, cut as a loop, last 40 ms blended into the audio before the loop start, -4.0 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_snow.m4a",
-      "bpm": 70,
-      "duration": 82.2857,
+      "bpm": 113.3,
+      "duration": 141.914,
       "lufs": -16.1,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        52,
-        60,
-        73
-      ],
-      "true_peak_dbtp": -1.6,
-      "midi": "midi/bgm_snow.mid",
-      "loop_samples": 3628800,
-      "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "true_peak_dbtp": -3.5,
+      "loop_samples": 6258407,
+      "meter": "4/4",
+      "method": "Gemini music generation (\"Mittens on the Sill\", 2026-12-09): 67 bars from the downbeat after its first pause (24.230 s) to the start of the outro, cut as a loop, last 40 ms blended into the audio before the loop start, -4.9 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_market.m4a",
-      "bpm": 90,
-      "duration": 85.3333,
+      "bpm": 115,
+      "duration": 141.96,
       "lufs": -16.0,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60,
-        71,
-        73
-      ],
-      "true_peak_dbtp": -3.9,
-      "midi": "midi/bgm_market.mid",
-      "loop_samples": 3763200,
+      "true_peak_dbtp": -1.8,
+      "loop_samples": 6260436,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (\"Market Day at Dawn\", 2026-12-09): 68 bars from the first bar line after the pickup (1.580 s) to just before the big return after the breakdown, cut as a loop, last 40 ms blended into the audio before the loop start, -3.7 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_crossing.m4a",
-      "bpm": 90,
-      "duration": 85.3333,
+      "bpm": 111.6,
+      "duration": 105.385,
       "lufs": -16.0,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60,
-        73
-      ],
-      "true_peak_dbtp": -2.8,
-      "midi": "midi/bgm_crossing.mid",
-      "loop_samples": 3763200,
+      "true_peak_dbtp": -1.2,
+      "loop_samples": 4647478,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (\"The PM Crosswalk\", 2026-12-09): 49 bars from the full-band entry (9.745 s) to just before the big return after the breakdown, cut as a loop, last 40 ms blended into the audio before the loop start, -3.3 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_stadium.m4a",
-      "bpm": 98,
-      "duration": 78.3673,
+      "bpm": 105,
+      "duration": 99.965,
       "lufs": -16.1,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60
-      ],
       "true_peak_dbtp": -1.9,
-      "midi": "midi/bgm_stadium.mid",
-      "loop_samples": 3456000,
+      "loop_samples": 4408456,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (\"Confetti Parade\", 2026-12-09): from the hit after the first short break (8.105 s) to just before the same kind of hit after the second break (108.070 s), cut as a loop, last 40 ms blended into the audio before the loop start, -3.8 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_harbor.m4a",
-      "bpm": 75,
-      "duration": 76.8,
+      "bpm": 100,
+      "duration": 115.19,
       "lufs": -16.0,
-      "programs": [
-        42,
-        43,
-        46,
-        47,
-        48,
-        49,
-        60,
-        68,
-        73
-      ],
-      "true_peak_dbtp": -3.3,
-      "midi": "midi/bgm_harbor.mid",
-      "loop_samples": 3386880,
-      "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "true_peak_dbtp": -3.7,
+      "loop_samples": 5079879,
+      "meter": "4/4",
+      "method": "Gemini music generation (\"Lanterns by the Quay\", 2026-12-09): 48 bars from the full-band entry (12.080 s) to just before the matching hit late in the track, cut as a loop, last 40 ms blended into the audio before the loop start, -4.1 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_construction.m4a",
-      "bpm": 90,
-      "duration": 85.3333,
-      "lufs": -16.1,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60,
-        70
-      ],
-      "true_peak_dbtp": -3.1,
-      "midi": "midi/bgm_construction.mid",
-      "loop_samples": 3763200,
+      "bpm": 105,
+      "duration": 137.131,
+      "lufs": -16.0,
+      "true_peak_dbtp": -1.6,
+      "loop_samples": 6047477,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (\"Tools at Play\", 2026-12-09): 60 bars from the first bar line of the band (8.074 s) through the closing break to the bar where the band returns, cut as a loop, last 40 ms blended into the audio before the loop start, -3.5 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_park.m4a",
-      "bpm": 84,
-      "duration": 68.5714,
+      "bpm": 106.7,
+      "duration": 119.235,
       "lufs": -16.0,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60,
-        73
-      ],
-      "true_peak_dbtp": -3.0,
-      "midi": "midi/bgm_park.mid",
-      "loop_samples": 3024000,
-      "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "true_peak_dbtp": -4.1,
+      "loop_samples": 5258264,
+      "meter": "4/4",
+      "method": "Gemini music generation (\"Midnight Carousel\", 2026-12-09): 53 bars from the downbeat after the opening silence (12.030 s) to the end of the second loud section, cut as a loop, last 40 ms blended into the audio before the loop start, -5.3 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_beach.m4a",
-      "bpm": 80,
-      "duration": 96.0,
-      "lufs": -16.0,
-      "programs": [
-        24,
-        42,
-        43,
-        46,
-        47,
-        48,
-        49,
-        60,
-        73
-      ],
-      "true_peak_dbtp": -2.6,
-      "midi": "midi/bgm_beach.mid",
-      "loop_samples": 4233600,
+      "bpm": 109,
+      "duration": 140.649,
+      "lufs": -16.1,
+      "true_peak_dbtp": -3.3,
+      "loop_samples": 6202621,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (\"Sand Between Toes\", 2026-12-09): 64 bars from the full-band entry (4.620 s), cut as a loop, last 40 ms blended into the audio before the loop start, -4.0 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_desert.m4a",
@@ -384,24 +227,13 @@
     },
     {
       "file": "bgm/bgm_playground.m4a",
-      "bpm": 90,
-      "duration": 64.0,
-      "lufs": -16.0,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60,
-        73
-      ],
-      "true_peak_dbtp": -2.9,
-      "midi": "midi/bgm_playground.mid",
-      "loop_samples": 2822400,
-      "meter": "3/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "bpm": 105,
+      "duration": 105.116,
+      "lufs": -16.1,
+      "true_peak_dbtp": -3.4,
+      "loop_samples": 4635616,
+      "meter": "4/4",
+      "method": "Gemini music generation (\"Cotton Candy Afternoon\", 2026-12-09): 46 bars from the bar where the full band comes in (4.685 s) to the bar where it returns after the breakdown, cut as a loop, last 40 ms blended into the audio before the loop start, -4.0 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_aquarium.m4a",
@@ -428,47 +260,23 @@
     },
     {
       "file": "bgm/bgm_onsen.m4a",
-      "bpm": 70,
-      "duration": 109.7143,
-      "lufs": -16.0,
-      "programs": [
-        42,
-        43,
-        46,
-        47,
-        48,
-        49,
-        60,
-        73,
-        77
-      ],
-      "true_peak_dbtp": -2.3,
-      "midi": "midi/bgm_onsen.mid",
-      "loop_samples": 4838400,
+      "bpm": 106.7,
+      "duration": 107.99,
+      "lufs": -16.1,
+      "true_peak_dbtp": -3.6,
+      "loop_samples": 4762359,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (\"Where Steam Meets Stone\", 2026-12-09): 48 bars from the first downbeat (0.425 s) to the start of the outro, cut as a loop, last 40 ms blended into the audio before the loop start, -4.6 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_nightmarket.m4a",
-      "bpm": 84,
-      "duration": 91.4286,
-      "lufs": -16.0,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        60,
-        68,
-        73
-      ],
-      "true_peak_dbtp": -3.4,
-      "midi": "midi/bgm_nightmarket.mid",
-      "loop_samples": 4032000,
+      "bpm": 105,
+      "duration": 146.271,
+      "lufs": -16.1,
+      "true_peak_dbtp": -3.6,
+      "loop_samples": 6450551,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (\"Lanterns On The Cobblestone\", 2026-12-09): 64 bars from the full-band entry (4.275 s), cut as a loop, last 40 ms blended into the audio before the loop start, -3.9 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_airport.m4a",
@@ -493,25 +301,13 @@
     },
     {
       "file": "bgm/bgm_space.m4a",
-      "bpm": 72,
-      "duration": 106.6667,
+      "bpm": 104.6,
+      "duration": 123.96,
       "lufs": -16.1,
-      "programs": [
-        0,
-        42,
-        43,
-        47,
-        48,
-        49,
-        52,
-        60,
-        73
-      ],
-      "true_peak_dbtp": -2.7,
-      "midi": "midi/bgm_space.mid",
-      "loop_samples": 4704000,
+      "true_peak_dbtp": -2.5,
+      "loop_samples": 5466636,
       "meter": "4/4",
-      "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+      "method": "Gemini music generation (\"Orbiting the Glass Moon\", 2026-12-09): from the full-band entry (19.960 s) through the breakdown to just before the big return (143.920 s), cut as a loop, last 40 ms blended into the audio before the loop start, -4.0 dB to -16 LUFS, AAC 96k"
     },
     {
       "file": "bgm/bgm_xmas.m4a",
@@ -534,6 +330,26 @@
       "loop_samples": 3024000,
       "meter": "3/4",
       "method": "tools/audio/score.mjs, rendered with FluidR3_GM (render.mjs), -5 dB shelf above 5 kHz, gentle compression, AAC 128k, re-encoded to AAC 96k (2026-12-06)"
+    },
+    {
+      "file": "bgm/bgm_seabed.m4a",
+      "bpm": 106.7,
+      "duration": 119.254,
+      "lufs": -16.1,
+      "true_peak_dbtp": -4.0,
+      "loop_samples": 5259101,
+      "meter": "4/4",
+      "method": "Gemini music generation (\"Sunlight on the Reef\", 2026-12-09): 53 bars from the section after the opening dip (12.040 s) to the end of the second loud section, cut as a loop, last 40 ms blended into the audio before the loop start, -4.7 dB to -16 LUFS, AAC 96k"
+    },
+    {
+      "file": "bgm/bgm_antarctic.m4a",
+      "bpm": 105,
+      "duration": 93.695,
+      "lufs": -16.0,
+      "true_peak_dbtp": -2.3,
+      "loop_samples": 4131949,
+      "meter": "4/4",
+      "method": "Gemini music generation (\"Waddling Across the Drift\", 2026-12-09): 41 bars from the full-band entry (18.375 s) to just before the big return after the second quiet section, cut as a loop, last 40 ms blended into the audio before the loop start, -4.0 dB to -16 LUFS, AAC 96k"
     }
   ],
   "sfx": {
@@ -995,7 +811,7 @@
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "96.000000"
+      "duration": "140.649000"
     },
     {
       "file": "bgm/bgm_boss.m4a",
@@ -1009,28 +825,28 @@
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "91.430000"
+      "duration": "139.365000"
     },
     {
       "file": "bgm/bgm_city.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "85.330000"
+      "duration": "146.278000"
     },
     {
       "file": "bgm/bgm_construction.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "85.330000"
+      "duration": "137.131000"
     },
     {
       "file": "bgm/bgm_crossing.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "85.330000"
+      "duration": "105.385000"
     },
     {
       "file": "bgm/bgm_desert.m4a",
@@ -1051,84 +867,84 @@
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "80.000000"
+      "duration": "153.611000"
     },
     {
       "file": "bgm/bgm_harbor.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "76.800000"
+      "duration": "115.190000"
     },
     {
       "file": "bgm/bgm_market.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "85.330000"
+      "duration": "141.960000"
     },
     {
       "file": "bgm/bgm_night.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "106.670000"
+      "duration": "142.507000"
     },
     {
       "file": "bgm/bgm_nightmarket.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "91.430000"
+      "duration": "146.271000"
     },
     {
       "file": "bgm/bgm_oasis.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "102.400000"
+      "duration": "132.425000"
     },
     {
       "file": "bgm/bgm_onsen.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "109.710000"
+      "duration": "107.990000"
     },
     {
       "file": "bgm/bgm_park.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "68.570000"
+      "duration": "119.235000"
     },
     {
       "file": "bgm/bgm_playground.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "64.000000"
+      "duration": "105.116000"
     },
     {
       "file": "bgm/bgm_snow.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "82.290000"
+      "duration": "141.914000"
     },
     {
       "file": "bgm/bgm_space.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "106.670000"
+      "duration": "123.960000"
     },
     {
       "file": "bgm/bgm_stadium.m4a",
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "78.370000"
+      "duration": "99.965000"
     },
     {
       "file": "bgm/bgm_title.m4a",
@@ -1142,7 +958,7 @@
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
-      "duration": "96.000000"
+      "duration": "133.670000"
     },
     {
       "file": "bgm/bgm_xmas.m4a",
