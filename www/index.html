@@ -721,8 +721,8 @@
   .swatch svg, .swatch img { display: block; width: 100%; height: 100%; }
   /* a summoning circle's picture: the pattern turns slowly while its tail of stars runs round it the other way */
   .circ { position: relative; display: block; width: 100%; height: 100%; }
-  .circ img { animation: circ-turn 16s linear infinite; }
-  .circ .tail { position: absolute; inset: 0; overflow: visible; animation: circ-turn 4.5s linear infinite reverse; filter: drop-shadow(0 0 2px rgba(255,255,255,.7)); }
+  .circ img { animation: circ-turn 40s linear infinite; }
+  .circ .tail { position: absolute; inset: 0; overflow: visible; animation: circ-turn 14s linear infinite reverse; filter: drop-shadow(0 0 2px rgba(255,255,255,.7)); }
   @keyframes circ-turn { to { rotate: 360deg; } }
   @media (prefers-reduced-motion: reduce) { .circ img, .circ .tail { animation: none; } }
   #shop-msg { min-height: 1.4em; }

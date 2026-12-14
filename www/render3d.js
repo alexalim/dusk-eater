@@ -2213,28 +2213,28 @@
       litRing.position.copy(blob.position).setY(1.3);
       litRing.scale.setScalar(player.r);
       if (circleMesh.visible) {
-        const cr = player.r * 2.5, pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
-        circleShade.position.set(player.x, 0.9, player.y); circleShade.scale.setScalar(cr * 1.08); circleShade.rotation.y = t * 0.4;
-        circleMesh.position.set(player.x, 1.0, player.y); circleMesh.scale.setScalar(cr); circleMesh.rotation.y = t * 0.4;
-        circleMesh.material.opacity = 0.5 + pulse * 0.25; // see-through, breathing
-        circleRunes.position.set(player.x, 1.05, player.y); circleRunes.scale.setScalar(cr * 1.14); circleRunes.rotation.y = -t * 0.25;
-        circleRunes.material.opacity = 0.35 + (1 - pulse) * 0.25;
+        const cr = player.r * 2.5; // steady light, slow turn: the breathing pulse and quick spin read as machine-made (testers)
+        circleShade.position.set(player.x, 0.9, player.y); circleShade.scale.setScalar(cr * 1.08); circleShade.rotation.y = t * 0.15;
+        circleMesh.position.set(player.x, 1.0, player.y); circleMesh.scale.setScalar(cr); circleMesh.rotation.y = t * 0.15;
+        circleMesh.material.opacity = 0.62; // see-through
+        circleRunes.position.set(player.x, 1.05, player.y); circleRunes.scale.setScalar(cr * 1.14); circleRunes.rotation.y = -t * 0.1;
+        circleRunes.material.opacity = 0.45;
         const mp = moteGeo.attributes.position;
         for (let i = 0; i < MOTES; i++) { // each mote rises from the rim, drifting round, and starts over
-          const life = (t * 0.45 + i / MOTES) % 1, a = i * 2.39996 + t * 0.3, rr = cr * (0.75 + 0.2 * Math.sin(i * 7.1));
+          const life = (t * 0.22 + i / MOTES) % 1, a = i * 2.39996 + t * 0.12, rr = cr * (0.75 + 0.2 * Math.sin(i * 7.1));
           mp.setXYZ(i, player.x + Math.cos(a) * rr, 2 + life * player.r * 1.6, player.y + Math.sin(a) * rr);
         }
-        mp.needsUpdate = true; circleMotes.material.size = Math.max(6, player.r * 0.5); circleMotes.material.opacity = 0.85;
+        mp.needsUpdate = true; circleMotes.material.size = Math.max(6, player.r * 0.5); circleMotes.material.opacity = 0.6;
         let lx = player.x, ly = player.y;
         circleTrail.forEach((sp, i) => { // follow the leader: pulled along only once the one ahead is a full step away
           const gap = player.r * (i ? 0.95 : 1.9), at = sp.userData.at || (sp.userData.at = { x: lx, y: ly + gap });
           let dx = at.x - lx, dy = at.y - ly, d = Math.hypot(dx, dy);
           if (d > gap * 12 || d < 1e-6) { dx = 0; dy = gap; d = gap; at.x = lx; at.y = ly + gap; } // a new run or a jump: line up afresh
           if (d > gap) { at.x = lx + dx / d * gap; at.y = ly + dy / d * gap; }
-          const tw = 0.5 + 0.5 * Math.sin(t * 5 + i * 1.3), k = 1 - i / TRAIL;
-          sp.position.set(at.x, 2 + player.r * (0.5 + 0.18 * Math.sin(t * 3 + i * 0.9)), at.y);
-          sp.scale.setScalar(player.r * (0.45 + 0.5 * k) * (0.85 + 0.15 * tw)); sp.material.rotation = Math.sin(t * 2 + i) * 0.35;
-          sp.material.opacity = (0.45 + 0.5 * k) * (0.75 + 0.25 * tw);
+          const k = 1 - i / TRAIL; // no twinkle or bobbing: the stars just follow
+          sp.position.set(at.x, 2 + player.r * 0.5, at.y);
+          sp.scale.setScalar(player.r * (0.45 + 0.5 * k)); sp.material.rotation = 0;
+          sp.material.opacity = 0.45 + 0.4 * k;
           lx = at.x; ly = at.y;
         });
       }
@@ -2245,7 +2245,7 @@
       // Face toward `look` (the game keeps it turned to the camera); the mouth opens wide and the arms
       // reach in while something is being sucked in, and the body bulges once when it goes down.
       const gulp = player.gulp || 0, bulge = player.bulge || 0, L = player.look === undefined ? player.face : player.look;
-      const breathe = 1 + Math.sin(t * (player.fast ? 9 : 3)) * 0.025, R = player.r; // quick, excited breath while fast
+      const breathe = 1 + Math.sin(t * (player.fast ? 9 : 1.8)) * 0.025, R = player.r; // quick, excited breath while fast
       bodyLift = carOn ? 0.32 : 0;
       car.visible = carOn && k < 0.6;
       if (car.visible) {
@@ -2275,7 +2275,7 @@
       // gold crescent high on the brow, off to one side; belly star low in front, glowing brighter as it grows
       onBody(player, L + 1.08, 1.0, 0.09, moon.position); outward(moon, player); moon.scale.setScalar(R * 0.46); // out: clear of the tuft's foot
       onBody(player, L, 0.1, 0.03, bellyStar.position); outward(bellyStar, player);
-      const starBeat = 1 + Math.sin(t * 2.4) * 0.06;
+      const starBeat = 1; // the belly star no longer throbs
       bellyStar.scale.setScalar(R * 0.68 * starBeat);
       bellyGlow.position.copy(bellyStar.position); bellyGlow.quaternion.copy(bellyStar.quaternion); bellyGlow.scale.setScalar(R * (1.15 + grown * 0.45) * starBeat);
       bellyGlow.material.opacity = 0.5 + grown * 0.4; bellyStar.renderOrder = 9; bellyGlow.renderOrder = 8;
