@@ -12,7 +12,7 @@
 
 > 자동차와 택시는 길을 따라 네 방향으로 달려서, 한 장짜리 그림으로는 방향이 맞지 않습니다. 이번에는 3D 모형 그대로 두고 외곽선만 씁니다.
 
-### O1. `person` — 마을 사람 (1맵에서 가장 많음)
+### O1. ✅ 완료 — `person` — 마을 사람 (1맵에서 가장 많음)
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -20,7 +20,7 @@ Subject: an ordinary Korean townsperson in a plain sweater and trousers. A small
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O2. `commuter` — 행인
+### O2. ✅ 완료 — `commuter` — 행인
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -28,7 +28,7 @@ Subject: a passer-by in a light coat carrying a small shoulder bag. A small cute
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O3. `officer` — 직장인
+### O3. ✅ 완료 — `officer` — 직장인
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -36,7 +36,7 @@ Subject: an office worker in a white shirt, dark tie and grey trousers, holding 
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O4. `student` — 학생
+### O4. ✅ 완료 — `student` — 학생
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -44,7 +44,7 @@ Subject: a Korean school student in a navy school uniform with a backpack. A sma
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O5. `grandma` — 장보는 할머니
+### O5. ✅ 완료 — `grandma` — 장보는 할머니
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -68,7 +68,7 @@ Subject: a construction worker in a yellow hard hat, orange safety vest and work
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O8. `visitor` — 관람객
+### O8. ✅ 완료 — `visitor` — 관람객
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -76,7 +76,7 @@ Subject: an amusement park visitor in a striped T-shirt holding a small ticket. 
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O9. `sunbather` — 피서객
+### O9. ✅ 완료 — `sunbather` — 피서객
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -84,7 +84,7 @@ Subject: a beachgoer in a swimsuit and sun hat holding a small towel. A small cu
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O10. `cat` — 고양이
+### O10. ✅ 완료 — `cat` — 고양이
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -92,7 +92,7 @@ Subject: a real orange tabby cat sitting, three-quarter view, no clothes, no acc
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O11. `chicken` — 닭
+### O11. ✅ 완료 — `chicken` — 닭
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -100,7 +100,7 @@ Subject: a real white farm chicken with a red comb, standing.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O12. `trash` — 쓰레기통
+### O12. ✅ 완료 — `trash` — 쓰레기통
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -116,7 +116,7 @@ Subject: a wooden park bench with a black iron frame, seen from the front and sl
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O14. `tree` — 가로수
+### O14. ✅ 완료 — `tree` — 가로수
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -124,7 +124,7 @@ Subject: a small round street tree with a brown trunk and a full green crown.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O15. `vending` — 자판기
+### O15. ✅ 완료 — `vending` — 자판기
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -132,7 +132,7 @@ Subject: a red drink vending machine with rows of colorful cans behind glass and
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O16. `mailbox` — 우체통
+### O16. ✅ 완료 — `mailbox` — 우체통
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -140,7 +140,7 @@ Subject: a red Korean street mailbox, round-topped, no text.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O17. `bicycle` — 자전거
+### O17. ✅ 완료 — `bicycle` — 자전거
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -148,7 +148,7 @@ Subject: a parked city bicycle with a front basket, seen from the side and sligh
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O18. `crate` — 상자
+### O18. ✅ 완료 — `crate` — 상자
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -156,7 +156,7 @@ Subject: a closed cardboard delivery box with brown tape.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O19. `fruit` — 과일 상자
+### O19. ✅ 완료 — `fruit` — 과일 상자
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -164,7 +164,7 @@ Subject: a wooden crate full of red apples and oranges.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O20. `stall` — 노점
+### O20. ✅ 완료 — `stall` — 노점
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.

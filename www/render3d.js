@@ -939,11 +939,12 @@
     const OBJ_ART = root.DuskObjArt || {};
     const PART_HALF = { box: 0.5, rbox: 0.5, cyl: 0.5, disc: 0.5, cone: 0.5, sphere: 1, blob: 1, capsule: 2 };
     const objGeo = new T.PlaneGeometry(1, 1); objGeo.translate(0, 0.5, 0);
-    const objParts = {}, objMats = {};
+    const objParts = {}, objMats = {}, objTint = new T.Color(1, 1, 1);
+    const OBJ_GROW = 1.35, OBJ_GROW_BY = { tree: 0.85, stall: 1.0 }; // a painted figure stands a little taller than its parts did, so a person reads at a glance; a tree's painting is all crown, so it keeps nearer its old size
     function objPart(type) {
       if (objParts[type] || !OBJ_ART[type] || !PARTS[type]) return objParts[type];
       let top = 0; for (const p of PARTS[type]) top = Math.max(top, p.y + p.s[1] * (PART_HALF[p.geo] || 0.5));
-      return (objParts[type] = { geo: 'sprite', s: [top, top, top], y: 0, color: '#ffffff', sprite: true });
+      top *= OBJ_GROW_BY[type] || OBJ_GROW; return (objParts[type] = { geo: 'sprite', s: [top, top, top], y: 0, color: '#ffffff', sprite: true });
     }
     function objMat(type) {
       if (objMats[type]) return objMats[type];
@@ -952,13 +953,12 @@
       img.onload = () => { c.getContext('2d').drawImage(img, 0, 0, 256, 256); tex.needsUpdate = true; };
       img.src = `img/obj/${type}.png`;
       const fill = { value: OBJ_ART[type] || 1 };
-      const mat = new T.MeshLambertMaterial({ map: tex, alphaTest: 0.5 });
+      const mat = new T.MeshBasicMaterial({ map: tex, alphaTest: 0.5, color: objTint }); // its own colors, dimmed with the light (objTint)
       mat.customProgramCacheKey = () => 'objsprite';
       mat.onBeforeCompile = sh => {
         sh.uniforms.objFill = fill;
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', '#include <common>\nuniform float objFill;')
-          .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0); // lit like the ground it stands on')
           .replace('#include <project_vertex>', `vec3 objC = vec3(0.0); float objS = 1.0;
             #ifdef USE_INSTANCING
               objC = instanceMatrix[3].xyz; objS = length(instanceMatrix[1].xyz);
@@ -2181,6 +2181,7 @@
         for (const m of world.roofMats) m.emissive.set(0x1c1606);
         for (const m of world.wallMats) { m.emissiveMap = m.userData.night; m.emissive.copy(NIGHT_WINDOWS); }
         world.lampMat.color.set('#ffe2a0'); world.haloMat.opacity = 0.28;
+        objTint.set(0x8d8ab8); // painted figures dim into the night with everything else
       } else {
         // Sunlit ground lands at exactly its palette color (hemi + sun·sin(elev) = 1) instead of
         // washing out at noon or going dull at dawn; shade gets the hemisphere term only (~36%).
@@ -2197,6 +2198,7 @@
         for (const m of world.roofMats) m.emissive.set(0x000000);
         for (const m of world.wallMats) { m.emissiveMap = TEX.plain; m.emissive.copy(m.userData.day); }
         world.lampMat.color.set('#d8d4c8'); world.haloMat.opacity = 0;
+        objTint.set(0xffffff).lerp(col('#ffd2b0'), lowSun * 0.5); // a painting keeps its own colors, warmer as the sun sinks
         // Stable shadows (TestFlight: "buildings flicker" on a big, wide view): the shadow box grows in 10% steps
         // instead of every frame, and its center snaps to whole shadow-map texels across the light's view, so
         // following the player slides the texel grid by whole cells and shadow edges stop shimmering.
