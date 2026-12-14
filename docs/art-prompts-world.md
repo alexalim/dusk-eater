@@ -14,7 +14,7 @@
 
 ## 1. 튜토리얼 카드 8장 (가로 16:10, 연보라 단색 배경)
 
-### T1. `move` — 화면을 끌면 움직여요
+### T1. ✅ 완료 — `move` — 화면을 끌면 움직여요
 
 ```
 ONE single explanation picture, landscape 16:10, plain flat light lavender background (#EFE6FF), no other background. A game tutorial card that must read at 190 px wide: three or four big simple shapes only, no panels, no diagram, no text.
@@ -23,7 +23,7 @@ Dusk (reference attached, match exactly): small round soft-lavender (#C8B4E6) cl
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### T2. `shade` — 햇빛에선 줄고 그늘에 숨어요
+### T2. ✅ 완료 — `shade` — 햇빛에선 줄고 그늘에 숨어요
 
 ```
 ONE single explanation picture, landscape 16:10, plain flat light lavender background (#EFE6FF), no other background. A game tutorial card that must read at 190 px wide: three or four big simple shapes only, no panels, no diagram, no text.
@@ -32,7 +32,7 @@ Dusk (reference attached, match exactly): small round soft-lavender (#C8B4E6) cl
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### T3. `eat` — 주황 고리는 먹을 수 있어요
+### T3. ✅ 완료 — `eat` — 주황 고리는 먹을 수 있어요
 
 ```
 ONE single explanation picture, landscape 16:10, plain flat light lavender background (#EFE6FF), no other background. A game tutorial card that must read at 190 px wide: three or four big simple shapes only, no panels, no diagram, no text.
@@ -41,7 +41,7 @@ Dusk (reference attached, match exactly): small round soft-lavender (#C8B4E6) cl
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### T4. `grow` — 먹을수록 커져요
+### T4. ✅ 완료 — `grow` — 먹을수록 커져요
 
 ```
 ONE single explanation picture, landscape 16:10, plain flat light lavender background (#EFE6FF), no other background. A game tutorial card that must read at 190 px wide: three or four big simple shapes only, no panels, no diagram, no text.
@@ -50,7 +50,7 @@ Dusk (reference attached, match exactly): small round soft-lavender (#C8B4E6) cl
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### T5. `spit` — 뱉기로 좀비와 등불을
+### T5. ✅ 완료 — `spit` — 뱉기로 좀비와 등불을
 
 ```
 ONE single explanation picture, landscape 16:10, plain flat light lavender background (#EFE6FF), no other background. A game tutorial card that must read at 190 px wide: three or four big simple shapes only, no panels, no diagram, no text.
@@ -59,7 +59,7 @@ Dusk (reference attached, match exactly): small round soft-lavender (#C8B4E6) cl
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### T6. `day` — 해가 움직이면 그늘도 움직여요
+### T6. ✅ 완료 — `day` — 해가 움직이면 그늘도 움직여요
 
 ```
 ONE single explanation picture, landscape 16:10, plain flat light lavender background (#EFE6FF), no other background. A game tutorial card that must read at 190 px wide: three or four big simple shapes only, no panels, no diagram, no text.
@@ -68,7 +68,7 @@ Dusk (reference attached, match exactly): small round soft-lavender (#C8B4E6) cl
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### T7. `mission` — 미션 3개를 하면 밤이 일찍 와요
+### T7. ✅ 완료 — `mission` — 미션 3개를 하면 밤이 일찍 와요
 
 ```
 ONE single explanation picture, landscape 16:10, plain flat light lavender background (#EFE6FF), no other background. A game tutorial card that must read at 190 px wide: three or four big simple shapes only, no panels, no diagram, no text.
@@ -77,7 +77,7 @@ Dusk (reference attached, match exactly): small round soft-lavender (#C8B4E6) cl
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### T8. `pinch` — 두 손가락으로 크게·작게
+### T8. ✅ 완료 — `pinch` — 두 손가락으로 크게·작게
 
 ```
 ONE single explanation picture, landscape 16:10, plain flat light lavender background (#EFE6FF), no other background. A game tutorial card that must read at 190 px wide: three or four big simple shapes only, no panels, no diagram, no text.
@@ -92,7 +92,7 @@ Style: hand-painted children's picture book gouache with a little colored pencil
 
 플레이 중 하늘에 뜨거나 땅 위를 지나가며 그림자를 만듭니다. 작게 보이니 모양이 단순하고 또렷해야 합니다.
 
-### C1. `awning` — 가게 차양 (전통시장)
+### C1. ✅ 완료 — `awning` — 가게 차양 (전통시장)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, the bottom of the object on the bottom edge (it stands on the ground). No scenery, no ground, no shadow, no text.
@@ -100,7 +100,7 @@ Object: a striped red-and-cream shop awning on two wooden poles.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C2. `blimp` — 중계 비행선 (경기장)
+### C2. ✅ 완료 — `blimp` — 중계 비행선 (경기장)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -108,7 +108,7 @@ Object: a small soft blimp with a plain banner.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C3. `bus` — 버스 행렬 (도심)
+### C3. ✅ 완료 — `bus` — 버스 행렬 (도심)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, the bottom of the object on the bottom edge (it stands on the ground). No scenery, no ground, no shadow, no text.
@@ -116,7 +116,7 @@ Object: a green Korean city bus seen from the side and front.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C4. `camel` — 낙타 행렬 (사막)
+### C4. ✅ 완료 — `camel` — 낙타 행렬 (사막)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, the bottom of the object on the bottom edge (it stands on the ground). No scenery, no ground, no shadow, no text.
@@ -124,7 +124,7 @@ Object: a camel carrying two woven bags.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C5. `car` — 대관람차 (놀이공원)
+### C5. ✅ 완료 — `car` — 대관람차 (놀이공원)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -132,7 +132,7 @@ Object: a single Ferris wheel cabin hanging from its bar.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C6. `cart` — 건초 수레 (농장)
+### C6. ✅ 완료 — `cart` — 건초 수레 (농장)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, the bottom of the object on the bottom edge (it stands on the ground). No scenery, no ground, no shadow, no text.
@@ -140,7 +140,7 @@ Object: a wooden cart full of hay.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C7. `clock` — 시계탑 (캠퍼스)
+### C7. ✅ 완료 — `clock` — 시계탑 (캠퍼스)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -148,7 +148,7 @@ Object: a round old clock face on a short iron bracket.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C8. `cloud` — 구름 (모든 지도)
+### C8. ✅ 완료 — `cloud` — 구름 (모든 지도)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -156,7 +156,7 @@ Object: a fluffy white cloud with soft grey undersides.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C9. `copter` — 방송 헬리콥터 (도심)
+### C9. ✅ 완료 — `copter` — 방송 헬리콥터 (도심)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -164,7 +164,7 @@ Object: a small news helicopter.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C10. `earth` — 떠오른 지구 (달)
+### C10. ✅ 완료 — `earth` — 떠오른 지구 (달)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -172,7 +172,7 @@ Object: the planet Earth with blue oceans, green-brown continents and white clou
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C11. `hook` — 크레인 고리 (공사장)
+### C11. ✅ 완료 — `hook` — 크레인 고리 (공사장)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -180,7 +180,7 @@ Object: a yellow crane hook block hanging on a short cable.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C12. `hotair` — 사파리 열기구 (사바나)
+### C12. ✅ 완료 — `hotair` — 사파리 열기구 (사바나)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -188,7 +188,7 @@ Object: a hot-air balloon in warm orange and ochre stripes with a woven basket.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C13. `kite` — 연 (해변)
+### C13. ✅ 완료 — `kite` — 연 (해변)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -196,7 +196,7 @@ Object: a Korean bang-pae-yeon kite with a round hole in the middle and a short 
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C14. `lantern` — 연등 (야시장)
+### C14. ✅ 완료 — `lantern` — 연등 (야시장)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -204,7 +204,7 @@ Object: a red Korean paper lotus lantern hanging from a string.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C15. `parasol` — 파라솔 (해변)
+### C15. ✅ 완료 — `parasol` — 파라솔 (해변)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, the bottom of the object on the bottom edge (it stands on the ground). No scenery, no ground, no shadow, no text.
@@ -212,7 +212,7 @@ Object: a striped beach parasol on its pole.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C16. `penguin` — 펭귄 행렬 (남극)
+### C16. ✅ 완료 — `penguin` — 펭귄 행렬 (남극)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, the bottom of the object on the bottom edge (it stands on the ground). No scenery, no ground, no shadow, no text.
@@ -220,7 +220,7 @@ Object: a real-looking emperor penguin walking, no clothes, no accessories.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C17. `plane` — 비행기 (공항)
+### C17. ✅ 완료 — `plane` — 비행기 (공항)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -228,7 +228,7 @@ Object: a small white passenger airplane.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C18. `steam` — 물안개·온천 김 (공원·온천)
+### C18. ✅ 완료 — `steam` — 물안개·온천 김 (공원·온천)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -236,7 +236,7 @@ Object: a soft puff of white steam or mist, a few rounded billows.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C19. `swing` — 그네 (놀이터)
+### C19. ✅ 완료 — `swing` — 그네 (놀이터)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -244,7 +244,7 @@ Object: a playground swing seat hanging on two chains.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C20. `ufo` — 떠도는 위성 (우주 정거장)
+### C20. ✅ 완료 — `ufo` — 떠도는 위성 (우주 정거장)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -252,7 +252,7 @@ Object: a small satellite with two blue solar panels.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### C21. `whale` — 고래 (수족관·해저)
+### C21. ✅ 완료 — `whale` — 고래 (수족관·해저)
 
 ```
 ONE single object picture, square 1:1, transparent background (or plain white). One object only, centered, whole object visible, three-quarter view, floating, seen slightly from below and the side. No scenery, no ground, no shadow, no text.
@@ -266,7 +266,7 @@ Style: hand-painted children's picture book gouache with a little colored pencil
 
 지도 화면 길가에 그 지역을 나타내는 작은 모형으로 놓입니다.
 
-### M1. `town` — 마을
+### M1. ✅ 완료 — `town` — 마을
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -275,7 +275,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M2. `city` — 도심
+### M2. ✅ 완료 — `city` — 도심
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -284,7 +284,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M3. `oasis` — 어반 오아시스
+### M3. ✅ 완료 — `oasis` — 어반 오아시스
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -293,7 +293,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M4. `hanok` — 한옥 마을
+### M4. ✅ 완료 — `hanok` — 한옥 마을
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -302,7 +302,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M5. `campus` — 캠퍼스
+### M5. ✅ 완료 — `campus` — 캠퍼스
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -311,7 +311,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M6. `snow` — 눈 마을
+### M6. ✅ 완료 — `snow` — 눈 마을
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -320,7 +320,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M7. `market` — 전통시장
+### M7. ✅ 완료 — `market` — 전통시장
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -329,7 +329,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M8. `crossing` — 교차로
+### M8. ✅ 완료 — `crossing` — 교차로
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -338,7 +338,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M9. `stadium` — 경기장
+### M9. ✅ 완료 — `stadium` — 경기장
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -347,7 +347,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M10. `harbor` — 항구
+### M10. ✅ 완료 — `harbor` — 항구
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
