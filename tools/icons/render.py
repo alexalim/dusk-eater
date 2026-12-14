@@ -3,6 +3,7 @@
 #  - www/img/map/<theme>.png: each map's signature thing, clear around it (maps with a painting in
 #    design/art/map are left to tools/map/pack.py)
 # Usage: python3 tools/icons/render.py [kind ...]   (needs Playwright + ImageMagick `convert`)
+#   then tools/icons/dexstyle.py on each new www/img/dex picture (the picture-book outline and grain)
 #   with kinds: only those book pictures, and no map icons (a new kind needs its picture, the rest stay as they are)
 import base64, json, pathlib, re, subprocess, sys
 from playwright.sync_api import sync_playwright
