@@ -933,6 +933,43 @@
       return mat;
     }
 
+    // Painted objects (2026-12-15): a kind with a painting (img/obj/<kind>.png, tools/objects/pack.py, listed with how much
+    // of its square the figure fills in root.DuskObjArt) is drawn as one upright picture turned to the camera instead of
+    // its 3D parts, as tall as the parts were, standing where the object stands. Kinds without a painting keep their parts.
+    const OBJ_ART = root.DuskObjArt || {};
+    const PART_HALF = { box: 0.5, rbox: 0.5, cyl: 0.5, disc: 0.5, cone: 0.5, sphere: 1, blob: 1, capsule: 2 };
+    const objGeo = new T.PlaneGeometry(1, 1); objGeo.translate(0, 0.5, 0);
+    const objParts = {}, objMats = {};
+    function objPart(type) {
+      if (objParts[type] || !OBJ_ART[type] || !PARTS[type]) return objParts[type];
+      let top = 0; for (const p of PARTS[type]) top = Math.max(top, p.y + p.s[1] * (PART_HALF[p.geo] || 0.5));
+      return (objParts[type] = { geo: 'sprite', s: [top, top, top], y: 0, color: '#ffffff', sprite: true });
+    }
+    function objMat(type) {
+      if (objMats[type]) return objMats[type];
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const tex = new T.CanvasTexture(c), img = new Image();
+      img.onload = () => { c.getContext('2d').drawImage(img, 0, 0, 256, 256); tex.needsUpdate = true; };
+      img.src = `img/obj/${type}.png`;
+      const fill = { value: OBJ_ART[type] || 1 };
+      const mat = new T.MeshLambertMaterial({ map: tex, alphaTest: 0.5 });
+      mat.customProgramCacheKey = () => 'objsprite';
+      mat.onBeforeCompile = sh => {
+        sh.uniforms.objFill = fill;
+        sh.vertexShader = sh.vertexShader
+          .replace('#include <common>', '#include <common>\nuniform float objFill;')
+          .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0); // lit like the ground it stands on')
+          .replace('#include <project_vertex>', `vec3 objC = vec3(0.0); float objS = 1.0;
+            #ifdef USE_INSTANCING
+              objC = instanceMatrix[3].xyz; objS = length(instanceMatrix[1].xyz);
+            #endif
+            vec4 mvPosition = modelViewMatrix * vec4(objC, 1.0);
+            mvPosition.xy += position.xy * objS / objFill;
+            gl_Position = projectionMatrix * mvPosition;`);
+      };
+      return (objMats[type] = mat);
+    }
+
     // Ink outline for the things to eat (2026-12-14, testers: the clay figures looked machine-made next to the painted
     // pictures): each part is drawn a second time from the back, pushed out along its normal by a fixed width on screen,
     // in a dark warm ink, so every figure gets the hand-drawn line the story pictures and skins have. It shares the part's
@@ -1785,18 +1822,19 @@
       for (const o of w.objects) (byType[o.look || o.type] = byType[o.look || o.type] || []).push(o);
       w.instanced = [];
       for (const [type, list] of Object.entries(byType)) {
-        for (const part of PARTS[type]) {
+        const painted = objPart(type);
+        for (const part of painted ? [painted] : PARTS[type]) {
           const c = part.color === 'inst' ? '#ffffff' : part.color;
-          const mat = part.tex ? new T.MeshBasicMaterial({ map: signTex(part.tex) }) : part.glow ? new T.MeshBasicMaterial({ color: col(c) }) : lambert(c, undefined, part.geo === 'blob' || undefined); // round crowns are yarn balls, the rest felt
-          const im = new T.InstancedMesh(low[part.geo], mat, list.length);
-          im.receiveShadow = true;
+          const mat = part.sprite ? objMat(type) : part.tex ? new T.MeshBasicMaterial({ map: signTex(part.tex) }) : part.glow ? new T.MeshBasicMaterial({ color: col(c) }) : lambert(c, undefined, part.geo === 'blob' || undefined); // round crowns are yarn balls, the rest felt
+          const im = new T.InstancedMesh(part.sprite ? objGeo : low[part.geo], mat, list.length);
+          im.receiveShadow = !part.sprite; if (part.sprite) im.frustumCulled = false;
           if (CASTERS[type] && CASTERS[type].includes(PARTS[type].indexOf(part))) im.castShadow = true; // shades the ground, as the rule says
           // Every part gets an instance color up front (white = the material's own color), so turning an object
           // golden later is just a color write, never a shader recompile.
           list.forEach((o, i) => im.setColorAt(i, tmpCol.set(part.color === 'inst' ? o.color : '#ffffff')));
           im.instanceColor.needsUpdate = true;
           group.add(im);
-          if (!part.tex && !part.glow && quality < 2) { // the ink line, except on signs, lamps and the lowest quality
+          if (!part.tex && !part.glow && !part.sprite && quality < 2) { // the ink line, except on signs, lamps, paintings and the lowest quality
             const ink = new T.InstancedMesh(low[part.geo], inkMat, list.length);
             ink.instanceMatrix = im.instanceMatrix; ink.frustumCulled = false; ink.renderOrder = -1; im.userData.ink = ink;
             group.add(ink);
