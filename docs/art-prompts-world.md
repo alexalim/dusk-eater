@@ -446,7 +446,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M21. `savanna` — 사바나 초원
+### M21. ✅ 완료 — `savanna` — 사바나 초원
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -455,7 +455,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M22. `seabed` — 해저 마을
+### M22. ✅ 완료 — `seabed` — 해저 마을
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -464,7 +464,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M23. `onsen` — 온천 마을
+### M23. ✅ 완료 — `onsen` — 온천 마을
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -473,7 +473,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M24. `nightmarket` — 야시장
+### M24. ✅ 완료 — `nightmarket` — 야시장
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -482,7 +482,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M25. `playground` — 놀이터
+### M25. ✅ 완료 — `playground` — 놀이터
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -491,7 +491,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M26. `space` — 우주 정거장
+### M26. ✅ 완료 — `space` — 우주 정거장
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
@@ -500,7 +500,7 @@ Colors: the place's own real colors; no purple tint over everything.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when small. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, stars or gold trim added as decoration, faces on objects, lavender-and-gold color scheme unless asked, text, letters.
 ```
 
-### M27. `lunar` — 달
+### M27. ✅ 완료 — `lunar` — 달
 
 ```
 ONE single landmark picture, square 1:1, transparent background (or plain white). A small standalone miniature of the place, three-quarter view from slightly above, whole thing visible, its base on the bottom edge. No surrounding scenery, no sky, no text.
