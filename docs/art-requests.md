@@ -6,20 +6,62 @@
 
 ---
 
-## 0. 공통 스타일 (모든 프롬프트 앞에 붙이기)
+## 0. 공통 스타일 (모든 프롬프트 앞에 붙이기) — 2026-12-14 개정
+
+테스터 의견: "그림이 너무 AI 같고 자연스럽지 않다." 예전 문구(아래 접어 둔 것)에는 이미지 AI 특유의 그림을 부르는 말이 몰려 있었습니다:
+`glossy 3D`(반질한 플라스틱 질감), `sparkles`(반짝이), `glow`(테두리 빛), `high detail`(빈틈 없이 꽉 찬 묘사), `star-shaped highlights`(눈 속 별).
+새 문구는 **손으로 그린 그림책**처럼 보이도록 질감, 붓자국, 제한된 색, 장면마다 다른 빛을 요구하고, 그 말들을 뺍니다.
+
+```
+hand-painted children's picture book illustration, gouache and colored pencil on textured watercolor paper,
+visible brush strokes and paper grain, slightly uneven hand-drawn outlines, matte surfaces, a limited palette of
+5 or 6 colors, natural light that fits the scene and the time of day, simple shapes with calm empty areas,
+gentle cozy mood, no text, no letters, no watermark
+```
+
+**피할 것 (프롬프트 끝에 붙이기)** — 제외 칸이 따로 있는 도구면 그 칸에 넣습니다.
+
+```
+Do not use: 3D render, glossy or plastic look, glowing outlines, rim light, bloom, sparkles, lens flare,
+star-shaped eye highlights, faces on objects, purple haze over the whole picture, hyper-detailed background
+```
+
+**주인공 더스크 설명 (더스크가 나오는 그림에 함께 붙이기)**
+
+```
+Dusk: a small round pale lavender ghost like a soft draped cloth, a wavy bottom edge, the top of the head ending in a
+small soft tip bent to one side, a small mustard-yellow crescent moon mark on the forehead, two simple dark oval eyes
+with one small white dot each, faint pink cheeks, tiny stubby arms; flat matte color with soft painted shading, no glow
+```
+
+모자와 가방이 필요한 그림(캐릭터 시트, 장면 그림 14장, 오프닝 3·4, 로딩)에는 다음 문구를 더스크 설명 뒤에 붙입니다.
+
+```
+wearing a small navy postman cap with a yellow star badge and a worn brown leather mailbag across the body
+```
+
+**색과 빛**: 연보라는 더스크의 색으로만 씁니다. 배경은 장소의 색을 그대로 씁니다. 눈 마을은 차가운 흰색과 파란색, 사바나는 황토색, 야시장은 붉은 등불빛입니다. 해 질 녘 분위기는 노을빛 하늘 한쪽 정도로만 둡니다.
+
+**장면 프롬프트 고쳐 쓰기**: 아래 표의 장면 프롬프트에 남은 다음 말은 바꿔서 넣습니다.
+
+| 원래 말 | 바꿀 말 |
+|---|---|
+| `glowing envelope` | `a cream paper envelope with a red wax seal` |
+| `sparkling eyes`, `sparkly trail` | 빼기 |
+| `soft glow`, `warm lantern light` 의 glow | `warm lantern light` 만 남기기 |
+| `cute smiling ...`(물건에 얼굴) | 얼굴 없이 물건 그대로 |
+| `dreamy` | 빼기 |
+
+> 게임 안 더스크(`ghost-*.png`)와 그림자 물체(`casters/`)도 결국 같은 화풍으로 바꿔야 그림끼리 따로 놀지 않습니다. 먼저 §10의 시험 그림 3장으로 방향을 확인한 뒤 순서대로 바꿉니다.
+
+<details><summary>예전 공통 스타일 (2026-12-14 이전, 쓰지 않음)</summary>
 
 ```
 cute chibi storybook illustration, soft glossy 3D cartoon style, pastel lavender purple and warm gold palette,
 gentle dusk lighting, little stars and sparkles, rounded shapes, cozy and healing mood, high detail, no text, no letters, no watermark
 ```
 
-**주인공 더스크 설명 (더스크가 나오는 그림에 함께 붙이기)**
-
-```
-Dusk: a small round translucent lavender ghost with a wavy bottom edge and a soft pointed tip on the head curling to one side,
-a small golden crescent moon mark on the forehead, big glossy dark-purple eyes with star-shaped highlights, pink blush cheeks,
-tiny stubby arms, a soft golden glow; wearing a tiny navy postman cap with a gold star badge and a small brown leather mailbag across the body
-```
+</details>
 
 > 이야기에서 더스크는 **우체부 유령**입니다. 모자와 우편 가방은 캐릭터 시트, 챕터 컷신 14장, 오프닝 3·4, 로딩 그림에 넣습니다. 게임 플레이와 튜토리얼 속 더스크에는 모자·가방을 넣지 않습니다. 오프닝 1·2에는 더스크 자체가 등장하지 않습니다.
 
@@ -161,9 +203,33 @@ small size, plain lavender background
 
 ---
 
+## 10. 덜 AI처럼 — 시험 그림 3장 (2026-12-14)
+
+새 공통 스타일(§0)이 맞는지 먼저 3장만 만들어 봅니다. 세 장 모두 **공통 + 더스크 설명 + 모자·가방 + 아래 장면 + 피할 것** 순서로 붙입니다.
+
+| 순서 | 파일 | 폴더 | 비율 | 장면 |
+|---|---|---|---|---|
+| 1 | `postman-dusk.png` | `design/art/story/` | 16:9 | `character reference sheet of Dusk: front view, side view, and holding a cream paper envelope with a red wax seal, plain off-white paper background` |
+| 2 | `loading.png` | `design/art/story/` | 9:16 | `tall vertical picture: Dusk flying low over the rooftops of a small Korean town at sunset, a few envelopes tucked under one arm, a pale crescent moon in a peach and blue sky, the bottom quarter left as plain calm sky` |
+| 3 | `s1-in.png` | `design/art/story/` | 4:3 | `Dusk putting on the postman cap in a quiet Korean alley in late afternoon, stone walls and tiled roofs, a real tabby cat sitting by a doorway looking up at Dusk, long soft shadows, the lower middle left open for a speech box` |
+
+**받은 그림 확인하기** — 하나라도 해당하면 다시 만듭니다.
+
+- [ ] 물체 테두리가 빛나거나, 빛 번짐·반짝이가 있다
+- [ ] 표면이 반질반질한 플라스틱이나 3D 렌더처럼 보인다
+- [ ] 눈 속에 별 모양 반사광이 있다
+- [ ] 그림 전체가 보라색 안개에 덮여 있다
+- [ ] 화면 구석구석까지 빈틈없이 꽉 차 있다(쉴 공간이 없다)
+- [ ] 벤치, 나무, 해처럼 얼굴이 없어야 할 물건에 얼굴이 있다
+- [ ] 글자나 서명이 들어가 있다
+
+세 장이 괜찮으면 "원화 넣었어"라고 말해 주세요. Claude가 게임에 넣습니다. 그다음 같은 방식으로 이야기 그림 14장, 오프닝 4장, 게임 속 더스크 3장 순으로 바꿉니다.
+
+---
+
 ## 만들 때 팁
 
-- **캐릭터 시트를 먼저** 만들고, 이후 그림마다 그 시트를 참고 이미지로 넣으면 더스크가 그림마다 같게 나옵니다.
+- **새 화풍(§0, 2026-12-14)으로 만들 때도 캐릭터 시트를 먼저** 만들고, 이후 그림마다 그 시트를 참고 이미지로 넣으면 더스크가 그림마다 같게 나옵니다.
 - 이미지 AI가 글자를 넣으면 다시 만들어 주세요. 게임 안에 한국어 대사가 따로 나오기 때문입니다.
 - 마음에 드는 그림부터 몇 장씩 넣어도 됩니다. 없는 그림은 임시 그림이 계속 나옵니다.
 
