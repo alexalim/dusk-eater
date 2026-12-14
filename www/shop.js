@@ -22,7 +22,7 @@
     // The lists keep each section together, and the level skins in level order.
 
     // ---- element ----
-    { id: 'night', cat: 'element', art: 'luna', name: '루나', body: 0xfff7f8, rim: 0xb78cff, eye: 0x241640, pupil: 0xffffff,
+    { id: 'night', cat: 'element', art: 'luna', name: '루나', body: 0xd6c6ef, rim: 0xb78cff, eye: 0x241640, pupil: 0xffffff,
       desc: '처음부터 함께하는 기본 친구예요. 연보랏빛 달의 정령이라 늘 밝고 호기심이 가득해요.' },
     // Level rewards: granted on reaching `level` (level.js), shown with the level they open at.
     { id: 'candy', cat: 'element', art: 'cotton_candy', name: '솜사탕', body: 0xffeef8, rim: 0xffa6ec, eye: 0x3a1240, pupil: 0xffffff, reward: 'level', level: 5, wear: ['flower', 0xff8fc8, 0xfff3b0],

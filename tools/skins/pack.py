@@ -16,9 +16,32 @@ import base64, io, pathlib, sys
 from collections import deque
 from PIL import Image, ImageDraw
 root = pathlib.Path(__file__).resolve().parents[2]
-NEAR = {'cherry_blossom': (122, 78), 'christmas': (116, 78), 'santa': (113, 78), 'bunny': (96, 95), 'pirate': (93, 92)}  # bunny: not the bow; pirate: not the hat
-FACE_AT = {'summer': (120, 80, 106, 73, 129, 66)}  # read off the picture where the colors find nothing (a pale mouth, goggles above the eyes)
-ONE_EYE = {'pirate': (1,)}  # eyes under a patch (0 left, 1 right): written as -1, -1 and left alone
+NEAR = {}  # where a red hat or scarf sat closer than the mouth on the old pictures; the 2026-12-14 pictures need none
+FACE_AT = {
+           'cotton_candy': (106.0, 96.5, 87.3, 90.0, 124.2, 89.9),
+           'frost': (96.4, 102.7, 77.6, 91.3, 115.9, 91.1),
+           'ember': (95.9, 114.4, 78.6, 106.0, 112.7, 106.0),
+           'aurora': (97.5, 97.2, 77.1, 86.4, 118.0, 86.7),
+           'santa': (96.0, 92.0, 83.9, 82.0, 108.1, 81.9),
+           'bunny': (97.6, 95.5, 85.4, 85.4, 109.8, 85.5),
+           'wizard': (96.8, 95.8, 84.9, 85.9, 108.7, 85.8),
+           'astronaut': (95.3, 85.6, 81.8, 75.6, 108.8, 75.6),
+           'sports': (96.5, 89.3, 83.7, 79.6, 109.2, 79.0),
+           'halloween': (97.6, 94.6, 86.2, 84.4, 108.9, 84.7),
+           'picnic': (97.9, 91.0, 84.9, 81.0, 110.9, 81.0),
+           'summer': (100.0, 91.2, 87.9, 81.3, 112.0, 81.2),
+           'autumn': (95.9, 89.3, 83.2, 79.6, 108.6, 79.0),
+           'new_year': (96.6, 88.5, 82.4, 78.4, 110.8, 78.5),
+           'valentine': (96.5, 88.0, 83.0, 78.0, 110.0, 77.9),
+           'solaris': (96.4, 93.3, 76.4, 80.3, 115.5, 80.2),
+           'bloom': (95.9, 96.7, 77.2, 85.7, 113.6, 86.1),
+           'knight': (90.9, 107.7, 74.0, 100.8, 107.9, 100.2),
+           'chef': (85.5, 110.8, 70.4, 103.1, 101.2, 103.1),
+           'royal': (96.3, 94.5, 78.2, 86.2, 114.2, 86.3),
+           'archer': (91.9, 112.1, 73.5, 105.8, 110.1, 105.8),
+           'cherry_blossom': (95.9, 88.5, 80.7, 81.8, 110.2, 81.2),
+           'christmas': (95.2, 91.4, 81.7, 84.3, 110.1, 84.9),}  # the 2026-12-14 sheets: eyes measured where the usual offset finds the brow or the moon; closed mouths (santa ... sports) get the mouth 10 px under the eyes
+ONE_EYE = {}  # eyes under a patch (0 left, 1 right): written as -1, -1 and left alone; the 2026-12-14 pirate has no patch
 EYES = ((-16, -15), (14, -17))  # from the mouth to each eye, where no dark blob is found (dark bodies)
 
 def blobs(px, test):
@@ -77,7 +100,7 @@ def clean(im):  # keep the biggest connected shape of real (alpha > 40) pixels; 
     for j in best: op[j % w, j // w] = px[j % w, j // w]
     return out
 
-SIDE_LEFT = {'moss', 'cotton_candy', 'luna', 'wizard', 'eclipse', 'solaris', 'black_hole', 'midnight', 'opal', 'aurora', 'bloom', 'ember', 'frost'}  # sheets whose side view was painted looking left
+SIDE_LEFT = {'wizard', 'bunny', 'astronaut', 'sports'}  # sheets whose side view was painted looking left
 
 def turn(sheet):  # front, side, back: each 192 px, one scale for the three, feet on the line the other pictures stand on (y 171)
     im = Image.open(sheet).convert('RGBA'); w = im.width // 3
