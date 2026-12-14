@@ -29,7 +29,7 @@ star-shaped eye highlights, faces on objects, purple haze over the whole picture
 **주인공 더스크 설명 (더스크가 나오는 그림에 함께 붙이기)**
 
 ```
-Dusk: a small round pale lavender ghost like a soft draped cloth, a wavy bottom edge, the top of the head ending in a
+Dusk: a small round ghost like a soft draped cloth, its whole body clearly soft lavender purple (not white, not grey), a wavy bottom edge, the top of the head ending in a
 small soft tip bent to one side, a small mustard-yellow crescent moon mark on the forehead, two simple dark oval eyes
 with one small white dot each, faint pink cheeks, tiny stubby arms; flat matte color with soft painted shading, no glow
 ```
@@ -222,6 +222,8 @@ small size, plain lavender background
 - [ ] 화면 구석구석까지 빈틈없이 꽉 차 있다(쉴 공간이 없다)
 - [ ] 벤치, 나무, 해처럼 얼굴이 없어야 할 물건에 얼굴이 있다
 - [ ] 글자나 서명이 들어가 있다
+
+> **2026-12-14 결과**: 세 장 모두 체크리스트를 통과해 게임에 들어갔습니다(`loading.webp`, `story/s1-in.webp`; 캐릭터 시트는 참고용). 이 방향으로 확정합니다. 다음 그림부터는 이 캐릭터 시트를 참고 이미지로 함께 넣어 주세요. 남은 그림의 바로 붙여 넣을 프롬프트는 `docs/art-prompts-v2.md`에 있습니다(한 대화에 한 장씩).
 
 세 장이 괜찮으면 "원화 넣었어"라고 말해 주세요. Claude가 게임에 넣습니다. 그다음 같은 방식으로 이야기 그림 14장, 오프닝 4장, 게임 속 더스크 3장 순으로 바꿉니다.
 

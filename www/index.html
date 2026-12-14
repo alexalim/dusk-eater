@@ -341,7 +341,7 @@
   /* Tall content scrolls instead of squeezing blocks into each other; Korean wraps between words. */
   .overlay > * { flex-shrink: 0; }
   .overlay p { word-break: keep-all; }
-  .overlay .logo { width: 168px; height: 168px; object-fit: contain; animation: float 6s ease-in-out infinite; } /* the logo has its own halo; no extra glow behind it */
+  .overlay .logo { width: 168px; height: 168px; object-fit: contain; animation: float 6s ease-in-out infinite; filter: drop-shadow(0 5px 0 rgba(20,12,40,.35)); } /* the painted logo (2026-12-14) has no halo: a flat drop shadow lifts the lavender off the night sky, no glow */
   @keyframes float { 50% { transform: translateY(-3px); } }
   .overlay h1 { margin: 0; font-size: 38px; letter-spacing: 1px; color: var(--accent); }
   .overlay h2 { margin: 0; font-size: 26px; color: var(--accent); }
@@ -835,13 +835,13 @@
      character's picture, the saved progress and a first frame are ready. It continues the native launch screen's colours
      (design/splash.svg) so nothing flashes, then fades out. Never under 0.6 s, never over 8 s; tests never see it. */
   /* The picture is the painted loading poster (design/art/story/loading.png -> img/loading.webp, tools/story/pack.py, about
-     50 KB so the boot screen itself loads at once): Dusk the postman over a tiny town, its bottom quarter empty sky. Dusk
+     50 KB so the boot screen itself loads at once): Dusk the postman flying over the rooftops of a hanok town at sunset, its bottom part plain peach. Dusk
      is in the painting, so the screen draws no character of its own; the title and the bar sit in that empty quarter. */
   #boot { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; gap: 10px;
     padding: 0 24px calc(env(safe-area-inset-bottom) + 5vh);
-    background: #f2b9b3 url(img/loading.webp) center top / cover no-repeat; transition: opacity .45s ease-out; }
+    background: #fcc49c url(img/loading.webp) center top / cover no-repeat; transition: opacity .45s ease-out; }
   /* a wide screen (an iPad held sideways) shows the whole picture by its height, the sides filled with its own sky */
-  @media (min-aspect-ratio: 3/4) { #boot { background: url(img/loading.webp) center top / auto 100% no-repeat, linear-gradient(#2e2160, #7b5aa8 45%, #e9a7b8 80%, #f6c4b0); } }
+  @media (min-aspect-ratio: 3/4) { #boot { background: url(img/loading.webp) center top / auto 100% no-repeat, linear-gradient(#98a3d0, #c9b1c2 25%, #f6b6a0 45%, #f9b89f 80%, #fcc49c); } } /* the painting's own sky, top to bottom (loading.png, 2026-12-14) */
   #boot.done { opacity: 0; pointer-events: none; }
   #boot .tap { font: 12px var(--display); color: #776891; }
   #boot h1 { margin: auto 0 0; font: 48px / 1.05 var(--title); color: #fff3dc; -webkit-text-stroke: 2px #3a2860; text-shadow: 0 4px 0 #3a2860, 0 0 26px rgba(255,214,160,.5); }
