@@ -2870,7 +2870,7 @@
       return `<div class="dextab${i === dexTab ? ' on' : ''}" data-tab="${i}">${mapIco(t.themes[0])}${t.label}<span class="badge">${n || ''}</span></div>`;
     }).join('');
     $('dex-tabs').querySelectorAll('.dextab').forEach(el => el.addEventListener('pointerup', () => {
-      dexTab = +el.dataset.tab; $('dex-msg').textContent = ''; renderDex(); $('dex-list').scrollTop = 0;
+      dexTab = +el.dataset.tab; $('dex-msg').textContent = ''; renderDex(); focusNewDex();
     }));
     $('dex-list').querySelectorAll('.card').forEach(el => el.addEventListener('pointerup', () => {
       const id = el.dataset.dex, e = Dex.ENTRIES.find(x => x.id === id);
@@ -3076,7 +3076,14 @@
     $('dex-msg').textContent = ''; grantDexSkins();
     const tabs = dexTabs(), waiting = tabs.findIndex(t => dexWaiting(t, Store.wallet) > 0);
     if (waiting >= 0) dexTab = waiting;
-    renderDex(); show('dex'); $('dex-list').scrollTop = 0;
+    renderDex(); show('dex'); focusNewDex();
+  }
+  // The book scrolls straight to the first card with a reward waiting (tester: "도감에 새로운 아이템으로 포커스가 바로 안 돼서
+  // 불편"), centered in the list; a tab with nothing new opens at the top as before.
+  function focusNewDex() {
+    const list = $('dex-list'); list.scrollTop = 0;
+    const card = list.querySelector('.dexpane.on .card.new');
+    if (card) { const c = card.getBoundingClientRect(), l = list.getBoundingClientRect(); list.scrollTop = Math.max(0, c.top - l.top - (list.clientHeight - c.height) / 2); }
   }
 
   // The title's tagline turns over by itself every few seconds while the title is up (tester: "이 문구 통째로 계속 변경"),

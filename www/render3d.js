@@ -933,6 +933,27 @@
       return mat;
     }
 
+    // Ink outline for the things to eat (2026-12-14, testers: the clay figures looked machine-made next to the painted
+    // pictures): each part is drawn a second time from the back, pushed out along its normal by a fixed width on screen,
+    // in a dark warm ink, so every figure gets the hand-drawn line the story pictures and skins have. It shares the part's
+    // instance matrices, so it follows every walk, swallow and hide with no work of its own.
+    const inkUniform = { value: 0.0045 }; // outline half-width in clip space (about 2 px on a phone)
+    const inkMat = new T.MeshBasicMaterial({ color: 0x3b2a36, side: T.BackSide });
+    inkMat.customProgramCacheKey = () => 'ink';
+    inkMat.onBeforeCompile = sh => {
+      sh.uniforms.inkW = inkUniform;
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nuniform float inkW;')
+        .replace('#include <project_vertex>', `#include <project_vertex>
+          vec3 inkN = normal;
+          #ifdef USE_INSTANCING
+            inkN = mat3(instanceMatrix) * inkN;
+          #endif
+          vec4 inkC = projectionMatrix * vec4(normalMatrix * inkN, 0.0);
+          float inkL = dot(inkC.xy, inkC.xy);
+          if (inkL > 1e-12) gl_Position.xy += inkC.xy * inversesqrt(inkL) * inkW * gl_Position.w;`);
+    };
+
     // Player: a soft dome standing on its wobbling ground shadow, with eyes and a mouth that opens to eat.
     // The footprint stays the r-disc the game collides with; the dome only adds height.
     const BLOB_N = 40;
@@ -1269,7 +1290,8 @@
     })());
     // A caster that travels faces where it goes: the picture is mirrored when its heading and the way it was painted
     // disagree (FACING: true = painted facing left), as the shade under it is turned. The others never flip.
-    const FACING = { plane: true, whale: true, camel: true, blimp: true, cart: true, bus: false, copter: false };
+    // true: the picture faces left (-x). Set from the 2026-12-15 paintings (tester: the plane flew backwards).
+    const FACING = { plane: false, whale: false, camel: true, blimp: true, cart: true, bus: false, copter: true, penguin: false };
     const casterFlip = {}, casterOf = (icon, flip) => {
       const tex = casterBase(icon); if (!flip) return tex;
       return casterFlip[icon] || (casterFlip[icon] = (() => {
@@ -1285,19 +1307,41 @@
 
     // Edible hint rings, instanced; count is set per frame.
     const MAX_HINTS = 400;
-    const hintGeo = new T.RingGeometry(1.15, 1.4, 28); hintGeo.rotateX(-Math.PI / 2);
-    const hintMat = new T.MeshBasicMaterial({ color: 0xffb35c, transparent: true, opacity: 0.7, depthWrite: false });
+    // The rings are painted (2026-12-14, testers: the flat neon rings looked machine-made): a flat square carries a
+    // canvas brush ring drawn in three uneven strokes with a small gap, at the same radii as the old ring geometry.
+    function brushRing(inner, outer, strokes, seed) {
+      const R = outer + 0.08, N = 256, px = N / 2 / R, cv = document.createElement('canvas'); cv.width = cv.height = N;
+      const g = cv.getContext('2d'), mid = (inner + outer) / 2 * px, wide = (outer - inner) * px;
+      let s = seed; const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+      g.lineCap = 'round'; g.strokeStyle = '#ffffff';
+      for (let k = 0; k < strokes; k++) {
+        const a0 = rnd() * Math.PI * 2, span = Math.PI * 2 * (k ? 0.5 + rnd() * 0.3 : 0.87), steps = 48;
+        for (let i = 0; i < steps; i++) { // short segments: the width swells and tapers like a brush, the radius wanders a little
+          const u0 = i / steps, u1 = (i + 1) / steps, a = a0 + span * u0, b = a0 + span * u1;
+          const taper = Math.sin(Math.PI * Math.min(1, Math.max(0, (u0 + u1) / 2))) ** 0.6;
+          const r = mid + Math.sin(a * 3 + k) * wide * 0.14 + (k ? (rnd() - 0.5) * wide * 0.2 : 0);
+          g.globalAlpha = k ? 0.55 : 0.95; g.lineWidth = wide * (k ? 0.5 : 0.95) * (0.35 + 0.65 * taper);
+          g.beginPath(); g.arc(N / 2, N / 2, r, a, b); g.stroke();
+        }
+      }
+      const tex = new T.CanvasTexture(cv); tex.anisotropy = 4;
+      const geo = new T.PlaneGeometry(R * 2, R * 2); geo.rotateX(-Math.PI / 2);
+      return { geo, tex };
+    }
+    const hintBrush = brushRing(1.15, 1.4, 3, 7), calmBrush = brushRing(1.08, 1.18, 1, 11), badBrush = brushRing(0.95, 1.5, 3, 13);
+    const hintGeo = hintBrush.geo;
+    const hintMat = new T.MeshBasicMaterial({ color: 0xffa64d, map: hintBrush.tex, transparent: true, opacity: 0.85, depthWrite: false });
     const hints = new T.InstancedMesh(hintGeo, hintMat, MAX_HINTS);
     // Buildings get a calm ring: thin, faint and still. A building-sized ring that pulses reads as the building
     // blinking (TestFlight: "the buildings on map 1 flicker") once a big body may eat most of the map.
-    const calmGeo = new T.RingGeometry(1.08, 1.16, 36); calmGeo.rotateX(-Math.PI / 2);
-    const calmMat = new T.MeshBasicMaterial({ color: 0xffb35c, transparent: true, opacity: 0.32, depthWrite: false });
+    const calmGeo = calmBrush.geo;
+    const calmMat = new T.MeshBasicMaterial({ color: 0xffa64d, map: calmBrush.tex, transparent: true, opacity: 0.4, depthWrite: false });
     const calmHints = new T.InstancedMesh(calmGeo, calmMat, MAX_HINTS);
     calmHints.renderOrder = 4; calmHints.count = 0; calmHints.frustumCulled = false; scene.add(calmHints);
     hints.renderOrder = 4;
     // the same ring in violet under things that are edible but bad for you (zombies): a warning, not an invitation
-    const badMat = new T.MeshBasicMaterial({ color: 0xc766ff, transparent: true, opacity: 0.85, depthWrite: false });
-    const badGeo = new T.RingGeometry(0.95, 1.5, 28); badGeo.rotateX(-Math.PI / 2); // wider than the orange ring: a warning you cannot miss
+    const badMat = new T.MeshBasicMaterial({ color: 0xb45cf0, map: badBrush.tex, transparent: true, opacity: 0.9, depthWrite: false });
+    const badGeo = badBrush.geo; // wider than the orange ring: a warning you cannot miss
     const badHints = new T.InstancedMesh(badGeo, badMat, 64);
     badHints.renderOrder = 4;
     scene.add(hints, badHints);
@@ -1752,6 +1796,11 @@
           list.forEach((o, i) => im.setColorAt(i, tmpCol.set(part.color === 'inst' ? o.color : '#ffffff')));
           im.instanceColor.needsUpdate = true;
           group.add(im);
+          if (!part.tex && !part.glow && quality < 2) { // the ink line, except on signs, lamps and the lowest quality
+            const ink = new T.InstancedMesh(low[part.geo], inkMat, list.length);
+            ink.instanceMatrix = im.instanceMatrix; ink.frustumCulled = false; ink.renderOrder = -1; im.userData.ink = ink;
+            group.add(ink);
+          }
           w.instanced.push({ im, part, list, hidden: new Uint8Array(list.length) });
         }
       }
@@ -2423,22 +2472,21 @@
       }
       goldBeam.instanceMatrix.needsUpdate = true;
 
-      // Hints: pulse rings under things the player could eat right now.
+      // Hints: painted rings under things the player could eat right now.
       let n = 0, nb = 0, nc = 0;
-      const pulse = 0.5 + Math.sin(t * 6) * 0.5;
       for (const item of f.hints) {
         const im = item.bad ? badHints : item.steady ? calmHints : hints, k = item.bad ? nb : item.steady ? nc : n;
         if (k >= (item.bad ? 64 : MAX_HINTS)) continue;
         dummy.position.set(item.x, 1.0, item.y);
-        dummy.rotation.set(0, 0, 0);
-        dummy.scale.setScalar(item.r * (item.steady ? 1 : 1 + pulse * 0.08));
+        dummy.rotation.set(0, (item.x * 0.37 + item.y * 0.61) % (Math.PI * 2), 0); // each ring's brush gap faces its own way
+        dummy.scale.setScalar(item.r);
         dummy.updateMatrix();
         im.setMatrixAt(k, dummy.matrix);
         if (item.bad) nb++; else if (item.steady) nc++; else n++;
       }
       hints.count = n; badHints.count = nb; calmHints.count = nc;
       hints.instanceMatrix.needsUpdate = badHints.instanceMatrix.needsUpdate = calmHints.instanceMatrix.needsUpdate = true;
-      hintMat.opacity = 0.35 + pulse * 0.45; badMat.opacity = 0.6 + pulse * 0.35; // the warning ring never fades far
+      // painted rings hold still: no pulse (2026-12-14)
 
       renderer.render(scene, fp ? fpCamera : camera);
     }
