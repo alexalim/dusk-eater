@@ -18,7 +18,7 @@ test('every chapter opens and closes with short panels whose pictures exist', ()
   const www = path.join(__dirname, '..', 'www');
   for (const c of Story.CHAPTERS) {
     for (const part of [c.intro, c.outro]) {
-      assert.ok(part.length >= 2 && part.length <= 4, `${c.n}: ${part.length} panels`);
+      assert.ok(part.length >= 4 && part.length <= 6, `${c.n}: ${part.length} panels`); // 2026-12-15: chapters filled out (who, why, the guardian, what changed)
       for (const p of part) {
         const [k, v] = p.pic.split(':');
         const file = k === 'ghost' ? `img/art/ghost-${v}.webp` : k === 'map' ? `img/map/${v}.png` : `img/dex/${v}.png`;
