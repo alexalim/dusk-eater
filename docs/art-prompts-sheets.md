@@ -8,189 +8,189 @@
 
 손전등·등불을 비추며 돌아다니는 캐릭터입니다. 빛줄기는 게임이 바닥에 따로 그리니 **들고 있는 등만** 그려 주세요.
 
-### 경비원 (`guard`)
+### 경비원 (`guard`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a night guard in a navy uniform and cap holding a flashlight. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 거대 등불지기 (`boss-keeper`)
+### 거대 등불지기 (`boss-keeper`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a giant lamplighter in a long coat holding a big street lantern on a pole. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 네온 로봇 (`boss-robot`)
+### 네온 로봇 (`boss-robot`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a tall boxy city patrol robot with a headlight on its chest. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 정원 거인 (`boss-gardenking`)
+### 정원 거인 (`boss-gardenking`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a giant gardener in a straw hat holding a big watering can. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 도깨비 (`boss-dokkaebi`)
+### 도깨비 (`boss-dokkaebi`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a Korean dokkaebi goblin with one horn, a spiked wooden club and a small blue flame floating beside it. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 호랑이 선생님 (`boss-tiger`)
+### 호랑이 선생님 (`boss-tiger`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a tiger school teacher in a cardigan holding a flashlight. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 무서운 눈사람 (`boss-snowman`)
+### 무서운 눈사람 (`boss-snowman`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a big grumpy snowman with red eyes, a bucket hat and stick arms. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 장승 거인 (`boss-jangseung`)
+### 장승 거인 (`boss-jangseung`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a walking wooden jangseung guardian pole with a fierce carved face. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 신호등 거인 (`boss-signal`)
+### 신호등 거인 (`boss-signal`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a walking traffic light giant with little arms and legs. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 거대 마스코트 (`boss-mascot`)
+### 거대 마스코트 (`boss-mascot`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a giant fuzzy stadium team mascot holding a stage lamp. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 등대 거인 (`boss-lighthouse`)
+### 등대 거인 (`boss-lighthouse`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a small walking lighthouse with a lamp on top and little legs. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 크레인 로봇 (`boss-crane`)
+### 크레인 로봇 (`boss-crane`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a construction crane robot with a warning light on its head. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 풍선 광대 (`boss-clown`)
+### 풍선 광대 (`boss-clown`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a tall clown holding balloons and a flashlight, a big painted smile. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 거대 게 (`boss-crab`)
+### 거대 게 (`boss-crab`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a giant red crab with lamp eyes on stalks. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 사막 미라 (`boss-mummy`)
+### 사막 미라 (`boss-mummy`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a desert mummy wrapped in bandages holding a torch. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 골목대장 (`boss-captain`)
+### 골목대장 (`boss-captain`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a playground leader kid in a cap and striped shirt holding a flashlight. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 거대 북극곰 (`boss-polarking`)
+### 거대 북극곰 (`boss-polarking`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a giant polar bear with a lantern strapped on its head. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 거대 황제펭귄 (`boss-emperorking`)
+### 거대 황제펭귄 (`boss-emperorking`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a giant emperor penguin wearing a head lamp. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 대장 코끼리 (`boss-bigtusk`)
+### 대장 코끼리 (`boss-bigtusk`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a big elephant holding a lantern curled in its trunk. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 용왕님 (`boss-yongwang`)
+### 용왕님 (`boss-yongwang`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: the Dragon King of the sea, a kind old dragon in royal robes holding a round pearl. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 거대 옥토끼 (`boss-okto`)
+### 거대 옥토끼 (`boss-okto`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a giant moon rabbit holding a rice cake pestle, a small lantern hanging from one ear. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 대왕 오징어 (`boss-squid`)
+### 대왕 오징어 (`boss-squid`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a giant squid with soft pale spots. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 온천 너구리 (`boss-tanuki`)
+### 온천 너구리 (`boss-tanuki`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a raccoon dog in a yukata holding a paper lantern. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 야시장 대장 (`boss-hawker`)
+### 야시장 대장 (`boss-hawker`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a night market boss in an apron holding a big red paper lantern. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 유도 요원 (`boss-marshal`)
+### 유도 요원 (`boss-marshal`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: an airport marshal in a safety vest holding two orange light wands. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 탐사 로봇 (`boss-rover`)
+### 탐사 로봇 (`boss-rover`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a space exploration robot on wheels with a searchlight. Friendly picture-book look, a little spooky at most, simple dot eyes.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### 허수아비 (`boss-scarecrow`)
+### 허수아비 (`boss-scarecrow`) ✅
 ```
 ONE single character picture, square 1:1, transparent background (or plain flat white). One figure only, centered, whole body visible, front three-quarter view from slightly above, feet on the bottom edge. No ground, no cast shadow, no light beam, no scenery, no text.
 Subject: a walking scarecrow holding a lantern. Friendly picture-book look, a little spooky at most, simple dot eyes.
@@ -202,7 +202,7 @@ Style: hand-painted children's picture book gouache with a little colored pencil
 한 장에 물체 여러 개를 칸에 맞춰 그립니다. **순서가 중요해요**: 왼쪽 위부터 오른쪽으로, 줄이 끝나면 다음 줄로.
 칸이 비거나 넘치면 잘라 넣지 않고 다시 요청드립니다.
 
-### town — 3개 (2×2)
+### town — 3개 (2×2) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 2 by 2 grid of 3 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 1 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a small green street kiosk with a striped awning
@@ -212,7 +212,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### city — 6개 (3×2)
+### city — 6개 (3×2) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 3 by 2 grid of 6 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Fill the cells left to right, top row first, in exactly this order:
 1. an electric kick scooter
@@ -225,7 +225,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### oasis — 15개 (4×4)
+### oasis — 15개 (4×4) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 4 grid of 15 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 1 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a patio parasol
@@ -247,7 +247,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### hanok-1 — 9개 (3×3)
+### hanok-1 — 9개 (3×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 3 by 3 grid of 9 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Fill the cells left to right, top row first, in exactly this order:
 1. a villager in a plain hanbok
@@ -263,7 +263,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### hanok-2 — 9개 (3×3)
+### hanok-2 — 9개 (3×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 3 by 3 grid of 9 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Fill the cells left to right, top row first, in exactly this order:
 1. a plate of songpyeon rice cakes
@@ -279,7 +279,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### campus — 8개 (3×3)
+### campus — 8개 (3×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 3 by 3 grid of 8 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 1 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a stack of books
@@ -294,7 +294,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### snow — 11개 (4×3)
+### snow — 11개 (4×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 3 grid of 11 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 1 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a skier with poles
@@ -312,7 +312,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### arctic — 13개 (4×4)
+### arctic — 13개 (4×4) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 4 grid of 13 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 3 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. an arctic explorer in a fur-trimmed parka
@@ -332,7 +332,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### antarctic — 11개 (4×3)
+### antarctic — 11개 (4×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 3 grid of 11 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 1 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a polar researcher in an orange expedition suit
@@ -350,7 +350,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### market — 7개 (3×3)
+### market — 7개 (3×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 3 by 3 grid of 7 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 2 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a napa cabbage
@@ -364,7 +364,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### crossing — 9개 (3×3)
+### crossing — 9개 (3×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 3 by 3 grid of 9 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Fill the cells left to right, top row first, in exactly this order:
 1. a person holding an umbrella
@@ -380,7 +380,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### stadium — 10개 (4×3)
+### stadium — 10개 (4×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 3 grid of 10 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 2 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a cheering sports fan with a scarf
@@ -397,7 +397,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### harbor — 8개 (3×3)
+### harbor — 8개 (3×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 3 by 3 grid of 8 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 1 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a shipping container
@@ -412,7 +412,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### construction — 10개 (4×3)
+### construction — 10개 (4×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 3 grid of 10 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 2 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. an orange traffic cone
@@ -429,7 +429,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### park — 13개 (4×4)
+### park — 13개 (4×4) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 4 grid of 13 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 3 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a bunch of colorful balloons
@@ -449,7 +449,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### beach — 12개 (4×3)
+### beach — 12개 (4×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 3 grid of 12 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Fill the cells left to right, top row first, in exactly this order:
 1. a sandcastle with a flag
@@ -468,7 +468,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### seabed — 12개 (4×3)
+### seabed — 12개 (4×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 3 grid of 12 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Fill the cells left to right, top row first, in exactly this order:
 1. a Jeju haenyeo diver in a black wetsuit with an orange float
@@ -487,7 +487,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### desert-1 — 9개 (3×3)
+### desert-1 — 9개 (3×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 3 by 3 grid of 9 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Fill the cells left to right, top row first, in exactly this order:
 1. a desert traveler in robes and a head wrap
@@ -503,7 +503,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### desert-2 — 8개 (3×3)
+### desert-2 — 8개 (3×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 3 by 3 grid of 8 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 1 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. open sacks of colorful spices
@@ -518,7 +518,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### savanna — 13개 (4×4)
+### savanna — 13개 (4×4) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 4 grid of 13 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 3 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a safari guide in khaki with binoculars
@@ -538,7 +538,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### farm — 9개 (3×3)
+### farm — 9개 (3×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 3 by 3 grid of 9 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Fill the cells left to right, top row first, in exactly this order:
 1. a sheep
@@ -554,7 +554,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### playground — 9개 (3×3)
+### playground — 9개 (3×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 3 by 3 grid of 9 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Fill the cells left to right, top row first, in exactly this order:
 1. a playground slide
@@ -570,7 +570,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### aquarium — 15개 (4×4)
+### aquarium — 15개 (4×4) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 4 grid of 15 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 1 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a penguin
@@ -592,7 +592,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### onsen — 13개 (4×4)
+### onsen — 13개 (4×4) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 4 grid of 13 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 3 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a hot spring guest with a towel on the head
@@ -612,7 +612,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### nightmarket — 10개 (4×3)
+### nightmarket — 10개 (4×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 3 grid of 10 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 2 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a red paper lantern
@@ -629,7 +629,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### airport — 10개 (4×3)
+### airport — 10개 (4×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 3 grid of 10 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 2 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. an airline pilot
@@ -646,7 +646,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### space — 10개 (4×3)
+### space — 10개 (4×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 3 grid of 10 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 2 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. an astronaut
@@ -663,7 +663,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### lunar — 11개 (4×3)
+### lunar — 11개 (4×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 3 grid of 11 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 1 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a white moon rabbit
@@ -681,7 +681,7 @@ Each object seen from the front and slightly above, whole object visible, standi
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters, numbers, labels.
 ```
 
-### xmas — 10개 (4×3)
+### xmas — 10개 (4×3) ✅
 ```
 ONE square 1:1 picture with a transparent background (or plain flat white): a 4 by 3 grid of 10 separate small illustrations, each alone in its own cell with clear empty space around it, nothing touching or overlapping, no grid lines, no frames, no labels, no numbers. Leave the last 2 cell(s) of the bottom row empty. Fill the cells left to right, top row first, in exactly this order:
 1. a carol singer with a songbook
