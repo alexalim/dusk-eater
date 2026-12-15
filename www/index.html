@@ -564,6 +564,31 @@
   .info-body h4 { margin: 12px 0 4px; font-size: 16px; }
   .info-body p { margin: 6px 0; max-width: none; font-size: 14px; color: #4a3d66; } /* dark text: the window is light */
   .btns { display: flex; flex-direction: column; gap: 10px; align-items: stretch; margin-top: 6px; }
+  .pair { display: flex; gap: 10px; margin-top: 10px; } .pair .btn { flex: 1 1 0; padding: 13px 8px; margin: 0; text-align: center; }
+  .up-body { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding-top: 14px; }
+  .up-body .obtalk { margin: 0; } .up-body p { text-align: center; } .up-body .pair { align-self: stretch; }
+  .up-body .up-wifi { font-size: 13px; color: var(--ink-muted); }
+  /* Event popup: a letter, then two cards (the levels, the reward); page 2 shows the reward large with its progress. */
+  .evwin .info-body { padding-top: 12px; }
+  .ev-letter { margin: 0 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--paper-card); box-shadow: 0 2px 0 var(--paper-line);
+    font-size: 14px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+  .ev-letter .sign { display: block; text-align: right; margin-top: 4px; color: var(--ink-muted); font-size: 13px; }
+  .ev-when { font-size: 12px; color: var(--ink-muted); margin: 0 0 8px; }
+  .evcard { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 10px; border-radius: 16px; cursor: pointer;
+    background: var(--plum-mid); color: var(--paper); box-shadow: 0 4px 0 var(--plum); }
+  .evcard:active { translate: 0 2px; box-shadow: 0 2px 0 var(--plum); }
+  .evcard .pic { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--paper); }
+  .evcard .pic img, .evcard .pic svg { width: 56px; height: 56px; object-fit: contain; }
+  .evcard b { display: block; font-size: 16px; } .evcard small { font-size: 13px; color: rgba(255,249,240,.8); }
+  .evcard .go { margin-left: auto; font-size: 20px; opacity: .8; }
+  .ev-prize { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  .ev-prize .big { width: 170px; height: 170px; display: grid; place-items: center; border-radius: 50%; background: var(--paper-dim); }
+  .ev-prize .big img, .ev-prize .big svg { width: 150px; height: 150px; object-fit: contain; }
+  .ev-prize .views { display: flex; gap: 10px; } .ev-prize .views img { width: 64px; height: 64px; object-fit: contain; border-radius: 12px; background: var(--paper-card); }
+  .ev-prize h4 { margin: 2px 0 0; font-size: 18px; }
+  .ev-bar { width: 100%; height: 14px; border-radius: 999px; background: var(--paper-dim); box-shadow: inset 0 0 0 2px var(--paper-line); overflow: hidden; }
+  .ev-bar i { display: block; height: 100%; border-radius: 999px; background: var(--peach); }
+  .event-note .chip { margin-left: 6px; padding: 1px 9px; font-size: 12px; cursor: pointer; }
   /* Level picker (Duolingo-style): a region card pinned on top, its ten levels as round nodes down a winding path with the
      character sitting by the level you are on, and the chosen level's sheet docked at the bottom. */
   #select { gap: 12px; padding-bottom: 46vh; justify-content: flex-start; } /* the docked sheet covers the bottom */
@@ -741,11 +766,15 @@
   /* Collection book: a light pop-up window with map sets as tabs along the bottom. Found friends sit on
      yellow tiles, unfound ones are grey silhouettes, and a tile whose reward waits wiggles. */
   #dex, #badges, #info, #levelinfo, #twist, #daily, #missions { word-break: keep-all; justify-content: center; background: rgba(8, 6, 24, .78); padding-left: 14px; padding-right: 14px; }
-  .dexwin { box-sizing: border-box; width: min(100%, 400px); max-height: 100%; min-height: 0; flex-shrink: 1; display: flex; flex-direction: column;
-    background: var(--paper); color: var(--ink); border: 3px solid var(--plum-mid); border-radius: 26px; overflow: hidden;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, .45); }
-  .dexhead { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 18px; color: var(--paper); font-size: 20px; font-weight: 900;
-    background: linear-gradient(135deg, var(--plum), var(--plum-mid)); }
+  /* Popup frame (2026-12-15, after a reference the user liked): a thick plum frame on a solid ledge, a stitched line
+     sewn just inside the paper, and a header band with its own stitch. Matte: no gloss, glow or shine (testers: AI-made). */
+  .dexwin { position: relative; box-sizing: border-box; width: min(100%, 400px); max-height: calc(100% - 8px); min-height: 0; flex-shrink: 1; display: flex; flex-direction: column;
+    background: var(--paper); color: var(--ink); border: 4px solid var(--plum-mid); border-radius: 26px; overflow: hidden;
+    box-shadow: 0 7px 0 var(--plum), 0 14px 36px rgba(0, 0, 0, .45); }
+  .dexwin::after { content: ''; position: absolute; inset: 5px; border: 2px dashed rgba(91, 66, 144, .3); border-radius: 19px; pointer-events: none; }
+  .dexhead { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 12px 12px 18px; color: var(--paper); font-size: 20px; font-weight: 900;
+    background: linear-gradient(135deg, var(--plum), var(--plum-mid)); border-bottom: 3px solid var(--plum); }
+  .dexhead::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; border-bottom: 2px dashed rgba(255, 249, 240, .35); pointer-events: none; }
   .dexhead .gem-count { margin-left: auto; font-size: 15px; }
   .dexhead .x { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; font-size: 22px; line-height: 1;
     background: rgba(255, 255, 255, .25); cursor: pointer; }
@@ -937,9 +966,21 @@
   </div>
 </div>
 <div id="update" class="overlay hidden">
-  <div class="obtalk"><img class="face-big" id="up-face" src="img/ui/face-excited.svg" alt=""><div class="bubble" id="up-say"></div></div>
-  <div class="obcard"><img class="ico big" src="img/ui/gift.svg" alt=""><p id="up-body"></p></div>
-  <div class="btns"><div class="btn hero" id="btn-update">업데이트</div><div class="btn ghost" id="btn-update-later">나중에</div></div>
+  <div class="dexwin upwin">
+    <div class="dexhead"><span id="up-title">새 버전</span></div>
+    <div class="info-body up-body">
+      <div class="obtalk"><img class="face-big" id="up-face" src="img/ui/face-excited.svg" alt=""><div class="bubble" id="up-say"></div></div>
+      <p id="up-body"></p>
+      <p class="up-wifi">업데이트는 Wi-Fi에서 받는 걸 권해요.</p>
+      <div class="pair"><div class="btn ghost" id="btn-update-later">나중에</div><div class="btn" id="btn-update">업데이트</div></div>
+    </div>
+  </div>
+</div>
+<div id="evintro" class="overlay hidden"><!-- an event's first visit: a letter, its levels and reward (page 1), the reward up close (page 2) -->
+  <div class="dexwin evwin">
+    <div class="dexhead"><span id="ev-title"></span><span class="x" id="btn-ev-close" aria-label="닫기" style="margin-left: auto">×</span></div>
+    <div class="info-body" id="ev-body"></div>
+  </div>
 </div>
 <div id="unlock" class="overlay hidden"><!-- a feature opens: ribbon, its icon and name, and Dusk saying what it is (unlockThen) -->
   <div class="ribbon">새로 열렸어요!</div>
@@ -3115,7 +3156,7 @@
   function show(id) {
     if (id && id !== 'pause') { Sound.music.mode('title'); Sound.music.rush(false); if (id === 'title') Sound.music.tune('town'); } // menus get the quiet arrangement
     if (id === 'title' || id === 'select') renderLocks();
-    for (const o of ['title', 'update', 'select', 'pause', 'cheer', 'end', 'no3d', 'shop', 'account', 'ranking', 'dex', 'badges', 'info', 'levelinfo', 'twist', 'cont', 'daily', 'missions', 'hearts', 'unlock']) $(o).classList.toggle('hidden', o !== id);
+    for (const o of ['title', 'update', 'select', 'pause', 'cheer', 'end', 'no3d', 'shop', 'account', 'ranking', 'dex', 'badges', 'info', 'levelinfo', 'twist', 'cont', 'daily', 'missions', 'hearts', 'unlock', 'evintro']) $(o).classList.toggle('hidden', o !== id);
     $('hud').classList.toggle('hidden', id !== null && id !== 'pause');
     if (id !== null) $('tutorial').classList.add('hidden');
   }
@@ -3167,6 +3208,47 @@
     return i;
   }
 
+  // Event popup: the first time a season's event tab opens (once per event and season), and from its 안내 chip.
+  const EV_SCENE = {
+    xmas: '눈 내린 크리스마스 마을에 배달할 카드가 잔뜩 쌓였어요.', newyear: '마을마다 새해 인사 편지가 주인을 기다리고 있어요.',
+    valentine: '두근두근 초콜릿 편지를 몰래 전해 줄 친구가 필요해요.', cherry: '벚꽃 길에 꽃잎처럼 편지가 흩날리고 있어요.',
+    picnic: '봄소풍 가는 길에 도시락 편지를 전해 주세요.', summer: '바닷가 마을에 여름 엽서가 한가득 도착했어요.',
+    autumn: '단풍 든 산길에 손편지가 수북이 쌓였어요.', halloween: '할로윈 밤, 호박등 아래에 편지가 숨어 있어요.',
+  };
+  // An event that runs over New Year (Dec → Jan) belongs to the year it started in.
+  const evSeason = ev => { const d = today(), md = (d.getMonth() + 1) * 100 + d.getDate(); return d.getFullYear() - (ev.from[0] > ev.to[0] && md <= ev.to[0] * 100 + ev.to[1] ? 1 : 0); };
+  const evKey = ev => `dusk-evintro-${ev.id}-${evSeason(ev)}`;
+  const evSeen = ev => { try { return !!localStorage.getItem(evKey(ev)); } catch (e) { return true; } };
+  let evOpen = null;
+  function openEvIntro(ev, pageNo = 1) {
+    evOpen = ev; try { localStorage.setItem(evKey(ev), '1'); } catch (e) { /* no storage: shown again, harmless */ }
+    const skin = Shop.SKINS.find(k => k.id === ev.reward.skin), owned = Store.wallet.owned.includes(skin.id);
+    const got = eventStars(ev), need = ev.reward.stars, total = EVENT_LEVELS[ev.id].length * 3, short = ev.title.replace(' 이벤트', '');
+    $('ev-title').textContent = pageNo === 1 ? ev.title : '보상 미리보기';
+    if (pageNo === 1) {
+      $('ev-body').innerHTML = `<div class="ev-letter">더스크에게.<br>${EV_SCENE[ev.id] || ''} ${short} 레벨 ${ev.count}개에서 별을 ${need}개 모아 주면, 고마운 마음을 담아 <b>${skin.name}</b> 옷을 보내 줄게요.<span class="sign">그림자 친구가</span></div>
+        <p class="ev-when">${ev.to[0]}월 ${ev.to[1]}일까지 열려요</p>
+        <div class="evcard" id="ev-levels"><span class="pic">${mapIco(ev.theme)}</span><span><b>${short} 레벨</b><small>레벨 ${ev.count}개 · 별 ${got}/${total}</small></span><span class="go">›</span></div>
+        <div class="evcard" id="ev-prize"><span class="pic">${skinArt(skin)}</span><span><b>보상: ${skin.name}</b><small>${owned ? '받았어요!' : `별 ${need}개를 모으면 받아요`}</small></span><span class="go">›</span></div>
+        <div class="pair"><div class="btn" id="btn-ev-next">다음</div></div>`;
+      $('ev-levels').addEventListener('pointerup', closeEvIntro);
+      $('ev-prize').addEventListener('pointerup', () => openEvIntro(ev, 2));
+      $('btn-ev-next').addEventListener('pointerup', () => openEvIntro(ev, 2));
+    } else {
+      const turn = skin.art && (window.DuskSkinTurn || {})[skin.art];
+      const views = turn ? `<div class="views">${['side', 'back'].filter(v => turn[v]).map(v => `<img src="${turn[v]}" alt="">`).join('')}</div>` : '';
+      $('ev-body').innerHTML = `<div class="ev-prize"><div class="big">${skinArt(skin)}</div>${views}<h4>${skin.name}</h4>
+        <p>${owned ? '이미 받았어요. 상점에서 입어 볼 수 있어요.' : `${short} 레벨에서 별을 ${need}개 모으면 받아요.`}</p>
+        <div class="ev-bar"><i style="width:${Math.min(100, got / need * 100)}%"></i></div><small>별 ${Math.min(got, need)}/${need}</small></div>
+        <div class="pair"><div class="btn ghost" id="btn-ev-prev">« 이전</div><div class="btn" id="btn-ev-go">참여하기</div></div>`;
+      $('btn-ev-prev').addEventListener('pointerup', () => openEvIntro(ev, 1));
+      $('btn-ev-go').addEventListener('pointerup', closeEvIntro);
+    }
+    state = 'evintro'; show('evintro');
+  }
+  function closeEvIntro() { evOpen = null; show('select'); openSelect(); }
+  $('btn-ev-close').addEventListener('pointerup', closeEvIntro);
+
   function openSelect(scrollTo = false) {
     state = 'menu'; $('snow').classList.add('hidden'); fallShow(false); // the snowfall is part of the world, not of the menus
     const live = featureOpen('events') ? liveEvents() : [];
@@ -3176,7 +3258,7 @@
       live.map(e => `<span class="chip${ev === e ? ' on' : ''}" data-l="${e.id}">${mapIco(e.theme)} ${e.title.replace(' 이벤트', '')}</span>`).join('') + '</div>' : '';
     const reward = ev && Shop.SKINS.find(k => k.id === ev.reward.skin);
     const progress = ev ? `<div class="event-note">${ev.title}${testBuild && !activeEvents(today()).includes(ev) ? ' (테스트 미리보기)' : ''} · 별 ${eventStars(ev)}/${list.length * 3} — ` +
-      (Store.wallet.owned.includes(reward.id) ? `${reward.name} 획득!` : `별 ${ev.reward.stars}개를 모으면 ${reward.name}`) + '</div>' : '';
+      (Store.wallet.owned.includes(reward.id) ? `${reward.name} 획득!` : `별 ${ev.reward.stars}개를 모으면 ${reward.name}`) + '<span class="chip" id="btn-ev-info">안내</span></div>' : '';
     const size = pageSize(), from = page * size, pages = Math.ceil(list.length / size);
     // The path: node k sits at row k, swung left and right of the middle (PATH_X, percent of the half width).
     const here = lastUnlocked(), onPage = here >= from && here < from + size;
@@ -3218,7 +3300,12 @@
     $('map').querySelectorAll('.tabs .chip').forEach(el => el.addEventListener('pointerup', () => {
       if (el.dataset.l === listKey) return;
       useList(el.dataset.l); chosen.clear(); openSelectAt(lastUnlocked());
+      const opened = EVENTS.find(e => e.id === el.dataset.l);
+      const T = window.__DUSK_TEST__; // the browser checks tap straight on through an event tab; one that wants the popup sets T.evintro
+      if (opened && !evSeen(opened) && (!T || T.evintro)) openEvIntro(opened); // an event's first visit this season: its letter and reward
     }));
+    const evInfo = $('btn-ev-info');
+    if (evInfo && ev) evInfo.addEventListener('pointerup', () => openEvIntro(ev));
     const regionEl = $('map').querySelector('.pager .region');
     if (regionEl) regionEl.addEventListener('pointerup', () => openPlace(region, from, size, got));
     $('map').querySelectorAll('.pager .chip').forEach(el => el.addEventListener('pointerup', () => {
@@ -3947,7 +4034,8 @@
     $('up-body').textContent = force
       ? `지금 버전(빌드 ${appBuild})은 더 쓸 수 없어요. ${store}에서 빌드 ${u.latest}로 업데이트하면 바로 이어서 할 수 있어요.`
       : `새 빌드가 올라왔어요: ${appBuild} → ${u.latest}. ${store}에서 업데이트하면 새로 바뀐 것들을 볼 수 있어요.`;
-    $('btn-update').textContent = `${store}에서 업데이트`;
+    $('up-title').textContent = force ? '업데이트가 필요해요' : '새 버전이 나왔어요';
+    $('btn-update').textContent = '업데이트';
     $('btn-update').classList.toggle('hidden', !u.url);
     $('btn-update-later').classList.toggle('hidden', force);
     state = 'update'; show('update');
