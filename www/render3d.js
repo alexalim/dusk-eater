@@ -940,11 +940,12 @@
     const PART_HALF = { box: 0.5, rbox: 0.5, cyl: 0.5, disc: 0.5, cone: 0.5, sphere: 1, blob: 1, capsule: 2 };
     const objGeo = new T.PlaneGeometry(1, 1); objGeo.translate(0, 0.5, 0);
     const objParts = {}, objMats = {}, objTint = new T.Color(1, 1, 1);
-    const OBJ_GROW = 1.35, OBJ_GROW_BY = { tree: 0.85, stall: 1.0 }; // a painted figure stands a little taller than its parts did, so a person reads at a glance; a tree's painting is all crown, so it keeps nearer its old size
+    const OBJ_GROW = 1.35, OBJ_GROW_BY = { tree: 0.85, stall: 1.0 }, OBJ_TREES = /tree|pine|palm|acacia|baobab|gyesu|ginkgo|persimmon|topiary|kelp|coral|cactus/; // a painted figure stands a little taller than its parts did, so a person reads at a glance; a tree's painting is all crown, so it keeps nearer its old size
     function objPart(type) {
       if (objParts[type] || !OBJ_ART[type] || !PARTS[type]) return objParts[type];
       let top = 0; for (const p of PARTS[type]) top = Math.max(top, p.y + p.s[1] * (PART_HALF[p.geo] || 0.5));
-      top *= OBJ_GROW_BY[type] || OBJ_GROW; return (objParts[type] = { geo: 'sprite', s: [top, top, top], y: 0, color: '#ffffff', sprite: true });
+      top *= OBJ_GROW_BY[type] || (OBJ_TREES.test(type) ? 0.85 : /^big/.test(type) ? 1 : OBJ_GROW); // trees are all crown, and the big kinds were already built large
+      return (objParts[type] = { geo: 'sprite', s: [top, top, top], y: 0, color: '#ffffff', sprite: true });
     }
     function objMat(type) {
       if (objMats[type]) return objMats[type];
@@ -959,14 +960,14 @@
         sh.uniforms.objFill = fill;
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', '#include <common>\nuniform float objFill;')
-          .replace('#include <project_vertex>', `vec3 objC = vec3(0.0); float objS = 1.0;
+          .replace('#include <project_vertex>', `vec3 objC = vec3(0.0); vec2 objS = vec2(1.0);
             #ifdef USE_INSTANCING
-              objC = instanceMatrix[3].xyz; objS = length(instanceMatrix[1].xyz);
+              objC = instanceMatrix[3].xyz; objS = vec2(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz));
             #else
-              objS = length(modelMatrix[1].xyz); // a single figure (a guard, a boss): its own mesh's height
+              objS = vec2(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz)); // a single figure (a guard, a boss): its own mesh
             #endif
             vec4 mvPosition = modelViewMatrix * vec4(objC, 1.0);
-            mvPosition.xy += position.xy * objS / objFill;
+            mvPosition.xy += position.xy * objS / objFill; // x: width, y: height (a squash or a stretch)
             gl_Position = projectionMatrix * mvPosition;`);
       };
       return (objMats[type] = mat);
@@ -1367,9 +1368,28 @@
       const geo = new T.PlaneGeometry(R * 2, R * 2); geo.rotateX(-Math.PI / 2);
       return { geo, tex };
     }
-    const hintBrush = brushRing(1.15, 1.4, 3, 7), calmBrush = brushRing(1.08, 1.18, 1, 11), badBrush = brushRing(0.95, 1.5, 3, 13);
+    // A watercolor wash (2026-12-15, "바닥 동그라미 테두리 개선"): a pale tinted puddle under the thing, its edge a little
+    // darker and uneven where the paint pooled, and a thin wobbly pencil line round it. Overlapping washes blend
+    // instead of piling up thick strokes.
+    function washRing(outer, seed) {
+      const R = outer + 0.1, N = 256, px = N / 2 / R, cv = document.createElement('canvas'); cv.width = cv.height = N;
+      const g = cv.getContext('2d'), c = N / 2, rr = outer * px;
+      let s = seed; const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+      const edge = a => rr * (1 + Math.sin(a * 3 + seed) * 0.03 + Math.sin(a * 7 + seed * 2) * 0.015);
+      const path = (k, d) => { g.beginPath(); for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2, r = edge(a) * k + d; const x = c + Math.cos(a) * r, y = c + Math.sin(a) * r; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); };
+      g.fillStyle = '#ffffff';
+      for (let k = 0; k < 2; k++) { g.globalAlpha = 0.07; path(1 - k * 0.08, (rnd() - 0.5) * 2); g.fill(); } // a faint wash, a little denser toward the middle
+      const grd = g.createRadialGradient(c, c, rr * 0.72, c, c, rr); grd.addColorStop(0, 'rgba(255,255,255,0)'); grd.addColorStop(1, 'rgba(255,255,255,0.28)');
+      g.globalAlpha = 1; g.fillStyle = grd; path(1, 0); g.fill(); // the paint pools at the rim
+      g.strokeStyle = '#ffffff'; g.lineCap = 'round';
+      for (let k = 0; k < 2; k++) { g.globalAlpha = k ? 0.45 : 0.85; g.lineWidth = px * (k ? 0.035 : 0.05); path(1, (rnd() - 0.5) * 2.5); g.stroke(); } // a pencil line, gone over twice
+      const tex = new T.CanvasTexture(cv); tex.anisotropy = 4;
+      const geo = new T.PlaneGeometry(R * 2, R * 2); geo.rotateX(-Math.PI / 2);
+      return { geo, tex };
+    }
+    const hintBrush = washRing(1.3, 7), calmBrush = brushRing(1.08, 1.18, 1, 11), badBrush = washRing(1.35, 13);
     const hintGeo = hintBrush.geo;
-    const hintMat = new T.MeshBasicMaterial({ color: 0xffa64d, map: hintBrush.tex, transparent: true, opacity: 0.85, depthWrite: false });
+    const hintMat = new T.MeshBasicMaterial({ color: 0xffc47a, map: hintBrush.tex, transparent: true, opacity: 0.9, depthWrite: false });
     const hints = new T.InstancedMesh(hintGeo, hintMat, MAX_HINTS);
     // Buildings get a calm ring: thin, faint and still. A building-sized ring that pulses reads as the building
     // blinking (TestFlight: "the buildings on map 1 flicker") once a big body may eat most of the map.
@@ -2247,13 +2267,22 @@
             im.setColorAt(i, tmpCol.set(o.glow ? (part.color === 'inst' ? '#ffd23f' : '#ffe27a') : (part.color === 'inst' ? o.color : '#ffffff')));
             recolor = true;
           }
-          if ((o.state === 0 && !o.dirty && !o.glow && !o.glowShown && !part.spin) || (o.state === 2 && hidden[i])) continue; // ride parts turn every frame
+          if ((o.state === 0 && !o.dirty && !o.glow && !o.glowShown && !part.spin && !(part.sprite && o.walked)) || (o.state === 2 && hidden[i])) continue; // ride parts turn every frame; painted walkers squash as they hop
           if (o.state === 2) hidden[i] = 1;
           let x = o.x, y = o.y, s = 1, lift = 0;
           if (o.state === 1) { const p = f.swallowPos(o); x = p.x; y = p.y; s = p.s; lift = p.lift; }
           if (o.state === 2) s = 0;
           if (o.glow) { s *= 1.2; lift += o.r * (0.6 + Math.sin(t * 6 + o.x) * 0.4); }
-          if (o.state === 0 && o.r <= 12 && (o.vx || o.vy)) lift += Math.abs(Math.sin(t * 11 + o.x * 0.1)) * o.r * 0.16; // small walkers hop along
+          let sx = 1, sy = 1; // a painting's width and height: squash and stretch (2026-12-15, "움직임 살려")
+          if (o.vx || o.vy) o.walked = true;
+          if (o.state === 0 && o.r <= 12 && (o.vx || o.vy)) {
+            const h = Math.abs(Math.sin(t * 11 + o.x * 0.1)); lift += h * o.r * 0.16; // small walkers hop along
+            if (part.sprite) { const g = (1 - h) ** 6; sy = 1 - g * 0.14 + h * 0.05; sx = 1 + g * 0.1 - h * 0.03; } // squash on landing, stretch in the air
+          } else if (o.state === 0 && part.sprite && o.walked) { // standing still: now and then a little hop on the spot
+            const c = (t * 0.21 + (o.x * 0.013 + o.y * 0.007) % 1 + 1) % 1;
+            if (c < 0.1) { const u = c / 0.1, up = Math.sin(u * Math.PI); lift += up * o.r * 0.22; const sq = Math.sin(u * Math.PI * 2); sy = 1 - Math.max(0, -sq) * 0.1 + up * 0.06; sx = 1 + Math.max(0, -sq) * 0.08 - up * 0.03; }
+          }
+          if (o.state === 1 && part.sprite) { const k = 1 - s; sy = 1 + k * 0.6; sx = 1 - k * 0.45; } // pulled thin and tall into the mouth
           if (o.type === 'dolphin' && o.state === 0) lift += Math.max(0, Math.sin(t * 1.3 + o.x * 0.05)) ** 4 * o.r * 1.2; // a leap now and then
           const r = o.r * s;
           let py = part.y, po = part.o;
@@ -2265,7 +2294,7 @@
           dummy.rotation.set(0, -o.rot, 0);
           if (po) { dummy.translateX(po[0] * r); dummy.translateZ(po[1] * r); }
           if (part.rot) { dummy.rotateY(part.rot[0]); dummy.rotateZ(part.rot[1]); }
-          dummy.scale.set(part.s[0] * r || 1e-6, part.s[1] * r || 1e-6, part.s[2] * r || 1e-6);
+          dummy.scale.set(part.s[0] * r * sx || 1e-6, part.s[1] * r * sy || 1e-6, part.s[2] * r || 1e-6);
           dummy.updateMatrix();
           im.setMatrixAt(i, dummy.matrix);
           changed = true;
@@ -2282,6 +2311,12 @@
         g.mesh.position.set(x, lift, y);
         g.mesh.rotation.y = -g.dir;
         g.mesh.scale.setScalar(s * (g.k || 1));
+        const pic = g.mesh.children[0];
+        if (pic && pic.geometry === objGeo) { // a painted guard or boss: stomps along, and is pulled thin into the mouth
+          const h = g.state === 1 ? 0 : Math.abs(Math.sin(t * 5 + g.x * 0.02)), land = (1 - h) ** 6, k = 1 - s;
+          pic.position.y = h * 1.6;
+          pic.scale.set(1 + land * 0.08 - k * 0.45, 26 * OBJ_GROW * (1 - land * 0.08 + h * 0.03 + k * 0.6), 1);
+        }
       }
       for (const { src, mesh } of world.beamMeshes) {
         const alive = (src.state === undefined || src.state === 0) && !(f.dark && f.dark.includes(src)); // a doused lamp shows no beam
@@ -2352,7 +2387,8 @@
       }
       carT = t;
       body.position.set(player.x, R * (BODY_Y + bodyLift), player.y);
-      body.scale.set(R * (1 + bulge * 0.12), R * BODY_SY * breathe * (1 - bulge * 0.06), R * (1 + bulge * 0.12));
+      const bounce = bulge > 0 ? Math.min(1, bulge) * Math.cos((1 - Math.min(1, bulge)) * 9) : 0; // a bite: squash wide, spring tall, settle
+      body.scale.set(R * (1 + bounce * 0.16), R * BODY_SY * breathe * (1 - bounce * 0.12), R * (1 + bounce * 0.16));
       if (player.slow) { const w = Math.sin(t * 14); body.scale.x *= 1 + w * 0.08; body.scale.z *= 1 - w * 0.08; body.scale.y *= 1 + Math.sin(t * 14 + 1) * 0.06; } // poisoned: a wobbling jelly
       body.rotation.set(0, -L, Math.sin(t * 1.7) * 0.035); // a slow idle sway, like humming to itself
       const grown = Math.min(1, Math.max(0, (player.r / (player.r0 || player.r) - 1) / 4));
