@@ -52,7 +52,7 @@ Subject: a kind Korean grandmother with grey permed hair, a flowered vest and a 
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O6. `kid` — 아이
+### O6. ✅ 완료 — `kid` — 아이
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -60,7 +60,7 @@ Subject: a small child in a yellow raincoat-style jacket and red boots. A small 
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O7. `worker` — 일꾼
+### O7. ✅ 완료 — `worker` — 일꾼
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
@@ -108,7 +108,7 @@ Subject: a green round metal street trash bin with a lid.
 Style: hand-painted children's picture book gouache with a little colored pencil, soft paper grain, matte flat colors, slightly uneven hand-drawn outline, bold simple shapes that read when shrunk to the size of a fingertip. Avoid: 3D render, glossy or plastic look, glowing edges, rim light, sparkles, gold trim or stars added as decoration, lavender-and-gold color scheme, text, letters.
 ```
 
-### O13. `bench` — 벤치
+### O13. ✅ 완료 — `bench` — 벤치
 
 ```
 ONE single picture, square 1:1, transparent background (or plain flat white). One subject only, centered, whole body visible, seen from the front and slightly above (three-quarter view), feet or base on the bottom edge. No ground, no cast shadow, no scenery, no text.
