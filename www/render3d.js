@@ -1003,11 +1003,11 @@
     const blobMat = new T.MeshBasicMaterial({ color: 0x0b0620, transparent: true, opacity: 0.55, depthWrite: false });
     const blob = new T.Mesh(blobGeo, blobMat);
     blob.renderOrder = 5;
-    const ringGeo = new T.RingGeometry(1.0, 1.12, BLOB_N); ringGeo.rotateX(-Math.PI / 2);
+    const footWash = washRing(1.12, 5), ringGeo = footWash.geo; // Dusk's own ring: the same painted wash as the hint rings
     // Rim: the skin's color in the dark so the blob stays visible at night, always red while lit.
     const LIT_RIM = 0xff6b6b;
     let rimColor = 0xb78cff, bodyColor = col(0xfff7f8), glowColor = col(0xb78cff);
-    const rimMat = new T.MeshBasicMaterial({ color: rimColor, transparent: true, opacity: 0.85, depthWrite: false });
+    const rimMat = new T.MeshBasicMaterial({ color: rimColor, map: footWash.tex, transparent: true, opacity: 0.85, depthWrite: false });
     const litRing = new T.Mesh(ringGeo, rimMat);
     litRing.renderOrder = 6;
     // Body: a round bean (sphere squashed to BODY_SY, centered BODY_Y·r up, its bottom under the ground)
@@ -2506,8 +2506,12 @@
         const flip = c.icon in FACING && (Math.cos(c.h || 0) < 0) !== FACING[c.icon]; // turned to face where it goes
         if (sp.userData.icon !== c.icon || sp.userData.flip !== flip) { sp.userData.icon = c.icon; sp.userData.flip = flip; sp.material.map = casterOf(c.icon, flip); sp.material.needsUpdate = true; }
         const size = c.r * (!c.sky ? 1.25 : c.r > 120 ? 0.85 : 1.4); // the blimp's patch is huge: the blimp itself stays a sane size
-        sp.center.set(0.5, c.sky ? 0.5 : 0.08);
-        sp.position.set(c.x, c.sky ? 75 + Math.sin(t * 1.3 + i) * 6 : 1.5, c.y); sp.scale.set(size, size, 1);
+        // A flier is drawn right over its own shadow (tester, build 184: a plane drawn 75 up showed on screen well above its
+        // shadow, so when it crossed Dusk, Dusk was still in sun and its red ring looked like the plane's): it stands on
+        // the patch, lifted a little on screen and bobbing, and is drawn over everything as things in the sky are.
+        sp.center.set(0.5, c.sky ? -0.12 + Math.sin(t * 1.3 + i) * 0.05 : 0.08);
+        sp.position.set(c.x, c.sky ? 2 : 1.5, c.y); sp.scale.set(size, size, 1);
+        if (sp.material.depthTest !== !c.sky) { sp.material.depthTest = !c.sky; sp.material.depthWrite = !c.sky; sp.renderOrder = c.sky ? 6 : 0; sp.material.needsUpdate = true; } // over the town, under Dusk (7)
         sp.material.opacity = c.icon === 'cloud' ? 0.55 : 1; // a drifting cloud lets the ground under it show through
       });
       goldRings.count = Math.min(MAX_GOLD, golden.length);
