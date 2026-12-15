@@ -962,6 +962,8 @@
           .replace('#include <project_vertex>', `vec3 objC = vec3(0.0); float objS = 1.0;
             #ifdef USE_INSTANCING
               objC = instanceMatrix[3].xyz; objS = length(instanceMatrix[1].xyz);
+            #else
+              objS = length(modelMatrix[1].xyz); // a single figure (a guard, a boss): its own mesh's height
             #endif
             vec4 mvPosition = modelViewMatrix * vec4(objC, 1.0);
             mvPosition.xy += position.xy * objS / objFill;
@@ -1202,7 +1204,7 @@
       const there = ([x]) => x >= 0; // a covered eye (the pirate's patch) is written as -1 and left alone
       if (c3 > 0) for (const [x, y] of [[lx, ly, -7], [rx, ry, 6]].filter(there).map(([x, y, dx]) => [x + dx, y + 12])) soft(x, y, 8.5, '#ff6f96', 0.55 * c3);
       if (happy) for (const [x, y] of [[lx, ly], [rx, ry]].filter(there)) {
-        soft(x, y, 10, hexOf(skin), 1);
+        soft(x, y, 14, hexOf(skin), 1); // wide enough for the repainted, bigger eyes (tester, build 181: a ring of the open eye was left round the closed one and read as bags under the eyes)
         g.strokeStyle = '#2a1640'; g.lineWidth = 2.4 * u; g.lineCap = 'round';
         g.beginPath(); g.moveTo((x - 5.5) * u, (y + 2.5) * u); g.quadraticCurveTo(x * u, (y - 5.5) * u, (x + 5.5) * u, (y + 2.5) * u); g.stroke();
       }
@@ -2026,7 +2028,12 @@
       for (const g of w.guards) {
         g.k = g.boss ? g.r / 9 : 1;
         let gg;
-        if (g.boss) gg = bossMesh(g.kind, g.color);
+        const art = g.boss ? 'boss-' + g.kind : 'guard';
+        if (OBJ_ART[art]) { // a painting stands in for the figure (tools/objects/pack.py), as tall as a guard (26) before the boss scale
+          gg = new T.Group();
+          const pic = new T.Mesh(objGeo, objMat(art)); pic.scale.set(1, 26 * OBJ_GROW, 1); pic.frustumCulled = false;
+          gg.add(pic);
+        } else if (g.boss) gg = bossMesh(g.kind, g.color);
         else {
           gg = new T.Group();
           const body = new T.Mesh(unit.cyl, guardMat); body.scale.set(5, 18, 5); body.position.y = 9;
