@@ -1,0 +1,41 @@
+# Sends a build to the external testers with the notes in tools/testflight/notes.txt. The TestFlight workflow calls it
+# after every upload; run it by hand to send (or retry) a build that is already on App Store Connect.
+# Uses the ASC_* repository secrets listed in testflight.yml.
+name: TestFlight send
+
+on:
+  workflow_call:
+    inputs:
+      build:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Build number to send
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Send to the external testers
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APP_ID: '6828737098'
+          GROUP: 도와주렴
+          BUILD: ${{ inputs.build }}
+        run: node tools/testflight/send.js

@@ -15,6 +15,11 @@ name: TestFlight
 
 on:
   workflow_dispatch:
+    inputs:
+      send:
+        description: Send to the external testers once Apple has processed it
+        type: boolean
+        default: true
 
 concurrency:
   group: testflight
@@ -166,3 +171,14 @@ jobs:
         run: |
           security delete-keychain "$KEYCHAIN" 2>/dev/null || true
           rm -f "$RUNNER_TEMP/dist.p12" "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/app.mobileprovision"
+
+  # A job of its own on Linux: waiting for Apple needs no Mac, and a failed send can be re-run without a new build.
+  send:
+    needs: upload
+    if: inputs.send
+    permissions:
+      contents: read
+    uses: ./.github/workflows/testflight-send.yml
+    with:
+      build: ${{ github.run_number }}
+    secrets: inherit
