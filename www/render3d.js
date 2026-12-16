@@ -938,7 +938,16 @@
     // its 3D parts, as tall as the parts were, standing where the object stands. Kinds without a painting keep their parts.
     const OBJ_ART = root.DuskObjArt || {};
     const PART_HALF = { box: 0.5, rbox: 0.5, cyl: 0.5, disc: 0.5, cone: 0.5, sphere: 1, blob: 1, capsule: 2 };
+    const EAT_RATIO = root.DuskCore.EAT_RATIO;
     const objGeo = new T.PlaneGeometry(1, 1); objGeo.translate(0, 0.5, 0);
+    // Who is alive: they hop, pause and take fright. Named here because nobody in town ever walks (a check on speed, as
+    // build 184 had it, never found anyone).
+    const LIVING = new Set(('person commuter officer student grandma kid worker visitor sunbather zombie busker gardener bubbleman hanbok yangban meosum anak yeotjang professor graduate '
+      + 'skier parka researcher umbrella courier jogger fan mascot cheerleader referee sailor magician surfer haenyeo traveler ranger aquakeeper yukata pilot passenger attendant backpacker '
+      + 'astronaut alien spacebot caroler elf cat chicken pigeon magpie fox husky arcticfox snowowl harpseal walrus polarbear emperor penguinchick skua leopardseal dog gull crab octopus '
+      + 'pufferfish anglerfish fish jelly shark camel scorpion fennec falcon zebra giraffe elephant lion meerkat wildebeest ostrich sheep cow pig duck penguin jellyfish turtle seal clownfish '
+      + 'seahorse beluga stingray otter diver monkey capybara raccoon moonrabbit reindeer').split(' '));
+    const OBJ_SWAY = /tree|pine|palm|acacia|baobab|gyesu|ginkgo|persimmon|topiary|kelp|planter|lantern|balloon|paperkite|spaceflag/, objT = { value: 0 }; // what the wind moves, and its clock
     const objParts = {}, objMats = {}, objTint = new T.Color(1, 1, 1);
     const OBJ_FULL = 248 / 256; // how much of its square a painting's longer side fills (tools/objects/pack.py)
     const OBJ_GROW = 1.35, OBJ_GROW_BY = { tree: 0.85, stall: 1.0 }, OBJ_TREES = /tree|pine|palm|acacia|baobab|gyesu|ginkgo|persimmon|topiary|kelp|coral|cactus/; // a painted figure stands a little taller than its parts did, so a person reads at a glance; a tree's painting is all crown, so it keeps nearer its old size
@@ -962,13 +971,13 @@
       const tex = new T.CanvasTexture(c), img = new Image();
       img.onload = () => { c.getContext('2d').drawImage(img, 0, 0, 256, 256); tex.needsUpdate = true; };
       img.src = `img/obj/${type}.png`;
-      const fill = { value: OBJ_ART[type] || 1 };
+      const fill = { value: OBJ_ART[type] || 1 }, sway = { value: OBJ_SWAY.test(type) && !/cart|stall/.test(type) ? (/kelp/.test(type) ? 0.2 : 0.1) : 0 };
       const mat = new T.MeshBasicMaterial({ map: tex, alphaTest: 0.5, color: objTint }); // its own colors, dimmed with the light (objTint)
       mat.customProgramCacheKey = () => 'objsprite';
       mat.onBeforeCompile = sh => {
-        sh.uniforms.objFill = fill;
+        sh.uniforms.objFill = fill; sh.uniforms.objSway = sway; sh.uniforms.objT = objT;
         sh.vertexShader = sh.vertexShader
-          .replace('#include <common>', '#include <common>\nuniform float objFill;')
+          .replace('#include <common>', '#include <common>\nuniform float objFill, objSway, objT;')
           .replace('#include <project_vertex>', `vec3 objC = vec3(0.0); vec2 objS = vec2(1.0);
             #ifdef USE_INSTANCING
               objC = instanceMatrix[3].xyz; objS = vec2(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz));
@@ -977,6 +986,12 @@
             #endif
             vec4 mvPosition = modelViewMatrix * vec4(objC, 1.0);
             mvPosition.xy += position.xy * objS / objFill; // x: width, y: height (a squash or a stretch)
+            if (objSway > 0.0) { // wind (2026-12-16): a gust crosses the map now and then, and leaves flutter in it; the foot stays put
+              float at = objC.x * 0.011 + objC.z * 0.007, own = fract(sin(dot(objC.xz, vec2(12.99, 78.23))) * 437.5) * 6.28;
+              float gust = smoothstep(-0.2, 1.0, sin(objT * 0.43 - at) * sin(objT * 0.27 - at * 0.6 + 1.7));
+              float lean = gust * (0.75 + 0.25 * sin(objT * 2.3 + own)) + 0.22 * sin(objT * 0.9 + own) * sin(objT * 0.37 + own * 1.9);
+              mvPosition.x += position.y * objS.y / objFill * objSway * lean;
+            }
             gl_Position = projectionMatrix * mvPosition;`);
       };
       return (objMats[type] = mat);
@@ -2268,6 +2283,7 @@
 
       // Instanced objects: rewrite matrices only for objects that changed this frame. A golden friend (o.glow)
       // is painted gold, a little bigger, and bobs, so it is redrawn every frame while it shines.
+      objT.value = t;
       for (const { im, part, list, hidden } of world.instanced) {
         let changed = false, recolor = false;
         for (let i = 0; i < list.length; i++) {
@@ -2276,20 +2292,32 @@
             im.setColorAt(i, tmpCol.set(o.glow ? (part.color === 'inst' ? '#ffd23f' : '#ffe27a') : (part.color === 'inst' ? o.color : '#ffffff')));
             recolor = true;
           }
-          if ((o.state === 0 && !o.dirty && !o.glow && !o.glowShown && !part.spin && !(part.sprite && o.walked)) || (o.state === 2 && hidden[i])) continue; // ride parts turn every frame; painted walkers squash as they hop
+          if ((o.state === 0 && !o.dirty && !o.glow && !o.glowShown && !part.spin && !(part.sprite && LIVING.has(o.look || o.type))) || (o.state === 2 && hidden[i])) continue; // ride parts turn every frame; the living never hold quite still
           if (o.state === 2) hidden[i] = 1;
           let x = o.x, y = o.y, s = 1, lift = 0;
           if (o.state === 1) { const p = f.swallowPos(o); x = p.x; y = p.y; s = p.s; lift = p.lift; }
           if (o.state === 2) s = 0;
           if (o.glow) { s *= 1.2; lift += o.r * (0.6 + Math.sin(t * 6 + o.x) * 0.4); }
           let sx = 1, sy = 1; // a painting's width and height: squash and stretch (2026-12-15, "움직임 살려")
-          if (o.vx || o.vy) o.walked = true;
-          if (o.state === 0 && o.r <= 12 && (o.vx || o.vy)) {
-            const h = Math.abs(Math.sin(t * 11 + o.x * 0.1)); lift += h * o.r * 0.16; // small walkers hop along
-            if (part.sprite) { const g = (1 - h) ** 6; sy = 1 - g * 0.14 + h * 0.05; sx = 1 + g * 0.1 - h * 0.03; } // squash on landing, stretch in the air
-          } else if (o.state === 0 && part.sprite && o.walked) { // standing still: now and then a little hop on the spot
-            const c = (t * 0.21 + (o.x * 0.013 + o.y * 0.007) % 1 + 1) % 1;
-            if (c < 0.1) { const u = c / 0.1, up = Math.sin(u * Math.PI); lift += up * o.r * 0.22; const sq = Math.sin(u * Math.PI * 2); sy = 1 - Math.max(0, -sq) * 0.1 + up * 0.06; sx = 1 + Math.max(0, -sq) * 0.08 - up * 0.03; }
+          // Everyone keeps their own time (2026-12-16): pauses and hop heights are drawn per figure, never one beat.
+          const alive = part.sprite && o.state === 0 && LIVING.has(o.look || o.type);
+          if (alive && !o.beat) o.beat = { at: t + Math.random() * 5, len: 0.4, up: 0.2, near: 0 };
+          if (alive) { // standing about: a little hop on the spot when it feels like it, sometimes two in a row
+            const b = o.beat, u = (t - b.at) / b.len;
+            if (u >= 1 || u < -20) Object.assign(b, { at: t + (Math.random() < 0.22 ? 0.05 : 2 + Math.random() * 7), len: 0.34 + Math.random() * 0.18, up: 0.1 + Math.random() * 0.26 });
+            else if (u >= 0) { // crouch, spring up, land soft
+              const pre = u < 0.25 ? Math.sin(u / 0.25 * Math.PI) : 0, air = u > 0.2 ? Math.sin((u - 0.2) / 0.8 * Math.PI) : 0;
+              lift += air * o.r * b.up; sy = 1 - pre * 0.12 + air * 0.06; sx = 1 + pre * 0.09 - air * 0.03;
+            }
+          }
+          if (alive) { // Dusk is close and big enough to swallow it: a start, then it shrinks down and trembles
+            const b = o.beat, near = o.r < player.r * EAT_RATIO && Math.hypot(o.x - player.x, o.y - player.y) < player.r + o.r * 2.2 + 6;
+            if (near && !b.near) b.near = t; else if (!near && b.near && t - b.near > 0.6) b.near = 0;
+            if (b.near) {
+              const u = (t - b.near) / 0.28;
+              if (u < 1) { const j = Math.sin(Math.max(0, u) * Math.PI); lift += j * o.r * 0.45; sy *= 1 + j * 0.14; sx *= 1 - j * 0.08; }
+              else { sy *= 0.9; sx *= 1.05; x += Math.sin(t * 47 + o.y) * o.r * 0.035; }
+            }
           }
           if (o.state === 1 && part.sprite) { const k = 1 - s; sy = 1 + k * 0.6; sx = 1 - k * 0.45; } // pulled thin and tall into the mouth
           if (o.type === 'dolphin' && o.state === 0) lift += Math.max(0, Math.sin(t * 1.3 + o.x * 0.05)) ** 4 * o.r * 1.2; // a leap now and then
