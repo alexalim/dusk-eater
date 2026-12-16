@@ -48,9 +48,10 @@
   const body = r => r.ok || r.status === 0 ? r.arrayBuffer() : Promise.reject(new Error(r.status));
   function load(path) {
     if (path in buffers || loading[path] || !ctx || !canFetch()) return loading[path];
+    const c = ctx;
     loading[path] = root.fetch(path).then(body)
-      .then(b => new Promise((res, rej) => ctx.decodeAudioData(b, res, rej)))
-      .then(buf => { buffers[path] = buf; return buf; }, e => { buffers[path] = null; lastError = `${path.split('/').pop()}: ${e && e.message || e}`; return null; })
+      .then(b => new Promise((res, rej) => c.decodeAudioData(b, res, rej)))
+      .then(buf => { buffers[path] = buf; return buf; }, e => { if (c !== ctx) return null; /* its context was replaced: try again when asked */ buffers[path] = null; lastError = `${path.split('/').pop()}: ${e && e.message || e}`; return null; })
       .finally(() => { delete loading[path]; });
     return loading[path];
   }
@@ -72,8 +73,23 @@
   // launching), not just 'suspended': any state but running is resumed, on every kind of tap (some iOS versions do not
   // count a pointerdown), and a one-sample silent sound is played inside the tap, the reliable way to wake WebKit audio.
   // The first tap also fetches every effect and voice, so none is missed the first time.
-  let fetched = false;
+  // A payment sheet is worse: iOS can cut the sound and still call the context 'running', its clock standing still
+  // (tester, 2026-12-16: "상점에서 구매 후 갈아끼고 게임 하니까 소리가 꺼짐"). Nothing wakes that one, so the next tap swaps it
+  // for a new context: when the clock was seen standing (watch), or after any store sheet (renew), where even a moving
+  // clock is no proof of sound. The decoded effects carry over; the track starts again.
+  let fetched = false, stale = false, clock = -1, movedAt = 0, seenAt = 0;
+  function watch(now) {
+    if (ctx.state !== 'running' || ctx.currentTime !== clock || now - seenAt > 400) { clock = ctx.currentTime; movedAt = now; }
+    else if (now - movedAt > 700) stale = true;
+    seenAt = now;
+  }
+  function replace() {
+    const old = ctx; stale = false; ctx = null; track = null; clock = -1; saidAt = -9; spokeUntil = 0; lastBubble = -9; // times on the old clock
+    try { Promise.resolve(old.close()).catch(() => {}); } catch (e) { /* already closed */ }
+    init();
+  }
   const unlock = () => {
+    if (ctx && stale) replace();
     if (!init()) return;
     if (ctx.state !== 'running') {
       ctx.resume().catch(() => {});
@@ -250,23 +266,23 @@
     const name = trackFor();
     if (track && track.name === name) { if (track.src) track.src.playbackRate.value = rushOn ? 1.06 : 1; return; }
     const old = track, path = `audio/bgm/bgm_${name}.m4a`;
-    track = { name };
+    const mine = track = { name }, c = ctx;
     if (old && old.src) { old.g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25); old.src.stop(ctx.currentTime + 1.2); }
     const p = canFetch() ? root.fetch(path).then(body)
-      .then(b => new Promise((res, rej) => ctx.decodeAudioData(b, res, rej))) : Promise.reject(new Error('no fetch'));
+      .then(b => new Promise((res, rej) => c.decodeAudioData(b, res, rej))) : Promise.reject(new Error('no fetch'));
     p.then(buf => {
-      if (!track || track.name !== name) return; // moved on while it loaded
+      if (track !== mine) return; // moved on while it loaded
       const src = ctx.createBufferSource(), g = ctx.createGain(), level = Math.pow(10, (-16 - BGM_LUFS[name]) / 20);
       src.buffer = buf; src.loop = true; src.playbackRate.value = rushOn ? 1.06 : 1;
       g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.setTargetAtTime(level * 1.6, ctx.currentTime, 0.3);
       src.connect(g).connect(musicBus); src.start();
       track = { name, src, g };
-    }, () => { if (track && track.name === name) track = { name, failed: true }; });
+    }, () => { if (track === mine) track = { name, failed: true }; });
   }
   const music = {
     start() {
       if (!init() || timer) return;
-      timer = setInterval(() => { if (ctx.state === 'running') syncTrack(); }, 100);
+      timer = setInterval(() => { watch(Date.now()); if (ctx.state === 'running') syncTrack(); }, 100);
     },
     stop() { clearInterval(timer); timer = null; if (track && track.src) track.src.stop(); track = null; },
     mode(m) { mode = m; },
@@ -290,5 +306,5 @@
     bus.gain.setTargetAtTime(v ? BUS[kind] : 0, ctx.currentTime, 0.05);
   }
 
-  root.DuskSound = { sfx, music, setOn, status, BUS, voice: { VOWELS, WORDS, syllables }, files: { SFX_FILES, BGM_LUFS, EAT_FILE }, get on() { return Object.assign({}, on); }, get ctx() { return ctx; } };
+  root.DuskSound = { sfx, music, setOn, status, renew() { if (ctx) stale = true; }, BUS, voice: { VOWELS, WORDS, syllables }, files: { SFX_FILES, BGM_LUFS, EAT_FILE }, get on() { return Object.assign({}, on); }, get ctx() { return ctx; } };
 })(this);

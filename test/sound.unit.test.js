@@ -104,3 +104,29 @@ test('background music uses no bowed, sung, breathy or synth instruments', () =>
   assert.deepEqual(bad, []);
   assert.match(src, /\[0, \[0xb0 \| c, 91, 80\]\]/, 'reverb send eased to 80');
 });
+
+// Layer: Unit — sound comes back after a payment sheet (tester, 2026-12-16: "구매 후 갈아끼고 게임 하니까 소리가 꺼짐"): iOS
+// can leave the context 'running' with its clock standing still. The next tap must swap it; a healthy one stays.
+test('a context that says running but stands still is replaced at the next tap, and so is one after a store sheet', () => {
+  const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+  const src = fs.readFileSync(path.join(__dirname, '../www/sound.js'), 'utf8');
+  const param = () => ({ value: 0, setTargetAtTime() {}, setValueAtTime() {} }), taps = [], made = [];
+  const node = () => ({ gain: param(), connect: x => x, start() {}, stop() {} });
+  let now = 0, tick = null;
+  class FakeContext {
+    constructor() { made.push(this); this.state = 'running'; this.currentTime = 0; this.destination = {}; }
+    createGain() { return node(); } createBufferSource() { return node(); } createBuffer() { return {}; }
+    close() { this.state = 'closed'; return Promise.resolve(); } resume() { return Promise.resolve(); }
+  }
+  const root = { AudioContext: FakeContext, addEventListener: (ev, f) => { if (ev === 'pointerdown') taps.push(f); } };
+  vm.runInNewContext(src.replace('})(this);', '})(root);'), { root, setInterval: f => { tick = f; return 1; }, clearInterval() {}, Date: { now: () => now }, console });
+  const run = (ms, moving) => { for (let t = 0; t < ms; t += 100) { now += 100; if (moving) made.at(-1).currentTime += 0.1; tick(); } };
+  const tap = () => taps.forEach(f => f());
+  root.DuskSound.music.start(); tap(); run(3000, true); tap();
+  assert.equal(made.length, 1, 'a healthy context is left alone');
+  run(1500, false); tap();
+  assert.equal(made.length, 2, 'the standing clock was noticed');
+  assert.equal(made[0].state, 'closed');
+  run(3000, true); tap(); assert.equal(made.length, 2);
+  root.DuskSound.renew(); tap(); assert.equal(made.length, 3, 'after a store sheet a new one is made');
+});
