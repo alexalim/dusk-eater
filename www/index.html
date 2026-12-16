@@ -3525,6 +3525,8 @@
   const CONTINUE_GEMS = 30, CONTINUE_S = 20;
   let continued = false, paidMore = false; // offered once / actually bought the extra time (analytics)
   function finish() {
+    // what the last bites threw up (the streak banner runs 1.6 s) stays in the run: it used to slide over the result
+    $('streak').classList.add('hidden'); $('streak').classList.remove('go'); $('hitcount').classList.remove('go'); $('burst').replaceChildren();
     const got = C.evaluateStars(stage.goals, stats);
     if (!C.isCleared(stage, got) && !continued) return offerContinue(got);
     endRun(got);
