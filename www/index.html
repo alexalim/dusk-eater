@@ -22,21 +22,25 @@
     --paper: #fff9f0; --paper-card: #fff3e2; --paper-dim: #f3e4cf; --paper-line: #e8d5be;
     --ink: #2f2447; --ink-muted: #776891; --plum: #3a2860; --plum-mid: #5b4290; --peach: #ff9e7d;
     --font: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-    --title: 'Bagel Fat One', var(--font); /* the big words and the buttons: screen titles, the end of a run, combos */
+    --title: 'Jua', var(--font); /* the big words and the buttons: screen titles, the end of a run, combos */
+    --logo: 'Bagel Fat One', var(--title); /* the game's name only */
     --say: 'Hi Melody', var(--font); /* what Dusk says: the tutorial's bubble, the talk bubble, the "출발!" over a level */
   }
   /* Three faces (fonts/LICENSE.txt), each one weight: every weight maps to it and nothing is fake-bolded (a smeared bold
      is worse than none). HS SanTokki, the bouncy face of the numbers and buttons, went on 2026-12-16 ("토끼체 빼자.
      어수선해 보여"; two weeks before it had already left the labels). No text under 12 px but the tags on level nodes.
-       Bagel Fat One (--title)  the big words and the buttons, never a lone number: its 0 closes up into a blob
+       Jua (--title)            the big words and the buttons. Bagel Fat One had them for ten days: next to the thin reading
+                                face it was all or nothing, and 그만두기 on a button closed up ("폰트도 뭔가 부자연스러")
        Gowun Dodum (--font)     everything that is read, and every number
        Hi Melody (--say)        Dusk's own words in speech bubbles; thin, so never outlined
-     All three are subset (tools/fonts/subset.py). The loading screen's faces are `block`: its words wait a moment for
+       Bagel Fat One (--logo)   "Dusk Eater" on the title and the loading screen: a drawing more than a face, ten letters
+     All are subset (tools/fonts/subset.py). The loading screen's faces are `block`: its words wait a moment for
      them instead of showing in a plain face and then jumping (tester: "폰트 등 적용 않은 순수 화면 먼저 보이고 … 깜빡"). */
   h1, h2, .btn, #end-title, .gain, .badge, .hex, .rw, .gem, .item .pr, .node .num, #btn-pause, #result { font-weight: 400; font-synthesis: none; }
   @font-face { font-family: 'Bagel Fat One'; src: url(fonts/bagel-fat-one.woff) format('woff'); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: 'Jua'; src: url(fonts/jua.woff) format('woff'); font-weight: 100 900; font-display: block; }
   @font-face { font-family: 'Hi Melody'; src: url(fonts/hi-melody.woff) format('woff'); font-weight: 100 900; size-adjust: 115%; font-display: swap; }
-  h1, h2, #end-title, .btn { font-family: var(--title); } /* and #hitcount, #streak, .lvhead, #twist h4 where they are styled */
+  h1 { font-family: var(--logo); } h2, #end-title, .btn { font-family: var(--title); } /* and #hitcount, #streak, .lvhead, #twist h4 where they are styled */
   @font-face { font-family: 'Gowun Dodum'; src: url(fonts/gowun-dodum.woff) format('woff'); font-weight: 100 900; size-adjust: 106%; font-display: block; }
   html, body {
     margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
@@ -58,13 +62,10 @@
   #status { display: flex; justify-content: center; min-height: 0; }
   #status .pill.muted { display: none; }
   /* Casual HUD: chunky rounded bars with a white outline, a glossy top and a drop shadow. */
-  /* The HUD card: a sheet of the same paper as the pills and buttons, inked edge, a dashed stitch inside and a little
-     star tab at the top, so it reads as part of the storybook, not an app toolbar. */
+  /* The HUD card: a sheet of the same paper as the pills and buttons, inked edge, a dashed stitch inside, so it reads as part of the storybook, not an app toolbar. */
   #hudcard { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 9px 11px 9px; border-radius: 20px;
     background: var(--paper); border: 2px solid var(--paper-line); box-shadow: 0 4px 0 rgba(53,41,87,.32), 0 10px 22px rgba(24,15,45,.22); }
   #hudcard::before { content: ''; position: absolute; inset: 4px; border-radius: 16px; border: 1.5px dashed rgba(119,104,145,.28); pointer-events: none; }
-  #hudcard::after { content: ''; position: absolute; left: 50%; top: -9px; width: 22px; height: 22px; margin-left: -11px;
-    background: url(img/ui/sparkle.svg) center / 15px no-repeat, var(--paper); border: 2px solid var(--paper-line); border-radius: 50%; } /* a star: the moon on the bar alone means night */
   .sunrow { display: flex; align-items: center; gap: 8px; }
   #clock { min-width: 72px; white-space: nowrap; text-align: right; font: 15px var(--font); color: var(--ink); font-variant-numeric: tabular-nums; }
   #clock.low { color: var(--danger); }
@@ -206,7 +207,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: opacity .2s, scale .12s, translate .08s;
     /* paper like the pills and the pause button while empty; the peach of the big buttons once loaded */
     background: var(--paper-dim); border: 3px solid var(--paper-line); box-shadow: 0 4px 0 rgba(53,41,87,.3); opacity: .7; }
-  #btn-spit.ready { opacity: 1; background: linear-gradient(#ffb899, #ff8d6b); border-color: var(--paper); box-shadow: 0 5px 0 #d96545, 0 8px 14px rgba(24,15,45,.28); }
+  #btn-spit.ready { opacity: 1; background: var(--peach); border-color: var(--paper); box-shadow: 0 5px 0 #d96545, 0 8px 14px rgba(24,15,45,.28); }
   #btn-spit:active { translate: 0 3px; box-shadow: 0 2px 0 #d96545; }
   #btn-spit .ico { width: 28px; height: 28px; margin: 0; }
   #btn-spit:not(.ready) .ico { opacity: .55; }
@@ -338,8 +339,8 @@
   .overlay h2 { margin: 0; font-size: 26px; color: var(--accent); }
   .overlay p { margin: 0; max-width: 320px; line-height: 1.55; font-size: 15px; color: var(--muted); }
   .overlay .big { font-size: 20px; font-weight: 800; color: var(--text); }
-  .btn { padding: 14px 34px; border-radius: 999px; background: linear-gradient(#ffb899, #ff8d6b);
-    color: #3d1a12; font-weight: 800; font-size: 18px; cursor: pointer; box-shadow: 0 5px 0 #d96545, 0 10px 18px rgba(24,15,45,.28); }
+  .btn { padding: 14px 34px; border-radius: 999px; background: var(--peach);
+    color: #3d1a12; font-weight: 800; font-size: 18px; cursor: pointer; box-shadow: 0 5px 0 #d96545; }
   .btn:active { translate: 0 3px; box-shadow: 0 2px 0 #d96545; }
   .btn.ghost { background: rgba(183,148,246,.14); color: var(--text); border: 2px solid rgba(214,194,255,.5); box-shadow: none; }
   .dexwin .btn.ghost { color: var(--plum-mid); border-color: rgba(91,66,144,.45); }
@@ -391,9 +392,9 @@
     #title .btn.hero { padding: 14px 0; font-size: 20px; }
     #title .village img { width: 15%; } #title .village img:nth-child(2n) { width: 12%; }
   }
-  #title h1 { font: 46px / 1.05 var(--title); letter-spacing: 0; color: #fff3dc; -webkit-text-stroke: 2px var(--plum);
-    text-shadow: 0 4px 0 var(--plum), 0 0 24px rgba(255,214,160,.45); }
-  #title .ribbon { margin-top: -4px; padding: 5px 26px; font: 15px var(--font); color: #3d1a12; background: linear-gradient(#ffcfae, #ff9e7d);
+  #title h1 { font: 46px / 1.05 var(--logo); letter-spacing: 0; color: #fff3dc; -webkit-text-stroke: 2px var(--plum);
+    text-shadow: 0 4px 0 var(--plum); }
+  #title .ribbon { margin-top: -4px; padding: 5px 26px; font: 15px var(--font); color: #3d1a12; background: #ffb593;
     clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%); filter: drop-shadow(0 3px 0 #c9603f); }
   #title .tagline { text-wrap: balance; margin: 2px 0 0; padding: 12px 16px; max-width: 300px; border-radius: 6px 18px 6px 18px; color: var(--ink); background: var(--paper);
     border: 2px solid var(--paper-line); box-shadow: 0 4px 0 rgba(53,41,87,.3); font-size: 14px; line-height: 1.55; rotate: -1.2deg; transition: opacity .45s ease; }
@@ -411,7 +412,7 @@
   /* Player level: a chip with a thin progress bar on the title, a fuller bar on the end screen. */
   .chip.lv { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 64px; padding: 4px 12px; }
   .lvbar, .xpbar { position: relative; height: 6px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
-  .lvbar i, .xpbar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, #b78cff, #ffd25c); }
+  .lvbar i, .xpbar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: #f2b84b; }
   .xpbox { width: min(100%, 300px); display: flex; flex-direction: column; gap: 6px; }
   .xprow { display: flex; justify-content: space-between; font-family: var(--font); font-size: 16px; }
   #end-xp-gain { color: var(--star); }
@@ -425,21 +426,17 @@
   .obcard .ico.big { width: 72px; height: 72px; }
   .obcard p { font-size: 16px; color: var(--text); line-height: 1.6; max-width: none; }
   /* The update card: same character-and-card look as onboarding, centred, two buttons (one when the update is required). */
-  #update { gap: 18px; background: radial-gradient(circle at 50% 30%, #3b2070 0%, #170a2e 70%); }
+  #update { gap: 18px; background: #2c1d52; }
   #update .btns { width: min(100%, 300px); margin-top: 8px; }
-  /* A feature opening: light rays behind a big tile, the ribbon over it, Dusk's line under it. */
-  #unlock { gap: 18px; background: radial-gradient(circle at 50% 38%, #4a2a86 0%, #170a2e 70%); }
-  #unlock::before { content: ''; position: absolute; left: 50%; top: 38%; width: 520px; height: 520px; margin: -260px 0 0 -260px; pointer-events: none;
-    background: repeating-conic-gradient(rgba(255,236,170,.16) 0 10deg, transparent 10deg 24deg); border-radius: 50%;
-    -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); animation: unlockspin 60s linear infinite; }
-  @keyframes unlockspin { to { transform: rotate(360deg); } }
-  #unlock .ribbon { position: relative; font: 28px var(--title); color: #fff3dc; -webkit-text-stroke: 1.5px var(--plum); animation: unlockpop .5s cubic-bezier(.2,1.6,.4,1) both; }
+  /* A feature opening: a big tile, the ribbon over it, Dusk's line under it. */
+  #unlock { gap: 18px; background: #2c1d52; }
+  #unlock .ribbon { position: relative; font: 28px var(--title); color: #fff3dc; animation: unlockpop .5s cubic-bezier(.2,1.6,.4,1) both; }
   #unlock .tile.big { position: relative; flex: none; flex-direction: column; gap: 6px; width: 132px; padding: 18px 10px 14px; font: 20px var(--font); color: var(--ink); animation: unlockpop .5s .12s cubic-bezier(.2,1.6,.4,1) both; }
   #unlock .tile.big img { width: 64px; height: 64px; }
   #unlock .obtalk { position: relative; animation: unlockpop .4s .3s ease-out both; }
   #unlock .tap { position: relative; margin: 0; font-size: 13px; color: rgba(255,255,255,.6); }
   @keyframes unlockpop { from { opacity: 0; transform: scale(.6); } }
-  @media (prefers-reduced-motion: reduce) { #unlock::before, #unlock .ribbon, #unlock .tile.big, #unlock .obtalk { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { #unlock .ribbon, #unlock .tile.big, #unlock .obtalk { animation: none; } }
   /* Celebration step: a dark violet glow, the face popping in, the stars landing one after another. */
   #cheer { background: radial-gradient(circle at 50% 38%, #3b2070 0%, #170a2e 65%); justify-content: center; gap: 18px; }
   #cheer .cheer-face { width: 168px; height: 168px; animation: cheerpop .6s cubic-bezier(.2, 1.6, .4, 1) both; }
@@ -513,7 +510,7 @@
   #twist .twist-body h4 { font-family: var(--title); font-size: 24px; font-weight: 400; margin: 4px 0 0; }
   .twist-body ul { text-align: left; margin: 6px 0 10px; padding-left: 20px; font-size: 14px; line-height: 1.6; color: #4a3d66; align-self: stretch; }
   .twist-body .btn { align-self: stretch; text-align: center; }
-  #twist-card.boss .dexhead { background: linear-gradient(#a24dff, #5a2a6e); }
+  #twist-card.boss .dexhead { background: #7a3a94; }
   .daily-body { display: flex; flex-direction: column; gap: 10px; text-align: center; }
   .days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .day { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px 6px; border-radius: 14px;
@@ -532,19 +529,19 @@
   .mission { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--paper-card); box-shadow: 0 2px 0 var(--paper-line); margin-bottom: 8px; }
   .mission .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: var(--ink); }
   .mission .bar { height: 10px; border-radius: 999px; background: var(--paper-dim); overflow: hidden; }
-  .mission .bar i { display: block; height: 100%; background: linear-gradient(90deg, #b78cff, #ffd25c); }
+  .mission .bar i { display: block; height: 100%; background: #f2b84b; }
   .mission .claim { flex: none; padding: 6px 12px; border-radius: 999px; font-family: var(--font); font-size: 13px; background: #ecdcc4; color: #8a7a9e; }
   .mission .claim.ready { background: var(--star); color: #2a1a05; cursor: pointer; animation: wiggle 4s ease-out infinite; }
   .chestrow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #fff6d6; box-shadow: 0 0 0 2px #ffc83d inset; margin-bottom: 10px; }
   .chestrow .ico { width: 36px; height: 36px; }
   /* The monthly quest card on top of the missions: a purple panel with its own bar, and the badges already won. */
-  .mcard { padding: 14px; border-radius: 18px; background: linear-gradient(135deg, var(--plum-mid), #8a6bd0); color: var(--paper); box-shadow: 0 4px 0 var(--plum); margin: 6px 0 12px; }
+  .mcard { padding: 14px; border-radius: 18px; background: var(--plum-mid); color: var(--paper); box-shadow: 0 4px 0 var(--plum); margin: 6px 0 12px; }
   .mcard .mhead { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font); font-size: 19px; }
   .mcard .mhead small { font-size: 12px; opacity: .85; }
   .dexwin .mcard p { margin: 6px 0 8px; color: var(--paper); font-size: 13px; line-height: 1.5; }
   .mcard p .gem svg, .mcard .mrow .gem svg { width: 1em; height: 1em; vertical-align: -0.12em; }
   .mcard .bar { display: block; height: 12px; border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; }
-  .mcard .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffd25c, #fff0b0); }
+  .mcard .bar i { display: block; height: 100%; background: var(--star); }
   .mcard .mrow { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 13px; }
   /* what the month gives is a plain label on the purple card; it only becomes a button (yellow pill) once it can be claimed
      (tester: "11월의 배지 — 버튼인 거야? 눌러도 반응 없음") */
@@ -606,7 +603,7 @@
   /* a painted landmark (256 px, tools/map/pack.py; the rendered tiles are 128) is the region's picture: shown nearly whole */
   .levels .landmark.art { width: 150px; height: 150px; opacity: .95; } .levels .landmark.art.far { width: 116px; height: 116px; opacity: .9; }
   .region .rbar { display: block; width: 130px; height: 6px; margin: 4px auto 0; border-radius: 999px; background: rgba(255,255,255,.22); overflow: hidden; }
-  .region .rbar i { display: block; height: 100%; background: linear-gradient(90deg, #ffd25c, #fff0b0); }
+  .region .rbar i { display: block; height: 100%; background: var(--star); }
   .region small.rule { display: none; } /* told by the level sheet's tag and the region's page; twice on one screen was clutter */
   .region small.rule .ico { width: 13px; height: 13px; margin: 0; }
   .levels .path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -717,7 +714,7 @@
      (tester: the map opens at the newest level and the way back had scrolled off the top). */
   /* It runs edge to edge from the very top so the clock row never shows the road through it, and the region card pins just
      under it instead of sliding behind it (tester, build 58: the header covered the screen). */
-  #select .topbar { position: sticky; top: calc(-24px - env(safe-area-inset-top)); z-index: 4; height: 36px; box-sizing: content-box;
+  #select .topbar, #shop .topbar { position: sticky; top: calc(-24px - env(safe-area-inset-top)); z-index: 4; height: 36px; box-sizing: content-box;
     padding: calc(env(safe-area-inset-top) + 8px) 0 8px; margin-top: calc(-24px - env(safe-area-inset-top));
     background: #170a2e; box-shadow: 0 0 0 100vmax #170a2e; clip-path: inset(0 -100vmax); }
   /* The same places as the title (tester, build 143: "황혼 레벨 넘어갈 때 상단 배치가 달라서 … 이동이 많아짐"): a row with the
@@ -728,6 +725,9 @@
   #select .pager { top: 80px; } /* sticky offsets count from inside the screen's top padding: bar 96 + gap 8 - padding 24 */
   .chip { padding: 8px 14px; border-radius: 999px; background: var(--card); color: var(--text); font-weight: 800; font-size: 14px; cursor: pointer; }
   #shop { justify-content: flex-start; }
+  /* the shop's bar stays put too (2026-12-16: "뒤로 가고 싶어도 아예 아래로 다 내려야 되어서 불편해"); equal sides keep the name centered */
+  #shop .topbar { display: grid; grid-template-columns: 1fr auto 1fr; } #shop .topbar h2 { font-size: 22px; }
+  #shop .topbar > .chip { justify-self: start; } #shop .topbar > .gem { justify-self: end; }
   #shop h3 { margin: 6px 0 0; width: min(100%, 380px); text-align: left; font-size: 15px; color: var(--muted); }
   .note { font-size: 13px !important; color: var(--star) !important; }
   .grid { width: min(100%, 380px); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -748,7 +748,7 @@
   /* a summoning circle's picture: the pattern turns slowly while its tail of stars runs round it the other way */
   .circ { position: relative; display: block; width: 100%; height: 100%; }
   .circ img { animation: circ-turn 40s linear infinite; }
-  .circ .tail { position: absolute; inset: 0; overflow: visible; animation: circ-turn 14s linear infinite reverse; filter: drop-shadow(0 0 2px rgba(255,255,255,.7)); }
+  .circ .tail { position: absolute; inset: 0; overflow: visible; animation: circ-turn 14s linear infinite reverse; }
   @keyframes circ-turn { to { rotate: 360deg; } }
   @media (prefers-reduced-motion: reduce) { .circ img, .circ .tail { animation: none; } }
   #shop-msg { min-height: 1.4em; }
@@ -774,7 +774,7 @@
     box-shadow: 0 7px 0 var(--plum), 0 14px 36px rgba(0, 0, 0, .45); }
   .dexwin::after { content: ''; position: absolute; inset: 5px; border: 2px dashed rgba(91, 66, 144, .3); border-radius: 19px; pointer-events: none; }
   .dexhead { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 12px 12px 18px; color: var(--paper); font-size: 20px; font-weight: 900;
-    background: linear-gradient(135deg, var(--plum), var(--plum-mid)); border-bottom: 3px solid var(--plum); }
+    background: var(--plum-mid); border-bottom: 3px solid var(--plum); }
   .dexhead::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; border-bottom: 2px dashed rgba(255, 249, 240, .35); pointer-events: none; }
   .dexhead .gem-count { margin-left: auto; font-size: 15px; }
   .dexhead .x { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; font-size: 22px; line-height: 1;
@@ -805,11 +805,11 @@
   .hex.on.t1 { background: linear-gradient(#f6f8fc, #9aa6bd); }
   .hex.on.t2 { background: linear-gradient(#ffe8a0, #e0a52c); }
   .hex.new { animation: wiggle 4s ease-out infinite; }
-  /* A badge just earned and not yet collected (tester: "mark the badge you got, it is hard to find"): a gold glow
+  /* A badge just earned and not yet collected (tester: "mark the badge you got, it is hard to find"): a gold disc
      behind its hexagon and a red NEW! tag on top, until it is tapped for its gems. */
   .hexnew { position: relative; display: inline-grid; }
   .hexnew::before { content: ''; position: absolute; inset: -7px; border-radius: 50%; z-index: -1;
-    background: radial-gradient(circle, rgba(255,214,92,.95) 0, rgba(255,200,61,.55) 45%, transparent 72%); opacity: .8; }
+    background: #ffe39a; }
   .hexnew i { position: absolute; left: 50%; top: -11px; transform: translateX(-50%) rotate(-6deg); padding: 1px 6px; border-radius: 999px;
     background: #e8384a; color: #fff; font: 11px / 15px var(--font); font-style: normal; white-space: nowrap; box-shadow: 0 2px 0 #a3202e; pointer-events: none; }
   .hexes { padding-top: 10px; } /* room for the tag above the first row */
@@ -860,6 +860,35 @@
   .boost.on { border-color: var(--star); background: rgba(255,210,92,.12); }
   .boost.off { opacity: .45; }
   .boost small { color: var(--muted); }
+  /* Paper for what used to be dark glass (2026-12-16: "아직도 AI스러운 면이 많아"): the shop and the result are whole pages,
+     the short questions (pause, hearts, one more try, account, ranking, a skin) are a card with the windows' frame. They
+     only re-ink the shared names, so everything inside follows. Matte: solid ledges, no glow and no see-through tiles. */
+  .page, .leaf { --text: var(--ink); --muted: #685a82; --accent: var(--plum-mid); --card: var(--paper-dim); --gold-ink: #a85f08; color: var(--ink); color-scheme: light; }
+  .page { background: var(--paper) !important; }
+  #pause, #cont, #hearts, #account, #ranking { background: rgba(8, 6, 24, .72); }
+  .leaf { box-sizing: border-box; width: min(100%, 340px); max-height: 100%; overflow-y: auto; touch-action: pan-y; flex-shrink: 1 !important; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: 26px 22px 22px; border-radius: 26px; background: var(--paper) !important; border: 4px solid var(--plum-mid) !important; box-shadow: 0 7px 0 var(--plum) !important;
+    outline: 2px dashed rgba(91,66,144,.3); outline-offset: -11px; animation: popcard .3s ease-out both; }
+  #skin-box .btn { padding: 13px 10px; font-size: 17px; } .leaf .btn .gem { font-weight: 400; }
+  .leaf > * { flex-shrink: 0; } .leaf .btns { width: 100%; } .leaf .btn { text-align: center; }
+  .page .btn.ghost, .leaf .btn.ghost { color: var(--plum-mid); background: none; border-color: rgba(91,66,144,.45); }
+  .page img[src$="star-off.svg"], .leaf img[src$="star-off.svg"] { content: url(img/ui/star-empty.svg); } /* the empty star drawn for paper */
+  .page .gem svg, .leaf .gem svg, .leaf .btn > svg { filter: drop-shadow(0 0 .5px #2a86b0) drop-shadow(0 1px 0 rgba(42,134,176,.45)); }
+  .page .note { color: var(--gold-ink) !important; }
+  .page .item { background: var(--paper-card); border-color: var(--paper-line); box-shadow: 0 3px 0 var(--paper-line); }
+  .page .item.on { background: #fff0c2; border-color: #f0b03c; box-shadow: 0 3px 0 #e0a033; }
+  .circ { border-radius: 50%; background: var(--plum); } /* the circles are drawn in light: they keep a patch of night */
+  #shop .topbar { color: var(--paper); background: var(--plum-mid); box-shadow: 0 0 0 100vmax var(--plum-mid); }
+  #shop .topbar h2 { color: var(--paper); } #shop .topbar .chip { color: var(--paper); background: rgba(255,255,255,.18); }
+  .page .stat { background: var(--paper-card); border-color: var(--paper-line); box-shadow: 0 3px 0 var(--paper-line); } .page .stat b { color: var(--ink); }
+  .page .eatrow span { background: var(--paper-card); border-color: var(--paper-line); }
+  .page #end-gems > span { color: var(--ink); background: #fff0c2; border-color: #efcf86; }
+  .page .xpbar { background: var(--paper-dim); border-color: var(--paper-line); } .page #end-xp-gain { color: var(--gold-ink); }
+  .page .goal-list .miss { color: #a595b5; } #cheer .cheer-title, #end h2 { color: var(--plum-mid); }
+  #end .btns { background: linear-gradient(rgba(255,249,240,0), var(--paper) 12px); }
+  .leaf .panel { width: 100%; padding: 0; background: none; } .leaf .code { color: var(--plum-mid); } .leaf .danger { color: #b3362b !important; border-color: rgba(179,54,43,.4) !important; }
+  .leaf .login.google { border: 2px solid var(--paper-line); } .leaf .field input { color: var(--ink); background: #fff; border: 2px solid var(--paper-line); }
+  .leaf .rank li { border-color: var(--paper-line); } .leaf .rank li.me { color: var(--gold-ink); }
   .hidden { display: none !important; }
   /* Boot screen (tester: "a loading screen on first launch"): up from the first paint of the page until the fonts, the
      character's picture, the saved progress and a first frame are ready. It continues the native launch screen's colours
@@ -874,7 +903,7 @@
   @media (min-aspect-ratio: 3/4) { #boot { background: url(img/loading.webp) center top / auto 100% no-repeat, linear-gradient(#98a3d0, #c9b1c2 25%, #f6b6a0 45%, #f9b89f 80%, #fcc49c); } } /* the painting's own sky, top to bottom (loading.png, 2026-12-14) */
   #boot.done { opacity: 0; pointer-events: none; }
   #boot .tap { font: 12px var(--font); color: #776891; }
-  #boot h1 { margin: auto 0 0; font: 48px / 1.05 var(--title); color: #fff3dc; -webkit-text-stroke: 2px #3a2860; text-shadow: 0 4px 0 #3a2860, 0 0 26px rgba(255,214,160,.5); }
+  #boot h1 { margin: auto 0 0; font: 48px / 1.05 var(--logo); color: #fff3dc; -webkit-text-stroke: 2px #3a2860; text-shadow: 0 4px 0 #3a2860; }
   #boot .bfoot { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 22px 14px; border-radius: 18px;
     background: rgba(255,249,240,.92); border: 2px solid #e8d5be; box-shadow: 0 4px 0 rgba(53,41,87,.35); }
   #boot p { margin: 0; font: 17px var(--font); color: #2f2447; }
@@ -1051,33 +1080,33 @@
   <div class="sheet" id="sheet"></div>
 </div>
 <div id="fps" class="hidden"></div>
-<div id="pause" class="overlay hidden"><img class="face-big" data-mood="sleepy" src="img/ui/face-sleepy.svg" alt=""><p class="big">일시정지</p>
+<div id="pause" class="overlay hidden"><div class="leaf"><img class="face-big" data-mood="sleepy" src="img/ui/face-sleepy.svg" alt=""><p class="big">일시정지</p>
   <div class="btns"><div class="btn" id="btn-resume">계속</div><div class="btn ghost" id="btn-quit">그만두기</div></div>
   <p>그만두면 이번 판 기록은 안 남아요. 부스터에 쓴 보석은 돌려드려요.</p>
   <div class="sound-row"><div class="chip" id="btn-sfx"></div><div class="chip" id="btn-music"></div></div>
-  <div class="chip" id="btn-fps">FPS 표시</div></div>
-<div id="cont" class="overlay hidden">
+  <div class="chip" id="btn-fps">FPS 표시</div></div></div>
+<div id="cont" class="overlay hidden"><div class="leaf">
   <img class="face-big" data-mood="surprised" src="img/ui/face-surprised.svg" alt="">
   <h2>아깝다!</h2>
   <p id="cont-why"></p>
   <div class="btns"><div class="btn" id="btn-cont-yes"></div><div class="btn ghost" id="btn-cont-no">그만하기</div></div>
-</div>
-<div id="hearts" class="overlay hidden">
+</div></div>
+<div id="hearts" class="overlay hidden"><div class="leaf">
   <img class="face-big" data-mood="sleepy" src="img/ui/face-sleepy.svg" alt="">
   <h2>하트가 없어요</h2>
   <p id="hearts-why"></p>
   <div class="btns"><div class="btn" id="btn-hearts-buy"></div><div class="btn ghost" id="btn-hearts-wait">기다릴게요</div></div>
-</div>
+</div></div>
 <!-- End of a run, in two steps (Duolingo-style): first the feeling (a big face, the title, the stars), a tap or a
      moment later the details. Tests dismiss the first step by tapping it. -->
-<div id="cheer" class="overlay hidden">
+<div id="cheer" class="overlay hidden page">
   <img class="face-big cheer-face" id="cheer-face" src="img/ui/face-happy.svg" alt="">
   <h2 class="cheer-title" id="cheer-title">밤이 끝났어요</h2>
   <div class="stars big-stars" id="cheer-stars"></div>
   <p class="big" id="cheer-sub"></p>
   <div class="btns"><div class="btn" id="btn-cheer">계속</div></div>
 </div>
-<div id="end" class="overlay hidden">
+<div id="end" class="overlay hidden page">
   <img class="face-big" id="end-face" src="img/ui/face-happy.svg" alt="">
   <h2 id="end-title">밤이 끝났어요</h2>
   <div class="stars" id="end-stars"></div>
@@ -1094,12 +1123,12 @@
     <div class="btn ghost" id="btn-select">레벨 선택</div>
   </div>
 </div>
-<div id="account" class="overlay hidden"><h2>계정</h2><div class="panel" id="account-body"></div>
-  <p id="account-msg"></p><div class="btns"><div class="btn ghost" id="btn-account-restore">구매 복원</div><div class="btn ghost" id="btn-account-back">돌아가기</div></div></div>
-<div id="ranking" class="overlay hidden"><h2 id="rank-title">랭킹</h2>
+<div id="account" class="overlay hidden"><div class="leaf"><h2>계정</h2><div class="panel" id="account-body"></div>
+  <p id="account-msg"></p><div class="btns"><div class="btn ghost" id="btn-account-restore">구매 복원</div><div class="btn ghost" id="btn-account-back">돌아가기</div></div></div></div>
+<div id="ranking" class="overlay hidden"><div class="leaf"><h2 id="rank-title">랭킹</h2>
   <div class="tabs"><span class="chip on" data-r="friends">친구</span><span class="chip" data-r="all">전체</span></div>
   <ol class="panel rank" id="rank-list"></ol>
-  <div class="btns"><div class="btn ghost" id="btn-rank-back">돌아가기</div></div></div>
+  <div class="btns"><div class="btn ghost" id="btn-rank-back">돌아가기</div></div></div></div>
 <div id="badges" class="overlay hidden">
   <div class="dexwin">
     <div class="dexhead"><span>배지</span><span class="gem gem-count"></span><span class="x" id="btn-badges-back" aria-label="닫기">×</span></div>
@@ -1117,8 +1146,8 @@
     <div id="dex-tabs"></div>
   </div>
 </div>
-<div id="shop" class="overlay hidden">
-  <div class="topbar"><h2>상점</h2><span class="gem gem-count"></span></div>
+<div id="shop" class="overlay hidden page">
+  <div class="topbar"><span class="chip" id="btn-shop-back">‹ 뒤로</span><h2>상점</h2><span class="gem gem-count"></span></div>
   <p class="note hidden" id="shop-demo">체험 모드: 실제 결제는 일어나지 않아요.</p>
   <h3>스킨</h3>
   <div class="grid" id="shop-skins"></div>
@@ -1130,10 +1159,9 @@
   <p id="shop-msg"></p>
   <div class="btns">
     <div class="btn ghost" id="btn-restore">구매 복원</div>
-    <div class="btn ghost" id="btn-shop-back">돌아가기</div>
   </div>
 </div>
-<div id="skin-box" class="hidden"><div class="box">
+<div id="skin-box" class="hidden"><div class="box leaf">
   <span class="swatch" id="skin-box-swatch"></span>
   <div class="nm" id="skin-box-name"></div>
   <p id="skin-box-desc"></p>
@@ -1590,6 +1618,7 @@
   // The bolt mission's target: a kind with plenty left on the map that the player can already swallow.
   // ---------- mid-run events ----------
   const darkEvent = () => blizzard || !!(mapEvent && (mapEvent.kind === 'rain' || mapEvent.kind === 'blackout')); // blizzard: the snow map's own rule (ruleStep)
+  const EVENT_ICO = { rain: 'rain', parade: 'flag', blackout: 'moon', front: 'cloud' };
   const EVENT_TEXT = { rain: '소나기! 잠깐 어디든 그늘이에요', parade: '행렬이 지나가요! 길을 보세요', blackout: '정전! 어둡지만 등불지기가 늘었어요', front: '구름 떼가 지나가요! 그늘 다리를 타요' };
   const openSpot = (ox, oy, d) => { // a point about d away from (ox, oy) that is not in a building, or null
     for (let i = 0; i < 24; i++) { const a = rnd() * Math.PI * 2, x = ox + Math.cos(a) * d, y = oy + Math.sin(a) * d;
@@ -1611,7 +1640,7 @@
       Sound.sfx.night();
     }
     if (kind === 'front') { clouds.push({ x: -320, y: player.y + (rnd() - 0.5) * 300, r: 280, vx: (WORLD + 700) / C.EVENTS.front, front: true, icon: 'cloud', sky: true }); Sound.sfx.wind(C.EVENTS.front); }
-    banner(`${ico(kind === 'blackout' ? 'moon' : kind === 'front' ? 'cloud' : 'sparkle')} ${EVENT_TEXT[kind]}`, 2.5); punch(2, kind === 'rain' ? '#9fd0ff' : kind === 'blackout' ? '#b78cff' : '#fff6d6');
+    banner(`${ico(EVENT_ICO[kind])} ${EVENT_TEXT[kind]}`, 2.5); punch(2, kind === 'rain' ? '#9fd0ff' : kind === 'blackout' ? '#b78cff' : '#fff6d6');
   }
   function stepEvent(dt) {
     if (mapEvent.kind === 'rain') for (const o of runners) { // people run for cover: short dashes in new directions
@@ -1654,7 +1683,7 @@
     if (h.kind === 'bolt') fastUntil = elapsed + C.SHARD.bolt * k;
     if (h.kind === 'cloud') bubbleUntil = elapsed + C.SHARD.cloud * k;
     if (h.kind === 'magnet') magnetUntil = elapsed + C.SHARD.magnet * k;
-    Sound.sfx.shard(h.kind); punch(2, '#7debff'); banner(`${ico('sparkle')} ${SHARD_TEXT[h.kind]}`, 2);
+    Sound.sfx.shard(h.kind); punch(2, '#7debff'); banner(`${ico(h.kind)} ${SHARD_TEXT[h.kind]}`, 2);
   }
 
   function pickBonus() {
@@ -1926,7 +1955,7 @@
   // Bolt mission: once a run, 40% in, a short bonus challenge ("15 s: swallow 3 cats"). Gems on success, nothing lost on failure.
   const BONUS_AT = 0.4, BONUS_S = 15, BONUS_GEMS = 5;
   let bonus = null, bonusTick = 0; // { type, n, got, until, done }
-  const twistIco = { clouds: 'cloud', golden: 'sparkle', eclipse: 'eclipse', boss: 'crown' };
+  const twistIco = { clouds: 'cloud', golden: 'goldcoin', eclipse: 'eclipse', boss: 'crown' };
   const specialIco = { only: 'mouth', rush: 'clock', size: 'grow' }; // stage specials (stages.js SPECIALS)
 
   // Level 1 teaches by doing: each step waits for its condition (or a few seconds) before the next.
@@ -2329,7 +2358,7 @@
     tut = list === STAGES && i === 0 ? { i: 0, t: 0, moved: 0, lx: null, ly: null, seek: 0, goal: null, spat: false, card: true } : null;
     ruleStart();
     if (stage.special && !tut) banner(`${ico(specialIco[stage.special.kind])} ${stage.special.name} — ${stage.special.text}`, 4);
-    else if (stage.rule && !tut) banner(`${ico('sparkle')} ${stage.rule.name} — ${stage.rule.text}`, 4);
+    else if (stage.rule && !tut) banner(`${ico('rule')} ${stage.rule.name} — ${stage.rule.text}`, 4);
     const used = Shop.BOOSTS.filter(b => boosts.includes(b.id));
     runDuration = C.DURATION + used.reduce((a, b) => a + (b.extraTime || 0), 0);
     chipDone = []; chipsHtml = ''; sizeM = 99; // the HUD's pops start fresh (99: no pop for the starting size)
@@ -2641,7 +2670,7 @@
       player.r = C.grow(player.r, v);
       const gold = o.goldUntil > elapsed;
       score += Math.round(Math.round(v * v / 2) * (gold ? 5 : 1) * (rush ? 2 : 1) * mult);
-      if (gold) { stats.golds = (stats.golds || 0) + 1; Sound.sfx.coin(); banner(`${ico('sparkle')} 황금 친구! 점수 5배`, 1.5); punch(2, '#ffd25c'); }
+      if (gold) { stats.golds = (stats.golds || 0) + 1; Sound.sfx.coin(); banner(`${ico('goldcoin')} 황금 친구! 점수 5배`, 1.5); punch(2, '#ffd25c'); }
       if (rush) stats.rushEaten = (stats.rushEaten || 0) + 1;
       if (bonus && !bonus.done && o.type === bonus.type && ++bonus.got >= bonus.n) {
         bonus.done = 'win'; stats.bonus = 1; score += 300;
@@ -2805,10 +2834,10 @@
     $('slow-pill').classList.toggle('hidden', !sl);
     if (sl) $('slow-pill').innerHTML = `${face('surprised')} 으엑… 느려짐 <b>${Math.ceil(slowUntil - elapsed)}</b>`;
     $('event-pill').classList.toggle('hidden', !mapEvent);
-    if (mapEvent) $('event-pill').innerHTML = `${ico(mapEvent.kind === 'blackout' ? 'moon' : mapEvent.kind === 'front' ? 'cloud' : 'sparkle')} ${{ rain: '소나기 · 어디든 그늘', parade: '행렬 지나가는 중', blackout: '정전 · 등불지기 조심', front: '구름 떼 · 그늘 다리' }[mapEvent.kind]} <b>${Math.ceil(mapEvent.until - elapsed)}</b>`;
-    const fx = [[fastUntil, '번개 사탕 · 쌩쌩'], [bubbleUntil, '구름 조각 · 내 그늘'], [magnetUntil, '자석 별 · 끌어당김']].filter(e => elapsed < e[0]).sort((a, b) => b[0] - a[0])[0];
+    if (mapEvent) $('event-pill').innerHTML = `${ico(EVENT_ICO[mapEvent.kind])} ${{ rain: '소나기 · 어디든 그늘', parade: '행렬 지나가는 중', blackout: '정전 · 등불지기 조심', front: '구름 떼 · 그늘 다리' }[mapEvent.kind]} <b>${Math.ceil(mapEvent.until - elapsed)}</b>`;
+    const fx = [[fastUntil, '번개 사탕 · 쌩쌩', 'bolt'], [bubbleUntil, '구름 조각 · 내 그늘', 'cloud'], [magnetUntil, '자석 별 · 끌어당김', 'magnet']].filter(e => elapsed < e[0]).sort((a, b) => b[0] - a[0])[0];
     $('boost-pill').classList.toggle('hidden', !fx);
-    if (fx) $('boost-pill').innerHTML = `${ico('sparkle')} ${fx[1]} <b>${Math.ceil(fx[0] - elapsed)}</b>`;
+    if (fx) $('boost-pill').innerHTML = `${ico(fx[2])} ${fx[1]} <b>${Math.ceil(fx[0] - elapsed)}</b>`;
     const cb = elapsed < comboUntil && combo >= 2, cbText = cb ? `콤보 ${combo} ×${C.comboMult(combo).toFixed(1)}` : '';
     $('combo').classList.toggle('hidden', !cb);
     if (cb && $('combo').textContent !== cbText) { $('combo').textContent = cbText; $('combo').classList.remove('pop'); void $('combo').offsetWidth; $('combo').classList.add('pop'); }
@@ -3312,7 +3341,7 @@
       `<i class="rbar"><i style="width:${Math.round(got / (size * 3) * 100)}%"></i></i>` +
       // a region without a rule (map 1) keeps the rule's room, so the card is the same height on every page (tester, after
       // build 155: "맵1은 다른 맵이랑 구조가 달라")
-      (rule ? `<small class="rule">${ico('sparkle')} ${rule.name}</small>` : `<small class="rule" style="visibility:hidden" aria-hidden="true">${ico('sparkle')} 규칙</small>`) +
+      (rule ? `<small class="rule">${ico('rule')} ${rule.name}</small>` : `<small class="rule" style="visibility:hidden" aria-hidden="true">${ico('rule')} 규칙</small>`) +
       '</span>' : `<span>${mapIco(ev.theme)} ${ev.title}</span>`;
     const pager = pages > 1 ? `<div class="pager"><span class="chip${page ? '' : ' off'}" data-p="-1">‹</span>${title}` +
       `<span class="chip${page < pages - 1 ? '' : ' off'}" data-p="1">›</span></div>` : '';
@@ -3367,7 +3396,7 @@
     $('place-chap').innerHTML = ch ? `${ico('letter')} ${ch.n}장 ${ch.title}` : '';
     $('place-name').textContent = list[from].name.replace(/^\d+\. /, '');
     $('place-intro').textContent = Story.placeOf(region.theme);
-    $('place-rule').innerHTML = rule ? `<b>${ico('sparkle')} ${rule.name}</b>${rule.text}` : '';
+    $('place-rule').innerHTML = rule ? `<b>${ico('rule')} ${rule.name}</b>${rule.text}` : '';
     const mine = Dex.ENTRIES.filter(e => e.theme === region.theme), have = mine.filter(e => (Store.wallet.dex || []).includes(e.id)).length;
     $('place-stats').innerHTML = open ? `<span>${ico('star')} ${got}/${size * 3}</span><span>${ico('letter')} 편지 ${have}/${mine.length}</span>`
       : `<span>${from}레벨을 깨면 열려요</span>`;
@@ -3401,7 +3430,7 @@
       tip: s.hard === 'super' ? '보스를 삼켜야 깨져요.' : '별을 2개 이상 따야 깨져요.' });
     if (s.twist) tags.push({ label: `${ico(twistIco[s.twist])} ${s.twist === 'boss' ? `보스: ${s.boss.name}` : TWIST_INFO[s.twist].name}`, tip: s.twist === 'boss' ? s.boss.text : TWIST_INFO[s.twist].text });
     if (s.special) tags.push({ label: `${ico(specialIco[s.special.kind])} ${s.special.name}`, tip: s.special.text });
-    if (s.rule) tags.push({ label: `${ico('sparkle')} ${s.rule.name}`, tip: s.rule.text });
+    if (s.rule) tags.push({ label: `${ico('rule')} ${s.rule.name}`, tip: s.rule.text });
     $('sheet').innerHTML = `<div class="row"><span class="name">${s.name}</span>${rank}<span class="stars">${starText(bestStars[s.id] || 0)}</span></div>
       ${open ? '' : '<div class="desc">앞 레벨에서 별 1개를 따면 열려요.</div>'}` +
       (open && tags.length ? `<div class="tags">${tags.map((t, k) => `<span class="tag${t.hard ? ' hard' : ''}" data-k="${k}">${t.label}</span>`).join('')}</div><div class="tagtip hidden" id="sheet-tip"></div>` : '') +
@@ -3603,7 +3632,7 @@
     if (lv.to > lv.from) {
       const perks = Level.PERKS.filter(p => p.level > lv.from && p.level <= lv.to).map(p => p.text);
       const title = Level.titleOf(lv.to) !== Level.titleOf(lv.from) ? [`칭호 '${Level.titleOf(lv.to)}'`] : [];
-      notes.push(`${ico('sparkle')} 레벨 업 Lv.${lv.to}`, `${gemPill(lv.gems)} 레벨 선물`);
+      notes.push(`${ico('level')} 레벨 업 Lv.${lv.to}`, `${gemPill(lv.gems)} 레벨 선물`);
       lvSkins.forEach(id => notes.push(`${ico('gift')} ${skinById(id).name}`));
       lvCircles.forEach(id => notes.push(`${ico('gift')} ${circleById(id).name}`));
       perks.concat(title).forEach(x => notes.push(`${ico('grow')} ${x}`));
@@ -3615,7 +3644,7 @@
     $('end-gems').innerHTML = notes.map(x => `<span>${x}</span>`).join('');
     $('end-gems').classList.toggle('hidden', !notes.length);
 
-    const title = !cleared ? '아쉬워요, 다시 도전!' : n === 3 ? `완벽한 밤이었어요! ${ico('sparkle')}` : '밤이 끝났어요';
+    const title = !cleared ? '아쉬워요, 다시 도전!' : n === 3 ? `완벽한 밤이었어요!` : '밤이 끝났어요';
     // the character reacts to the stars, in the skin it wears; the first friend keeps its painted art (design/art) for two and three
     const first = Store.wallet.equipped === Shop.SKINS[0].id, mood = ['sleepy', 'determined', 'happy', 'excited'][n];
     const face = first && n >= 2 ? ['img/art/ghost-hold.webp', 'img/art/ghost-cheer.webp'][n - 2] : faceSrc(mood);
@@ -3624,13 +3653,13 @@
     $('end-stars').innerHTML = starText(n);
     $('result').textContent = `${stats.total}개 삼킴 · ${score.toLocaleString()}점`;
     const shadePct = stats.playT ? Math.round(stats.shadeT / stats.playT * 100) : 0;
-    $('end-tiles').innerHTML = [['sparkle', `+${xp.toLocaleString()}`, '경험치'], ['bolt', `${stats.maxCombo || 0}`, '최고 콤보'], ['cloud', `${shadePct}%`, '그늘 시간']]
+    $('end-tiles').innerHTML = [['level', `+${xp.toLocaleString()}`, '경험치'], ['bolt', `${stats.maxCombo || 0}`, '최고 콤보'], ['cloud', `${shadePct}%`, '그늘 시간']]
       .map(([i, v, l]) => `<div class="stat">${ico(i)}<b>${v}</b><small>${l}</small></div>`).join('');
     // the tally: the most-swallowed kinds as book pictures with counts, then zombies spat away and light shards picked up
     const kinds = Object.entries(stats.eaten).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 7);
     $('end-eaten').innerHTML = kinds.map(([t, n]) => { const e = Dex.ENTRIES.find(x => x.id === t); return `<span title="${kindName(t)}">${e ? `<img src="${e.img}" alt="${e.name}">` : kindName(t)}&times;${n}</span>`; }).join('')
       + (stats.spitHits ? `<span>${ico('moon').replace('class="ico"', 'class="ico ui"')}퉤 ${stats.spitHits}</span>` : '')
-      + (stats.shards ? `<span>${ico('sparkle').replace('class="ico"', 'class="ico ui"')}빛 조각 ${stats.shards}</span>` : '');
+      + (stats.shards ? `<span>${ico('shard').replace('class="ico"', 'class="ico ui"')}빛 조각 ${stats.shards}</span>` : '');
     // step one: the celebration (face, title, stars); step two on a tap or after a moment
     $('cheer-face').src = face; $('cheer-title').innerHTML = title; $('cheer-stars').innerHTML = starText(n);
     $('cheer-sub').textContent = !cleared ? (endedBy === 'hunger' ? '너무 오래 굶었어요' : '별 하나가 모자랐어요') : `${stats.total}개 삼켰어요`; // no "별 셋 모두!" line (tester): the stars above say it
@@ -3758,7 +3787,7 @@
       const own = (!s.product && !s.reward) || w.owned.includes(s.id), on = w.equipped === s.id, price = s.product && Store.price(s.product);
       const ev = s.reward && EVENTS.find(e => e.id === s.reward), set = Dex.setFor(s.id), secret = s.hidden && !own;
       const label = on ? '장착 중' : own ? '장착하기' : ev ? `${mapIco(ev.theme)} 이벤트 별 ${ev.reward.stars}개`
-        : set ? `${ico('book')} ${set.name}` : s.level ? `${ico('sparkle')} Lv.${s.level}` : s.gems ? `${price ? price + '<br>' : ''}<span class="gem">${GEM}${s.gems}</span>` : price || '준비 중';
+        : set ? `${ico('book')} ${set.name}` : s.level ? `${ico('level')} Lv.${s.level}` : s.gems ? `${price ? price + '<br>' : ''}<span class="gem">${GEM}${s.gems}</span>` : price || '준비 중';
       return `${head}<button class="item${on ? ' on' : ''}" data-skin="${s.id}">
         ${swatch(s, secret)}<span class="nm">${secret ? '???' : s.name}</span><span class="pr${own ? ' own' : ''}">${label}</span></button>`;
     }).join('');
@@ -3769,7 +3798,7 @@
     }).join('');
     $('shop-circles').innerHTML = Shop.CIRCLES.map(c => {
       const own = w.circles.includes(c.id), on = w.circle === c.id;
-      const label = on ? '쓰는 중' : own ? '쓰기' : c.level ? `${ico('sparkle')} Lv.${c.level}` : `<span class="gem">${GEM}${c.gems}</span>`;
+      const label = on ? '쓰는 중' : own ? '쓰기' : c.level ? `${ico('level')} Lv.${c.level}` : `<span class="gem">${GEM}${c.gems}</span>`;
       return `<button class="item${on ? ' on' : ''}" data-circle="${c.id}">
         <span class="swatch">${circleArt(c)}</span><span class="nm">${c.name}</span><span class="pr${own ? ' own' : ''}">${label}</span></button>`;
     }).join('');
@@ -3783,7 +3812,7 @@
     if (busy) return false;
     busy = true; $('shop-msg').textContent = '결제 진행 중…';
     const r = await Store.buy(product);
-    busy = false;
+    busy = false; Sound.renew(); // the payment sheet may have cut the sound
     $('shop-msg').textContent = r.ok ? '구매가 완료됐어요.' : r.cancelled ? ''
       : r.pending ? '승인을 기다리는 중이에요. 승인되면 알아서 들어와요.' : '결제를 완료하지 못했어요. 잠시 후 다시 시도해 주세요.';
     return !!r.ok;
@@ -3798,7 +3827,7 @@
     $('skin-box-name').textContent = c.name;
     $('skin-box-desc').textContent = c.desc;
     const act = $('skin-box-act');
-    act.innerHTML = on ? '빼기' : own ? '쓰기' : c.level ? `${ico('sparkle')} Lv.${c.level}에 받아요 (지금 Lv.${Level.levelOf(w.stats.xp).level})` : '보석으로 살 수 있어요';
+    act.innerHTML = on ? '빼기' : own ? '쓰기' : c.level ? `${ico('level')} Lv.${c.level}에 받아요 (지금 Lv.${Level.levelOf(w.stats.xp).level})` : '보석으로 살 수 있어요';
     act.classList.toggle('off', !own);
     const gb = $('skin-box-gems'), forGems = !own && !!c.gems;
     gb.classList.toggle('hidden', !forGems);
@@ -3815,7 +3844,7 @@
     const act = $('skin-box-act');
     act.innerHTML = on ? '장착 중' : own ? '장착하기' : ev ? `${mapIco(ev.theme)} 이벤트 별 ${ev.reward.stars}개를 모으면 받아요`
       : set ? `${ico('book')} ${set.name} ${Dex.setFound(w, set)}/${set.entries.length}`
-      : s.level ? `${ico('sparkle')} Lv.${s.level}에 받아요 (지금 Lv.${Level.levelOf(w.stats.xp).level})`
+      : s.level ? `${ico('level')} Lv.${s.level}에 받아요 (지금 Lv.${Level.levelOf(w.stats.xp).level})`
       : price ? `${price} 구매하기` : s.reward === 'gems' ? '보석으로 사요' : '준비 중';
     act.classList.toggle('off', on || (!own && !price));
     // a paid skin's second way in: gems (shop.js buySkin); greyed while the purse is short
@@ -3868,7 +3897,7 @@
     if (busy) return;
     busy = true; $(msgId).textContent = '구매 내역을 확인하는 중…';
     const ok = await Store.restore();
-    busy = false;
+    busy = false; Sound.renew();
     $(msgId).textContent = ok ? '구매 내역을 복원했어요.' : '복원하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요.';
   };
   $('btn-restore').addEventListener('pointerup', restoreInto('shop-msg'));
@@ -3991,7 +4020,7 @@
   (function bootDone() {
     const el = $('boot'); if (!el) return;
     const t0 = performance.now(), logo = document.querySelector('#title .logo');
-    const fonts = document.fonts ? ['46px "Bagel Fat One"', '15px "Gowun Dodum"', '17px "Hi Melody"'].map(f => document.fonts.load(f, '가나다 Dusk')) : [];
+    const fonts = document.fonts ? ['46px "Bagel Fat One"', '20px "Jua"', '15px "Gowun Dodum"', '17px "Hi Melody"'].map(f => document.fonts.load(f, '가나다 Dusk')) : [];
     // Named steps under the bar (tester: "리소스 다운로드, 무결성 검사중 … 로딩때 있지 않아?"), each the real work it names:
     // the fonts; the pictures (the character and every map's picture, decoded); an integrity check that reads every
     // sound effect and the title track and makes sure none is missing or empty; the saved progress. The label shows the

@@ -21,13 +21,13 @@
     { id: 'rush', name: '러시 왕', icon: 'clock', goal: '막판 러시 동안 삼킨 수', unit: '개', steps: [50, 300, 1000], value: c => c.stats.rush || 0 },
     { id: 'fed', name: '배부른 하루', icon: 'face-happy', goal: '한 번도 굶지 않고 끝낸 판', unit: '판', steps: [1, 5, 20], value: c => c.stats.fed || 0 },
     { id: 'combo', name: '콤보 왕', icon: 'bolt', goal: '한 판 최고 콤보', unit: '', steps: [8, 15, 30], value: c => c.stats.combo || 0 },
-    { id: 'shards', name: '빛 조각 수집가', icon: 'sparkle', goal: '주운 빛 조각', unit: '개', steps: [10, 50, 200], value: c => c.stats.shards || 0 },
+    { id: 'shards', name: '빛 조각 수집가', icon: 'shard', goal: '주운 빛 조각', unit: '개', steps: [10, 50, 200], value: c => c.stats.shards || 0 },
     { id: 'checkin', name: '출석왕', icon: 'gift', goal: '출석한 날', unit: '일', steps: [7, 30, 100], value: c => c.daily },
     { id: 'missions', name: '미션 해결사', icon: 'check', goal: '받은 오늘의 미션 보상', unit: '개', steps: [5, 30, 100], value: c => c.stats.missions || 0 },
     { id: 'level', name: '쑥쑥 성장', icon: 'medal', goal: '레벨', unit: '', steps: [5, 10, 20], value: c => c.level },
     { id: 'regions', name: '지역 정복', icon: 'flag', goal: '10레벨을 모두 깬 지역', unit: '곳', steps: [1, 5, 15], value: c => c.regions },
     { id: 'skins', name: '패션왕', icon: 'bag', goal: '모은 스킨', unit: '벌', steps: [3, 6, 10], value: c => c.skins },
-    { id: 'hidden', name: '히든', icon: 'sparkle', secret: [
+    { id: 'hidden', name: '히든', icon: 'key', secret: [
       { name: '경비원 꿀꺽', goal: '경비원을 삼켜요', ok: c => (c.stats.guards || 0) >= 1 },
       { name: '밤의 먹보', goal: '한 판의 밤 동안 30개를 삼켜요', ok: c => (c.stats.night || 0) >= 30 },
       { name: '빌딩 사냥꾼', goal: '한 판에 건물 10채를 삼켜요', ok: c => (c.stats.buildings || 0) >= 10 },

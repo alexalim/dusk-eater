@@ -94,8 +94,8 @@ test('bundled fonts: every @font-face file exists and the OFL license ships with
   const www = path.join(__dirname, '../www');
   const html = fs.readFileSync(path.join(www, 'index.html'), 'utf8');
   const urls = [...html.matchAll(/@font-face[^}]*url\(([^)]+)\)/g)].map(m => m[1]);
-  assert.equal(urls.length, 3); // Bagel Fat One (titles, buttons), Gowun Dodum (reading, numbers), Hi Melody (speech)
-  for (const u of urls) assert.ok(fs.statSync(path.join(www, u)).size > 50000, u);
+  assert.equal(urls.length, 4); // Jua (titles, buttons), Gowun Dodum (reading, numbers), Hi Melody (speech), Bagel Fat One (the logo's letters)
+  for (const u of urls) assert.ok(fs.statSync(path.join(www, u)).size > (u.includes('bagel') ? 1000 : 50000), u);
   assert.match(fs.readFileSync(path.join(www, 'fonts/LICENSE.txt'), 'utf8'), /SIL Open Font License/);
 });
 
