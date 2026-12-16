@@ -940,12 +940,21 @@
     const PART_HALF = { box: 0.5, rbox: 0.5, cyl: 0.5, disc: 0.5, cone: 0.5, sphere: 1, blob: 1, capsule: 2 };
     const objGeo = new T.PlaneGeometry(1, 1); objGeo.translate(0, 0.5, 0);
     const objParts = {}, objMats = {}, objTint = new T.Color(1, 1, 1);
+    const OBJ_FULL = 248 / 256; // how much of its square a painting's longer side fills (tools/objects/pack.py)
     const OBJ_GROW = 1.35, OBJ_GROW_BY = { tree: 0.85, stall: 1.0 }, OBJ_TREES = /tree|pine|palm|acacia|baobab|gyesu|ginkgo|persimmon|topiary|kelp|coral|cactus/; // a painted figure stands a little taller than its parts did, so a person reads at a glance; a tree's painting is all crown, so it keeps nearer its old size
     function objPart(type) {
       if (objParts[type] || !OBJ_ART[type] || !PARTS[type]) return objParts[type];
-      let top = 0; for (const p of PARTS[type]) top = Math.max(top, p.y + p.s[1] * (PART_HALF[p.geo] || 0.5));
-      top *= OBJ_GROW_BY[type] || (OBJ_TREES.test(type) ? 0.85 : /^big/.test(type) ? 1 : OBJ_GROW); // trees are all crown, and the big kinds were already built large
-      return (objParts[type] = { geo: 'sprite', s: [top, top, top], y: 0, color: '#ffffff', sprite: true });
+      // The painting's longer side is the model's: its height (grown a little), or its width when it lies flat. Going by
+      // height alone (until 2026-12-16) drew a towel or a ladder a quarter of its size and a diver twice as big.
+      let top = 0, wide = 0;
+      for (const p of PARTS[type]) {
+        const half = p.geo === 'box' || p.geo === 'rbox' ? 0.5 : 1, at = p.o || [0, 0];
+        top = Math.max(top, p.y + p.s[1] * (PART_HALF[p.geo] || 0.5));
+        wide = Math.max(wide, 2 * (Math.abs(at[0]) + p.s[0] * half), 2 * (Math.abs(at[1]) + p.s[2] * half));
+      }
+      const side = Math.max(top * (OBJ_GROW_BY[type] || (OBJ_TREES.test(type) ? 0.85 : /^big/.test(type) ? 1 : OBJ_GROW)), wide); // trees are all crown, and the big kinds were already built large
+      const tall = side * OBJ_ART[type] / OBJ_FULL; // the height that gives it (a wide painting is shorter than it is long)
+      return (objParts[type] = { geo: 'sprite', s: [tall, tall, tall], y: 0, color: '#ffffff', sprite: true });
     }
     function objMat(type) {
       if (objMats[type]) return objMats[type];
@@ -2049,9 +2058,9 @@
         g.k = g.boss ? g.r / 9 : 1;
         let gg;
         const art = g.boss ? 'boss-' + g.kind : 'guard';
-        if (OBJ_ART[art]) { // a painting stands in for the figure (tools/objects/pack.py), as tall as a guard (26) before the boss scale
+        if (OBJ_ART[art]) { // a painting stands in for the figure (tools/objects/pack.py), a boss as big as its figure was (26 before its own scale), a guard grown like the townspeople
           gg = new T.Group();
-          const pic = new T.Mesh(objGeo, objMat(art)); pic.scale.set(1, 26 * OBJ_GROW, 1); pic.frustumCulled = false;
+          const pic = new T.Mesh(objGeo, objMat(art)); pic.userData.tall = 26 * (g.boss ? 1 : OBJ_GROW) * OBJ_ART[art] / OBJ_FULL; pic.scale.set(pic.userData.tall, pic.userData.tall, 1); pic.frustumCulled = false;
           gg.add(pic);
         } else if (g.boss) gg = bossMesh(g.kind, g.color);
         else {
@@ -2315,7 +2324,10 @@
         if (pic && pic.geometry === objGeo) { // a painted guard or boss: stomps along, and is pulled thin into the mouth
           const h = g.state === 1 ? 0 : Math.abs(Math.sin(t * 5 + g.x * 0.02)), land = (1 - h) ** 6, k = 1 - s;
           pic.position.y = h * 1.6;
-          pic.scale.set(1 + land * 0.08 - k * 0.45, 26 * OBJ_GROW * (1 - land * 0.08 + h * 0.03 + k * 0.6), 1);
+          // a big one in front of Dusk turns see-through, so you never lose yourself behind it
+          const front = g.boss && g.state === 0 && y > player.y && y - player.y < g.r * 3.5 && Math.abs(x - player.x) < g.r * 1.5 + player.r;
+          pic.material.transparent = true; pic.material.opacity += ((front ? 0.55 : 1) - pic.material.opacity) * 0.15; pic.material.depthWrite = !front; // or Dusk's picture, drawn later, would still lose to it
+          pic.scale.set(pic.userData.tall * (1 + land * 0.08 - k * 0.45), pic.userData.tall * (1 - land * 0.08 + h * 0.03 + k * 0.6), 1);
         }
       }
       for (const { src, mesh } of world.beamMeshes) {
@@ -2512,7 +2524,9 @@
         sp.center.set(0.5, c.sky ? -0.12 + Math.sin(t * 1.3 + i) * 0.05 : 0.08);
         sp.position.set(c.x, c.sky ? 2 : 1.5, c.y); sp.scale.set(size, size, 1);
         if (sp.material.depthTest !== !c.sky) { sp.material.depthTest = !c.sky; sp.material.depthWrite = !c.sky; sp.renderOrder = c.sky ? 6 : 0; sp.material.needsUpdate = true; } // over the town, under Dusk (7)
-        sp.material.opacity = c.icon === 'cloud' ? 0.55 : 1; // a drifting cloud lets the ground under it show through
+        const over = !c.sky && c.y > player.y - c.r && Math.hypot(c.x - player.x, c.y - player.y) < c.r * 1.2; // an awning or steam over Dusk lets it show
+        sp.material.opacity = over ? 0.5 : c.icon === 'cloud' ? 0.55 : 1; // a drifting cloud lets the ground under it show through
+        if (!c.sky) sp.material.depthWrite = !over;
       });
       goldRings.count = Math.min(MAX_GOLD, golden.length);
       for (let i = 0; i < goldRings.count; i++) {

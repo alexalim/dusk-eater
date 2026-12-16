@@ -590,6 +590,8 @@
   .gift { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 14px; background: var(--paper-card); box-shadow: 0 2px 0 var(--paper-line); }
   .gift .pic { width: 48px; height: 48px; display: grid; place-items: center; } .gift .pic img, .gift .pic svg { width: 44px; height: 44px; object-fit: contain; }
   .gift b { font-size: 13px; } .gift small { font-size: 12px; color: var(--ink-muted); }
+  .gift { cursor: pointer; } .gift.on { box-shadow: 0 0 0 3px var(--plum-mid); }
+  .ev-prize .big.swap > * { animation: popcard .42s cubic-bezier(.34, 1.56, .64, 1) both; }
   .gift.have { background: var(--star); } .gift.have small { color: var(--ink); }
   .ev-bar { width: 100%; height: 14px; border-radius: 999px; background: var(--paper-dim); box-shadow: inset 0 0 0 2px var(--paper-line); overflow: hidden; }
   .ev-bar i { display: block; height: 100%; border-radius: 999px; background: var(--peach); }
@@ -2577,7 +2579,7 @@
     const beamed = inBeam(player.x, player.y);
     if (beamed) stats.beamHit = true;
     player.lit = beamed || !isShaded(player, null);
-    if (player.lit) { player.r = Math.max(10, player.r - (beamed ? 7 : 1.6) * runSun * dt); stats.lit = true; }
+    if (player.lit) { player.r = Math.max(10, player.r - (beamed ? 7 : 1.1) * runSun * dt); stats.lit = true; }
     if (player.lit && !stats.wasLit) { // once per step into the light; the first two times a run also say so in words
       Sound.sfx.lit();
       if (beamed && !tut && tipOnce('beam')) banner(`${face('surprised')} 등불지기의 불빛은 햇빛보다 빨리 줄어요! 오른쪽 아래 뱉기로 퉤! 하면 등불이 꺼져요`, 3.2, 'bad');
@@ -3248,6 +3250,17 @@
     .map(([at, pic, name, have]) => `<div class="gift${have ? ' have' : ''}"><span class="pic">${pic}</span><b>${name}</b><small>${have ? '받았어요' : `별 ${at}개`}</small></div>`).join('')}</div>
         <div class="ev-bar"><i style="width:${Math.min(100, got / need * 100)}%"></i></div><small>별 ${Math.min(got, need)}/${need}</small></div>
         <div class="pair"><div class="btn ghost" id="btn-ev-prev">« 이전</div><div class="btn" id="btn-ev-go">참여하기</div></div>`;
+      // Tap a gift (or the side and back views) and it takes the big round; the skin is there to begin with.
+      const big = $('ev-body').querySelector('.big'), name = $('ev-body').querySelector('h4'), about = $('ev-body').querySelector('.ev-prize p');
+      const picks = [...$('ev-body').querySelectorAll('.gift')], enlarge = html => { big.innerHTML = html; big.classList.remove('swap'); void big.offsetWidth; big.classList.add('swap'); };
+      picks.forEach((el, k) => el.addEventListener('pointerup', () => {
+        picks.forEach(x => x.classList.toggle('on', x === el));
+        const gem = EVENT_GIFTS[k]; enlarge(gem ? GEM : skinArt(skin));
+        name.textContent = gem ? `보석 ${gem[1]}개` : skin.name;
+        about.textContent = el.classList.contains('have') ? '이미 받았어요.' : `${short} 레벨에서 별을 ${gem ? gem[0] : need}개 모으면 받아요.`;
+      }));
+      picks[picks.length - 1].classList.add('on');
+      $('ev-body').querySelectorAll('.views img').forEach(el => el.addEventListener('pointerup', () => enlarge(el.outerHTML)));
       $('btn-ev-prev').addEventListener('pointerup', () => openEvIntro(ev, 1));
       $('btn-ev-go').addEventListener('pointerup', closeEvIntro);
     }
