@@ -599,44 +599,22 @@
     for (const p of parts) if (p.geo === 'box' && !p.tex && Math.min(...p.s) >= 0.2) p.geo = 'rbox';
   }
 
-  // Canvas textures made once: wall windows by day, a lit-window pattern for night, a roof rim.
-  // Day and night share one 4×4 cell layout so they use the same UVs.
+  // Building walls and roofs, painted (img/bld, tools/buildings/pack.py), near white: the building's color is multiplied in.
+  // A wall has 4×4 window cells and a lit_ twin with the same panes for the night. Each is read the first time a map uses it;
+  // until then it is blank (the night twin: dark).
+  const BLANK_WALL = '#121212';
   function makeTextures() {
-    const mk = draw => {
-      const c = document.createElement('canvas'); c.width = c.height = 256;
-      draw(c.getContext('2d'));
-      const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4;
+    const mk = (size, fill, src) => {
+      const c = document.createElement('canvas'); c.width = c.height = size;
+      const g = c.getContext('2d'); g.fillStyle = fill; g.fillRect(0, 0, size, size);
+      const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; // seen at a slant: less blur, no crawl
+      if (src) { const img = new Image(); img.onload = () => { g.clearRect(0, 0, size, size); g.drawImage(img, 0, 0, size, size); t.needsUpdate = true; }; img.src = `img/bld/${src}.webp`; }
       return t;
     };
-    const cells = (g, wall, win) => {
-      g.fillStyle = wall; g.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = win(); g.fillRect(i * 64 + 14, j * 64 + 16, 36, 30); }
-    };
-    let seed = 7;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const made = {};
     return {
-      windows: mk(g => cells(g, '#ffffff', () => '#8796ad')),
-      plain: mk(g => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); }),
-      lit: mk(g => cells(g, '#121212', () => (rnd() < 0.55 ? '#ffffff' : '#262626'))),
-      dark: mk(g => { g.fillStyle = '#121212'; g.fillRect(0, 0, 256, 256); }),
-      planks: mk(g => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#d6d6d6'; for (let x = 0; x < 256; x += 32) g.fillRect(x, 0, 3, 256); }),
-      roof: mk(g => { g.fillStyle = '#c8c8c8'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#ffffff'; g.fillRect(12, 12, 232, 232); }),
-      // Per-theme walls (multiplied by the wall color) and roof shapes (multiplied by the roof color).
-      glass: mk(g => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#9cc0e6'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) g.fillRect(i * 64 + 4, j * 64 + 4, 56, 56); }),
-      brick: mk(g => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#d2c4bc';
-        for (let y = 0; y < 256; y += 16) { g.fillRect(0, y, 256, 3); for (let x = (y / 16) % 2 ? 0 : 16; x < 256; x += 32) g.fillRect(x, y, 3, 16); } }),
-      adobe: mk(g => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256);
-        for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i * 7 + j * 3) % 3 !== 1) { g.fillStyle = '#5a4634'; g.fillRect(i * 64 + 22, j * 64 + 18, 20, 26); g.fillStyle = '#e4d6bd'; g.fillRect(i * 64 + 18, j * 64 + 14, 28, 4); } }),
-      hanok: mk(g => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256);
-        for (let j = 0; j < 4; j++) { g.fillStyle = '#7a5433'; g.fillRect(0, j * 64, 256, 7); // lintel beam
-          for (let i = 0; i < 4; i++) { g.fillStyle = '#6b4a2b'; g.fillRect(i * 64, j * 64, 9, 64); // post
-            g.fillStyle = '#8a6a3a'; g.fillRect(i * 64 + 18, j * 64 + 16, 34, 44); g.fillStyle = '#e9d9b8'; g.fillRect(i * 64 + 21, j * 64 + 19, 28, 38); // lattice door
-            g.fillStyle = '#8a6a3a'; for (let k = 0; k < 3; k++) { g.fillRect(i * 64 + 21 + k * 10 + 7, j * 64 + 19, 2, 38); g.fillRect(i * 64 + 21, j * 64 + 19 + k * 12 + 10, 28, 2); } } } }),
-      corrugated: mk(g => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#cfcfcf'; for (let x = 0; x < 256; x += 10) g.fillRect(x, 0, 3, 256); g.fillStyle = '#b89a7a'; g.fillRect(0, 118, 256, 6); }),
-      concrete: mk(g => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = '#3a3a3a'; g.fillRect(i * 64 + 7, j * 64 + 8, 50, 40); g.fillStyle = '#d6d2c8'; g.fillRect(i * 64 + 7, j * 64 + 48, 50, 4); } }),
-      shingles: mk(g => { g.fillStyle = '#f2f2f2'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#d6d6d6'; for (let y = 0; y < 256; y += 24) g.fillRect(0, y, 256, 4); }),
-      tiles: mk(g => { g.fillStyle = '#ececf0'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#b4b6be'; for (let x = 0; x < 256; x += 14) g.fillRect(x, 0, 4, 256); g.fillStyle = '#c8cad2'; for (let y = 0; y < 256; y += 28) g.fillRect(0, y, 256, 3); }),
-      snowroof: mk(g => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#e4ebf3'; for (let y = 20; y < 256; y += 40) g.fillRect(0, y, 256, 5); }),
+      dark: mk(4, BLANK_WALL),
+      paint: name => made[name] || (made[name] = mk(512, name.startsWith('lit_') ? BLANK_WALL : '#ffffff', name)),
     };
   }
   const WIN_W = 14, WIN_H = 12; // world units per window cell
@@ -652,8 +630,8 @@
       const out = (a[0] + b[0] + c[0]) / 3 - ctr[0], outy = (a[1] + b[1] + c[1]) / 3 - ctr[1], outz = (a[2] + b[2] + c[2]) / 3 - ctr[2];
       const pts = n[0] * out + n[1] * outy + n[2] * outz < 0 ? [a, c, b] : [a, b, c];
       if (n[0] * out + n[1] * outy + n[2] * outz < 0) n = n.map(x => -x);
-      const sideways = Math.abs(n[0]) > Math.abs(n[2]);
-      for (const p of pts) { pos.push(...p); nor.push(...n); uv.push(((sideways ? p[2] : p[0]) + 0.5) * 4, ((sideways ? p[0] : p[2]) + 0.5) * 4); }
+      const sideways = Math.abs(n[0]) > Math.abs(n[2]), upright = Math.abs(n[1]) < 0.1; // upright: a gable's end
+      for (const p of pts) { pos.push(...p); nor.push(...n); uv.push(((sideways ? p[2] : p[0]) + 0.5) * 1.5, (upright ? p[1] : 0.5 - Math.abs(sideways ? p[0] : p[2])) * 1.5); } // v 0 at the eave, so each tile's thick edge points down
     };
     const quad = (a, b, c, d) => { tri(a, b, c); tri(a, c, d); };
     const A = [-.5, 0, -.5], B = [.5, 0, -.5], C = [.5, 0, .5], D = [-.5, 0, .5];
@@ -1532,6 +1510,25 @@
     // Hard things (ground, roads, buildings, roofs) are matte clay; soft things (props, people, animals, guards) stay felt.
     function lambert(color, extra, mode = 'clay') { return felt(new T.MeshLambertMaterial(Object.assign({ color: col(color) }, extra)), mode); }
 
+    // A painted wall's windows and beams (alpha 0.5, tools/buildings/pack.py) keep their own colors; the rest takes the
+    // building's. Without this a red house had red glass. The walls we see are always on the shade side, where wood and glass
+    // turned the same violet gray: by day (ownGlow) they carry some light of their own.
+    const ownGlow = { value: 0 };
+    function ownColors(mat) {
+      const base = mat.onBeforeCompile, key = mat.customProgramCacheKey();
+      mat.customProgramCacheKey = () => key + '-own';
+      mat.onBeforeCompile = (sh, gl) => {
+        base(sh, gl);
+        sh.uniforms.ownGlow = ownGlow;
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float ownGlow;')
+          .replace('#include <map_fragment>', `vec4 paintT = texture2D(map, vUv); float paintK = clamp(paintT.a * 2.0 - 1.0, 0.0, 1.0);
+          diffuseColor.rgb = paintT.rgb * mix(vec3(1.0), diffuseColor.rgb, paintK);`)
+          .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          if (ownGlow > 0.0) totalEmissiveRadiance = mix(paintT.rgb * ownGlow, totalEmissiveRadiance, paintK);`);
+      };
+      return mat;
+    }
+
     function build(w) {
       artWarm = false; // a new world: its lights may differ, so the hidden body is compiled again (draw)
       disposeGroup();
@@ -1735,8 +1732,7 @@
       // The theme's look: which wall texture, and what color the walls take (default: the roof color lightened).
       const look = w.stage.look || {};
       const WALL_BASE = { glass: '#cfe3f5', brick: '#b86a4e', adobe: '#e9d3a8', hanok: '#f3e7cf', concrete: '#b9b7b0' };
-      const wallKindOf = b => b.plain && !look.wall ? 'planks' : look.wall || 'windows';
-      const litAtNight = k => k === 'windows' || k === 'glass';
+      const wallKindOf = b => b.ride ? 'corrugated' : b.plain && !look.wall ? 'planks' : look.wall === 'windows' && look.roof === 'gable' && b.h < 60 ? 'shop' : look.wall || 'windows'; // a town's low houses are shops
       const massMats = {};
       for (const b of w.buildings) {
         if (b.wall) continue; // courtyard walls are instanced below
@@ -1768,15 +1764,15 @@
           // walls take more of the roof's color than before: saturated blocks, each building its own hue
           const wallCol = WALL_BASE[kind] ? col(WALL_BASE[kind]).lerp(col(b.roof), kind === 'glass' ? 0.3 : 0.3)
             : col(b.roof).lerp(col('#ffffff'), kind === 'pastel' ? 0.4 : 0.25);
-          const glow = wallCol.clone().multiplyScalar(0.35);
-          const map = { windows: TEX.windows, planks: TEX.planks, pastel: TEX.planks, glass: TEX.glass, brick: TEX.brick, adobe: TEX.adobe,
-            hanok: TEX.hanok, corrugated: TEX.corrugated, concrete: TEX.concrete }[kind] || TEX.windows;
-          const wall = b.crane ? lambert(wallCol, { emissive: glow }) : lambert(wallCol, { map, emissive: glow, emissiveMap: TEX.plain });
-          wall.userData.day = glow; wall.userData.night = litAtNight(kind) ? TEX.lit : TEX.dark;
+          const glow = wallCol.clone().multiplyScalar(0.42);
+          const map = b.crane ? null : TEX.paint(kind);
+          const wall = b.crane ? lambert(wallCol, { emissive: glow }) : lambert(wallCol, { map, emissive: glow, emissiveMap: map });
+          if (map) ownColors(wall);
+          wall.userData.day = glow; wall.userData.night = b.crane || kind === 'corrugated' ? TEX.dark : TEX.paint('lit_' + kind); // sheet metal has no windows
           if (!b.crane) w.wallMats.push(wall);
           // clay, never knit: knit stitches over the roof's own lines made a fine checker that crawled as the camera moved
           // (tester, build 69: "every map's roofs flicker")
-          const roof = lambert(b.roof, b.crane ? {} : { map: TEX.roof });
+          const roof = lambert(b.roof, b.crane ? {} : { map: TEX.paint('roof') });
           // Cranes use the shared six-face box (+x -x +y -y +z -z); other buildings their own two-group box.
           mats[key] = { roof, faces: b.crane ? [wall, wall, roof, wall, wall, wall] : [wall, roof] };
         }
@@ -1847,11 +1843,11 @@
       const roofed = w.buildings.filter(b => !b.crane && !b.wall && !b.mass); // a mass has no roof
       if (ROOFS[look.roof] && roofed.length) {
         const list = roofed;
-        const roofMat = lambert('#ffffff', { map: look.snow ? TEX.snowroof : look.roof === 'flat' ? TEX.roof : look.roof === 'gable' ? TEX.shingles : TEX.tiles }); // clay, as above
+        const roofMat = lambert('#ffffff', { map: TEX.paint(look.snow ? 'snowroof' : look.roof === 'gable' ? 'shingles' : 'tiles') }); // clay, as above
         const capMat = lambert('#e6e4e0'); // pale ridge cap, hip lines and eave edges of a hanok roof; the second geometry group
         const im = new T.InstancedMesh(ROOFS[look.roof], look.roof === 'hanok' ? [roofMat, capMat] : roofMat, list.length);
         im.receiveShadow = true; im.frustumCulled = false;
-        list.forEach((b, i) => { b.roofIM = im; b.roofIdx = i; im.setColorAt(i, look.snow ? col('#f7f9fc').lerp(col(b.roof), 0.15) : col(b.roof)); });
+        list.forEach((b, i) => { b.roofIM = im; b.roofIdx = i; im.setColorAt(i, look.snow ? col('#dde4ee').lerp(col(b.roof), 0.12) : col(b.roof)); });
         im.instanceColor.needsUpdate = true;
         group.add(im); w.roofIM = im; w.roofMats.push(roofMat);
         if (look.base) { // a stone platform under each building (기단), a shade lighter than the ground
@@ -2230,6 +2226,7 @@
         world.paintMat.color.set('#6f6c92'); world.curbMat.color.set('#4b4868');
         if (world.lawnMat) world.lawnMat.color.set('#2c4a40');
         for (const m of world.roofMats) m.emissive.set(0x1c1606);
+        ownGlow.value = 0;
         for (const m of world.wallMats) { m.emissiveMap = m.userData.night; m.emissive.copy(NIGHT_WINDOWS); }
         world.lampMat.color.set('#ffe2a0'); world.haloMat.opacity = 0.28;
         objTint.set(0x8d8ab8); // painted figures dim into the night with everything else
@@ -2247,7 +2244,8 @@
         world.paintMat.color.set('#faf6ee'); world.curbMat.color.set(world.curbDay);
         if (world.lawnMat) world.lawnMat.color.set(world.stage.lawn);
         for (const m of world.roofMats) m.emissive.set(0x000000);
-        for (const m of world.wallMats) { m.emissiveMap = TEX.plain; m.emissive.copy(m.userData.day); }
+        ownGlow.value = 0.45;
+        for (const m of world.wallMats) { m.emissiveMap = m.map; m.emissive.copy(m.userData.day); }
         world.lampMat.color.set('#d8d4c8'); world.haloMat.opacity = 0;
         objTint.set(0xffffff).lerp(col('#ffd2b0'), lowSun * 0.5); // a painting keeps its own colors, warmer as the sun sinks
         // Stable shadows (TestFlight: "buildings flicker" on a big, wide view): the shadow box grows in 10% steps
