@@ -986,7 +986,7 @@
             #endif
             vec4 mvPosition = modelViewMatrix * vec4(objC, 1.0);
             mvPosition.xy += position.xy * objS / objFill; // x: width, y: height (a squash or a stretch)
-            if (objSway > 0.0) { // wind (2026-12-16): a gust crosses the map now and then, and leaves flutter in it; the foot stays put
+            if (objSway > 0.0) { // wind (2026-12-16; the gust is core.js gustAt, change both): a gust crosses the map now and then, and leaves flutter in it; the foot stays put
               float at = objC.x * 0.011 + objC.z * 0.007, own = fract(sin(dot(objC.xz, vec2(12.99, 78.23))) * 437.5) * 6.28;
               float gust = smoothstep(-0.2, 1.0, sin(objT * 0.43 - at) * sin(objT * 0.27 - at * 0.6 + 1.7));
               float lean = gust * (0.75 + 0.25 * sin(objT * 2.3 + own)) + 0.22 * sin(objT * 0.9 + own) * sin(objT * 0.37 + own * 1.9);

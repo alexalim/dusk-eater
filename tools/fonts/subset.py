@@ -1,7 +1,7 @@
 # Rebuilds www/fonts/*.woff: the KS X 1001 Hangul (2,350 common syllables) plus every character the game's sources use.
 # Usage: python3 tools/fonts/subset.py <dir with any of GowunDodum-Regular.ttf, BagelFatOne-Regular.ttf, HiMelody-Regular.ttf>
 #   from github.com/google/fonts (ofl/gowundodum, ofl/bagelfatone, ofl/himelody); a face whose source is not there is left as
-#   it is. HS SanTokki ships as downloaded, not subset.
+#   it is.
 # Re-run after adding text with a rare Hangul syllable, or it falls back to the system font.
 import glob, os, sys
 from fontTools import subset

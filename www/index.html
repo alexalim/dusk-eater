@@ -22,31 +22,22 @@
     --paper: #fff9f0; --paper-card: #fff3e2; --paper-dim: #f3e4cf; --paper-line: #e8d5be;
     --ink: #2f2447; --ink-muted: #776891; --plum: #3a2860; --plum-mid: #5b4290; --peach: #ff9e7d;
     --font: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-    --display: 'HS SanTokki', var(--font);
-    --title: 'Bagel Fat One', var(--display); /* the big words: screen titles, the end of a run, combos and streaks */
+    --title: 'Bagel Fat One', var(--font); /* the big words and the buttons: screen titles, the end of a run, combos */
     --say: 'Hi Melody', var(--font); /* what Dusk says: the tutorial's bubble, the talk bubble, the "출발!" over a level */
   }
-  /* Display face: one weight only, so never fake-bolded. No text under 12 px (tester: small text did not read), but
-     the tiny tags on level nodes. Only numbers and the big buttons (tester, 2026-12-08: "토끼 폰트를 좀 덜어야 겠다",
-     "화면이 좀 어수선해 보여"); labels, chips, goals, banners and names read in the body face. */
-  h1, h2, .btn, .gain, .badge, #btn-pause, .node .num, .hex, .rw, .gem, .item .pr, #end-title, #result {
-    font-family: var(--display); font-weight: 400; font-synthesis: none; }
-  /* Fonts (fonts/LICENSE.txt), four faces the testers picked, each one weight (every weight maps to it, nothing is
-     fake-bolded: a smeared bold is worse than none):
-       Bagel Fat One (--title)  the big words: screen titles, the end of a run, combos, streaks (tester: the old title face
-                                "안 귀여운 것 같아"); plump, so it holds up under the 2 px outline. Small names (region and level
-                                names, the score line) stay on SanTokki: under ~20 px its counters close up.
-       HS SanTokki 2.0 (--display)  numbers and the big buttons only (it was on every label too: too busy)
-       Gowun Dodum (--font)     reading text
+  /* Three faces (fonts/LICENSE.txt), each one weight: every weight maps to it and nothing is fake-bolded (a smeared bold
+     is worse than none). HS SanTokki, the bouncy face of the numbers and buttons, went on 2026-12-16 ("토끼체 빼자.
+     어수선해 보여"; two weeks before it had already left the labels). No text under 12 px but the tags on level nodes.
+       Bagel Fat One (--title)  the big words and the buttons, never a lone number: its 0 closes up into a blob
+       Gowun Dodum (--font)     everything that is read, and every number
        Hi Melody (--say)        Dusk's own words in speech bubbles; thin, so never outlined
-     SanTokki ships exactly as downloaded; the other three are subset (tools/fonts/subset.py).
-     The loading screen's two faces are `block`: its words wait a moment for them instead of showing in a plain face
-     and then jumping (tester: "폰트 등 적용 않은 순수 화면 먼저 보이고 … 깜빡"). */
+     All three are subset (tools/fonts/subset.py). The loading screen's faces are `block`: its words wait a moment for
+     them instead of showing in a plain face and then jumping (tester: "폰트 등 적용 않은 순수 화면 먼저 보이고 … 깜빡"). */
+  h1, h2, .btn, #end-title, .gain, .badge, .hex, .rw, .gem, .item .pr, .node .num, #btn-pause, #result { font-weight: 400; font-synthesis: none; }
   @font-face { font-family: 'Bagel Fat One'; src: url(fonts/bagel-fat-one.woff) format('woff'); font-weight: 100 900; font-display: block; }
-  @font-face { font-family: 'HS SanTokki'; src: url(fonts/HSSanTokki2.0.ttf) format('truetype'); font-weight: 100 900; font-display: block; }
   @font-face { font-family: 'Hi Melody'; src: url(fonts/hi-melody.woff) format('woff'); font-weight: 100 900; size-adjust: 115%; font-display: swap; }
-  h1, h2, #end-title { font-family: var(--title); } /* and #hitcount, #streak, .lvhead, #twist h4 where they are styled */
-  @font-face { font-family: 'Gowun Dodum'; src: url(fonts/gowun-dodum.woff) format('woff'); font-weight: 100 900; size-adjust: 106%; font-display: swap; }
+  h1, h2, #end-title, .btn { font-family: var(--title); } /* and #hitcount, #streak, .lvhead, #twist h4 where they are styled */
+  @font-face { font-family: 'Gowun Dodum'; src: url(fonts/gowun-dodum.woff) format('woff'); font-weight: 100 900; size-adjust: 106%; font-display: block; }
   html, body {
     margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
     font-family: var(--font); font-weight: 700; font-synthesis: none; /* one weight (see the fonts above) */
@@ -75,7 +66,7 @@
   #hudcard::after { content: ''; position: absolute; left: 50%; top: -9px; width: 22px; height: 22px; margin-left: -11px;
     background: url(img/ui/sparkle.svg) center / 15px no-repeat, var(--paper); border: 2px solid var(--paper-line); border-radius: 50%; } /* a star: the moon on the bar alone means night */
   .sunrow { display: flex; align-items: center; gap: 8px; }
-  #clock { min-width: 72px; white-space: nowrap; text-align: right; font: 15px var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+  #clock { min-width: 72px; white-space: nowrap; text-align: right; font: 15px var(--font); color: var(--ink); font-variant-numeric: tabular-nums; }
   #clock.low { color: var(--danger); }
   #clock.night { color: var(--plum-mid); }
   /* where night begins on the day bar (tester: "show when the evening starts, how long is left"): a moon on a stalk */
@@ -93,17 +84,17 @@
     font-variant-numeric: tabular-nums; }
   .pill { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px;
     background: var(--paper); color: var(--ink); border: 2px solid var(--paper-line); box-shadow: 0 3px 0 rgba(53,41,87,.3); }
-  #size { justify-self: start; font: 13px var(--display); color: var(--ink-muted); transform-origin: left center; }
+  #size { justify-self: start; font: 13px var(--font); color: var(--ink-muted); transform-origin: left center; }
   #size.pop { animation: pop .28s ease-out; } /* each whole metre grown */
   #goals span.just { animation: goalpop .5s ease-out; } /* a mission chip the moment it turns gold */
   @keyframes goalpop { 30% { transform: scale(1.3) rotate(-4deg); } 60% { transform: scale(.95) rotate(2deg); } 100% { transform: scale(1); } }
   #size::before { content: ''; display: inline-block; width: 15px; height: 15px; margin-right: 3px; vertical-align: -2px; background: url(img/ui/grow.svg) center / contain no-repeat; }
   #score-pill { position: relative; display: inline-flex; align-items: center; }
-  #score { font: 24px var(--display); color: var(--ink); }
+  #score { font: 25px var(--font); color: var(--ink); }
   #score::before { content: ''; display: inline-block; width: 21px; height: 21px; margin-right: 5px; vertical-align: -3px; background: url(img/ui/goldcoin.svg) center / contain no-repeat; } /* points are coins: the stars are the goals below */
   #score.pop { animation: pop .28s ease-out; }
   @keyframes pop { 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
-  .gain { position: absolute; right: 8px; top: 100%; color: var(--star); font: 16px var(--display);
+  .gain { position: absolute; right: 8px; top: 100%; color: var(--star); font: 16px var(--font);
     text-shadow: 0 2px 0 rgba(0,0,0,.4); pointer-events: none; animation: gain .8s ease-out forwards; }
   @keyframes gain { from { opacity: 1; transform: translateY(0) scale(1.1); } to { opacity: 0; transform: translateY(-34px) scale(.9); } }
   /* Each mission chip fills like a progress bar (--p) and turns gold with a check when done. */
@@ -173,7 +164,7 @@
   @keyframes glint { 0% { transform: translate(0, 0) scale(1.3); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(.1); opacity: 0; } }
   /* "냠"/"꿀꺽!" words and hearts that pop off the body: text particles, so they override the square #burst i look */
   #burst i.yum, #burst i.heart { width: auto; height: auto; margin: 0; background: none; border-radius: 0; white-space: nowrap; transform: translate(-50%, -50%);
-    font: 900 18px var(--display); color: var(--c); -webkit-text-stroke: 1px rgba(60,20,90,.55); text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+    font: 900 18px var(--font); color: var(--c); -webkit-text-stroke: 1px rgba(60,20,90,.55); text-shadow: 0 2px 0 rgba(0,0,0,.25); }
   #burst i.yum { animation: yum .8s cubic-bezier(.2,.9,.3,1) forwards; }
   #burst i.yum.nope { font-size: 17px; --c: #e9e4f2 !important; opacity: .9; } /* "아직 커요!": something too big for now */
   #burst i.yum.big { font-size: 32px; -webkit-text-stroke: 1.5px rgba(60,20,90,.6); animation-duration: 1s; }
@@ -195,7 +186,7 @@
   #burst i.heart::before, #burst i.heart::after { content: ''; position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: var(--c); }
   #burst i.heart::before { left: 0; top: calc(var(--s) / -2); } #burst i.heart::after { left: calc(var(--s) / 2); top: 0; }
   @keyframes heart { 0% { transform: translate(-50%, -50%) rotate(-45deg) scale(.3); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) - 30px)) rotate(-45deg) scale(1.1); opacity: 0; } }
-  #combo { position: absolute; right: 6px; top: calc(100% + 5px); white-space: nowrap; font: 13px var(--display); color: #7debff; text-shadow: 0 1px 0 rgba(0,0,0,.5), 0 0 6px rgba(20,10,40,.8); }
+  #combo { position: absolute; right: 6px; top: calc(100% + 5px); white-space: nowrap; font: 13px var(--font); color: #7debff; text-shadow: 0 1px 0 rgba(0,0,0,.5), 0 0 6px rgba(20,10,40,.8); }
   #combo.pop { animation: pop .25s ease-out; }
   #hunger-pill.starve { background: #c0392b; border-color: #fff; color: #fff; animation: rushpulse .4s ease-in-out infinite alternate; }
   #score.rush { color: #d9820a; }
@@ -422,7 +413,7 @@
   .lvbar, .xpbar { position: relative; height: 6px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
   .lvbar i, .xpbar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, #b78cff, #ffd25c); }
   .xpbox { width: min(100%, 300px); display: flex; flex-direction: column; gap: 6px; }
-  .xprow { display: flex; justify-content: space-between; font-family: var(--display); font-size: 16px; }
+  .xprow { display: flex; justify-content: space-between; font-family: var(--font); font-size: 16px; }
   #end-xp-gain { color: var(--star); }
   /* Onboarding: progress bar, the character talking, one card, one button. */
   .obtalk { display: flex; align-items: center; gap: 12px; width: min(100%, 340px); margin-top: 12px; }
@@ -474,7 +465,7 @@
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 320px); }
   .stat { background: linear-gradient(160deg, rgba(91,66,144,.62), rgba(58,40,96,.78)); border: 2px solid rgba(214,194,255,.16);
     border-radius: 16px; box-shadow: 0 4px 0 rgba(20,12,40,.6); padding: 10px 4px 8px; }
-  .stat b { display: block; font-family: var(--display); font-weight: 400; font-size: 21px; color: var(--star); line-height: 1.1; }
+  .stat b { display: block; font-family: var(--font); font-weight: 400; font-size: 21px; color: var(--star); line-height: 1.1; }
   .stat small { font-size: 12px; color: var(--muted); }
   /* each tile leads with a picture, and the rewards line is a row of picture pills (tester: icons, not prose) */
   .stat .ico { display: block; width: 26px; height: 26px; margin: 0 auto 4px; }
@@ -514,7 +505,7 @@
   .lvroad { display: flex; flex-direction: column; gap: 8px; }
   .lvstep { display: flex; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 14px; background: var(--paper-card); box-shadow: 0 2px 0 var(--paper-line); }
   .lvstep.lock { opacity: .55; }
-  .lvstep .lvn { flex: none; width: 48px; font-family: var(--display); font-size: 17px; color: var(--plum-mid); text-align: center; }
+  .lvstep .lvn { flex: none; width: 48px; font-family: var(--font); font-size: 17px; color: var(--plum-mid); text-align: center; }
   .lvstep .swatch { flex: none; width: 40px; height: 40px; }
   .lvstep ul { margin: 0; padding-left: 16px; font-size: 13px; color: #4a3d66; }
   .twist-body { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 12px; }
@@ -527,7 +518,7 @@
   .days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .day { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px 6px; border-radius: 14px;
     background: var(--paper-card); border: 2px dashed var(--paper-line); box-shadow: 0 3px 0 #e5d1b8; font-size: 12px; font-weight: 800; color: #4a3d66; }
-  .day b { font-family: var(--display); font-weight: 400; font-size: 13px; color: var(--plum-mid); }
+  .day b { font-family: var(--font); font-weight: 400; font-size: 13px; color: var(--plum-mid); }
   .day .ico { width: 30px; height: 30px; margin: 2px 0; }
   .day.got { background: var(--paper-dim); color: #a595b5; box-shadow: none; } .day.got > * { opacity: .45; }
   .day.got::after { content: ''; position: absolute; inset: 0; margin: auto; width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; rotate: -14deg;
@@ -598,29 +589,31 @@
   .event-note .chip { margin-left: 6px; padding: 1px 9px; font-size: 12px; cursor: pointer; }
   /* Level picker (Duolingo-style): a region card pinned on top, its ten levels as round nodes down a winding path with the
      character sitting by the level you are on, and the chosen level's sheet docked at the bottom. */
-  #select { gap: 12px; padding-bottom: 46vh; justify-content: flex-start; } /* the docked sheet covers the bottom */
+  #select { gap: 12px; padding-bottom: 38vh; justify-content: flex-start; } /* the docked sheet covers the bottom */
   #map { width: min(100%, 380px); display: flex; flex-direction: column; gap: 14px; flex: none; }
   .levels { position: relative; height: calc(var(--rows) * 66px + 12px); margin-top: 26px; }
   /* the region's scenery: a panel in the map's ground colors, and two big pictures of the place beside the road */
   .levels .scene { position: absolute; inset: -18px -4px -10px; border-radius: 28px; pointer-events: none;
-    /* solid: the game behind (and the big character standing in it) showed through as a muddy, blurry shape */
-    background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--tint) 44%, #2c2244), transparent 70%),
-      linear-gradient(180deg, color-mix(in srgb, var(--tint) 30%, #2c2244), color-mix(in srgb, var(--tint2) 24%, #211a33));
-    border: 2px solid color-mix(in srgb, var(--tint) 45%, transparent); box-shadow: inset 0 2px 0 rgba(255,255,255,.1); }
+    /* a sheet of picture-book paper washed in the map's ground colors (2026-12-16: the dark gray panel sat apart from the
+       painted landmarks on it), with a stitched line inside like the windows' */
+    background: radial-gradient(90% 40% at 22% 12%, rgba(255,255,255,.55), transparent 70%), radial-gradient(80% 36% at 82% 62%, rgba(255,255,255,.4), transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--tint) 38%, var(--paper)), color-mix(in srgb, var(--tint2) 46%, var(--paper-dim)));
+    border: 4px solid var(--paper); box-shadow: 0 5px 0 rgba(20,12,40,.35), inset 0 0 0 2px color-mix(in srgb, var(--tint) 45%, transparent); }
+  .levels .scene::after { content: ''; position: absolute; inset: 7px; border: 2px dashed rgba(91,66,144,.22); border-radius: 20px; }
   .levels .landmark { position: absolute; width: 132px; height: 132px; top: calc(var(--k) * 66px + 29px); left: calc(50% + var(--side) * 27%); translate: -50% -50%;
-    opacity: .8; pointer-events: none; filter: drop-shadow(0 6px 0 rgba(20,12,40,.3)); } /* buildings and places stand still (they used to float) */
-  .levels .landmark.far { width: 104px; height: 104px; opacity: .6; }
+    opacity: .95; pointer-events: none; filter: drop-shadow(0 5px 0 rgba(60,40,30,.16)); } /* buildings and places stand still (they used to float) */
+  .levels .landmark.far { width: 104px; height: 104px; opacity: .85; }
   /* a painted landmark (256 px, tools/map/pack.py; the rendered tiles are 128) is the region's picture: shown nearly whole */
-  .levels .landmark.art { width: 150px; height: 150px; opacity: .95; } .levels .landmark.art.far { width: 116px; height: 116px; opacity: .7; }
-  .region .rbar { display: block; width: 120px; height: 6px; margin: 4px auto 0; border-radius: 999px; background: rgba(255,255,255,.22); overflow: hidden; }
+  .levels .landmark.art { width: 150px; height: 150px; opacity: .95; } .levels .landmark.art.far { width: 116px; height: 116px; opacity: .9; }
+  .region .rbar { display: block; width: 130px; height: 6px; margin: 4px auto 0; border-radius: 999px; background: rgba(255,255,255,.22); overflow: hidden; }
   .region .rbar i { display: block; height: 100%; background: linear-gradient(90deg, #ffd25c, #fff0b0); }
-  .region small.rule { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; }
+  .region small.rule { display: none; } /* told by the level sheet's tag and the region's page; twice on one screen was clutter */
   .region small.rule .ico { width: 13px; height: 13px; margin: 0; }
   .levels .path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .levels .path polyline { fill: none; stroke: rgba(214,194,255,.38); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 17; vector-effect: non-scaling-stroke; }
-  .levels .path polyline.done { stroke: #ffd166; }
+  .levels .path polyline { fill: none; stroke: rgba(120,92,70,.3); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 17; vector-effect: non-scaling-stroke; }
+  .levels .path polyline.done { stroke: #f08a5d; }
   .node { position: absolute; left: calc(50% + var(--x) * 1%); top: calc(var(--k) * 66px); transform: translateX(-50%); width: 58px; height: 58px; border-radius: 50%;
-    box-shadow: 0 5px 0 rgba(0,0,0,.3), inset 0 -6px 0 rgba(53,41,87,.16), inset 0 5px 0 rgba(255,255,255,.4); }
+    box-shadow: 0 0 0 3px #fff, 0 6px 0 2px rgba(60,40,30,.22), inset 0 -6px 0 rgba(53,41,87,.12); }
   .node.boss { width: 72px; height: 72px; top: calc(var(--k) * 66px - 7px); }
   .node .say { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); padding: 5px 11px; border-radius: 10px; background: #fff; color: #2a1a05;
     font: 14px var(--say); white-space: nowrap; box-shadow: 0 2px 0 rgba(0,0,0,.25); animation: bob 3.2s ease-out infinite; }
@@ -651,9 +644,8 @@
   .node .num { font-size: 18px; font-weight: 900; line-height: 1; }
   .node .stars { font-size: 12px; letter-spacing: 0; color: #2a1a05; }
   .node .stars .off { color: rgba(42,26,5,.25); }
-  .node.sel { box-shadow: 0 0 0 3px var(--star), 0 0 16px rgba(255,210,92,.55); }
-  .levels .node.locked { background: #635b85; color: rgba(255,255,255,.8); /* lighter, with a ring: on the dark panel the old gray sank */
-    box-shadow: 0 4px 0 rgba(0,0,0,.28), inset 0 0 0 2px rgba(255,255,255,.22); }
+  .node.sel { box-shadow: 0 0 0 4px #fff, 0 0 0 8px #f08a5d, 0 9px 0 6px rgba(60,40,30,.18); }
+  .levels .node.locked { background: #cfc4d8; color: #8b7ca3; box-shadow: 0 4px 0 #b3a5c2, inset 0 0 0 2px rgba(255,255,255,.5); }
   .node.locked svg { width: 18px; height: 18px; }
   .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; } .tabs .chip { flex: none; } /* a test build lists every event: the row scrolls */
   .panel { width: min(100%, 380px); box-sizing: border-box; padding: 16px; border-radius: 16px; background: var(--card);
@@ -673,8 +665,8 @@
   .tabs .chip.on { background: var(--star); color: #2a1a05; }
   .event-note { font-size: 13px; font-weight: 700; color: var(--star); text-align: left; word-break: keep-all; }
   .node.xmas { background: #e05a5a; color: #fff6e8; } .node.xmas .stars, .node.xmas .stars .off { color: #fff6e8; }
-  .pager { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px; border-radius: 18px; font-weight: 800;
-    background: linear-gradient(135deg, var(--plum-mid), #8a6bd0); color: var(--paper); box-shadow: 0 4px 0 var(--plum); position: sticky; top: 0; z-index: 2; }
+  .pager { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px 9px; border-radius: 18px; font-weight: 800;
+    background: var(--plum-mid); color: var(--paper); box-shadow: 0 4px 0 var(--plum); position: sticky; top: 0; z-index: 2; }
   .pager .chip { background: rgba(255,255,255,.2); color: #fff; }
   .region { display: flex; flex-direction: column; align-items: center; gap: 1px; flex: 1; min-width: 0; }
   .region b { font-family: var(--font); font-weight: 400; font-size: 18px; }
@@ -688,6 +680,8 @@
   .sheet .name { font-weight: 800; font-size: 18px; }
   .sheet .desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
   .sheet ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+  .sheet .aims { display: flex; flex-wrap: wrap; gap: 5px; padding: 0; list-style: none; font-size: 13px; line-height: 1.3; }
+  .sheet .aims li { display: inline-flex; align-items: center; gap: 3px; padding: 4px 8px 4px 6px; border-radius: 999px; background: rgba(255,255,255,.09); } .sheet .aims .ico { width: 15px; height: 15px; margin: 0; }
   .sheet .btn { text-align: center; margin-top: 4px; }
   /* Go stays on the sheet's floor while the rest scrolls under it (tester: "the text is so long the bottom button
      barely shows" on a level with a twist, a rule and boosts). It covers the sheet's own bottom padding too. */
@@ -803,7 +797,7 @@
   .mhexes { display: grid; grid-template-columns: repeat(6, auto); gap: 4px 8px; }
   .mcell { display: flex; flex-direction: column; align-items: center; gap: 1px; } .mcell small { font-size: 12px; }
   .hex.now { background: linear-gradient(#e2d4ff, #b9a2ef); } .hex.now img { opacity: .6; }
-  .hex { width: 44px; height: 50px; display: grid; place-items: center; padding: 0; border: 0; cursor: pointer; font: 18px var(--display);
+  .hex { width: 44px; height: 50px; display: grid; place-items: center; padding: 0; border: 0; cursor: pointer; font: 18px var(--font);
     color: #a595b5; background: var(--paper-dim); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
   .hex img { width: 24px; height: 24px; filter: grayscale(1); opacity: .35; }
   .hex.on img { filter: none; opacity: 1; }
@@ -879,12 +873,12 @@
   /* a wide screen (an iPad held sideways) shows the whole picture by its height, the sides filled with its own sky */
   @media (min-aspect-ratio: 3/4) { #boot { background: url(img/loading.webp) center top / auto 100% no-repeat, linear-gradient(#98a3d0, #c9b1c2 25%, #f6b6a0 45%, #f9b89f 80%, #fcc49c); } } /* the painting's own sky, top to bottom (loading.png, 2026-12-14) */
   #boot.done { opacity: 0; pointer-events: none; }
-  #boot .tap { font: 12px var(--display); color: #776891; }
+  #boot .tap { font: 12px var(--font); color: #776891; }
   #boot h1 { margin: auto 0 0; font: 48px / 1.05 var(--title); color: #fff3dc; -webkit-text-stroke: 2px #3a2860; text-shadow: 0 4px 0 #3a2860, 0 0 26px rgba(255,214,160,.5); }
   #boot .bfoot { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 22px 14px; border-radius: 18px;
     background: rgba(255,249,240,.92); border: 2px solid #e8d5be; box-shadow: 0 4px 0 rgba(53,41,87,.35); }
-  #boot p { margin: 0; font: 17px var(--display); color: #2f2447; }
-  #boot .bstep { font: 13px var(--display); color: #5b4290; font-variant-numeric: tabular-nums; min-height: 1.3em; } /* what the boot is doing now, with its count */
+  #boot p { margin: 0; font: 17px var(--font); color: #2f2447; }
+  #boot .bstep { font: 13px var(--font); color: #5b4290; font-variant-numeric: tabular-nums; min-height: 1.3em; } /* what the boot is doing now, with its count */
   #boot .bbar { width: 190px; height: 12px; border-radius: 999px; background: #f3e4cf; border: 2px solid #d9c3a5; overflow: hidden; }
   #boot .bbar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffd25c, #ff9e7d);
     transform-origin: left; transform: scaleX(.04); animation: bootcreep 7s cubic-bezier(.2, .7, .3, 1) forwards; transition: transform .3s ease-out; }
@@ -2730,6 +2724,11 @@
     const jolt = shake * cam.view * 0.035; shake = Math.max(0, shake - 1 / 20); // about a third of a second
     // a directed hit kicks the view along its line and springs back; anything else rattles it
     const jx = shakeDir ? shakeDir[0] * jolt * 0.8 : (Math.random() - 0.5) * jolt, jy = shakeDir ? shakeDir[1] * jolt * 0.8 : (Math.random() - 0.5) * jolt;
+    if (state === 'play' && !NO_WIND.has(stage.theme)) { // a gust reaches Dusk: the chime rings as the trees start to lean
+      const gust = C.gustAt(t, player.x, player.y);
+      if (gust > 0.5 && gustWas <= 0.5 && t - chimeAt > 8) { chimeAt = t; Sound.sfx.chime(); }
+      gustWas = gust;
+    }
     R.draw({ t, phase, sun, player, view: cam.view, camX: cam.x + jx, camY: cam.y + jy, swallowPos, hints, fp: state === 'title' ? 0 : view.t,
       clouds, golden, eclipse, shards: shards.filter(h => h.state === 0).map(h => ({ kind: h.kind, x: h.x, y: h.y, blink: h.until - elapsed < 3 })),
       spits: spits.map(s => ({ x: s.x, y: s.y, r: s.r })), dark: guards.filter(g => g.darkUntil > elapsed),
@@ -3374,6 +3373,8 @@
       : `<span>${from}레벨을 깨면 열려요</span>`;
     $('place').classList.remove('hidden');
   }
+  const NO_WIND = new Set(['seabed', 'aquarium', 'space', 'lunar']); // under water, indoors and in a vacuum
+  let gustWas = 1, chimeAt = -99;
   const PATH_X = [0, 26, 36, 26, 0, -26, -36, -26, 0, 24];
   // Open the map on the page that holds the selected level, scrolled to it.
   function openSelectAt(i) { selected = i; page = Math.floor(i / pageSize()); openSelect(true); }
@@ -3396,15 +3397,15 @@
     // What is special about the level, as short tags (QA report, item 2: the sheet's paragraphs pushed Go off the
     // screen). A tag's explanation opens on tap; the twist card and the run's opening banner still say it in full.
     const tags = [];
-    if (s.hard) tags.push({ hard: true, label: s.hard === 'super' ? '아주 어려움 · 보스 삼키기' : '어려움 · 별 2개 필요',
+    if (s.hard) tags.push({ hard: true, label: s.hard === 'super' ? '아주 어려움' : '어려움 · 별 2개 필요',
       tip: s.hard === 'super' ? '보스를 삼켜야 깨져요.' : '별을 2개 이상 따야 깨져요.' });
     if (s.twist) tags.push({ label: `${ico(twistIco[s.twist])} ${s.twist === 'boss' ? `보스: ${s.boss.name}` : TWIST_INFO[s.twist].name}`, tip: s.twist === 'boss' ? s.boss.text : TWIST_INFO[s.twist].text });
     if (s.special) tags.push({ label: `${ico(specialIco[s.special.kind])} ${s.special.name}`, tip: s.special.text });
     if (s.rule) tags.push({ label: `${ico('sparkle')} ${s.rule.name}`, tip: s.rule.text });
     $('sheet').innerHTML = `<div class="row"><span class="name">${s.name}</span>${rank}<span class="stars">${starText(bestStars[s.id] || 0)}</span></div>
-      <div class="desc">${open ? s.desc : '앞 레벨에서 별 1개를 따면 열려요.'}</div>` +
+      ${open ? '' : '<div class="desc">앞 레벨에서 별 1개를 따면 열려요.</div>'}` +
       (open && tags.length ? `<div class="tags">${tags.map((t, k) => `<span class="tag${t.hard ? ' hard' : ''}" data-k="${k}">${t.label}</span>`).join('')}</div><div class="tagtip hidden" id="sheet-tip"></div>` : '') +
-      (open ? `<ul>${s.goals.map(g => `<li>${goalLabel(g)}</li>`).join('')}</ul>
+      (open ? `<ul class="aims">${s.goals.map(g => `<li>${ico('star-off')}${goalLabel(g)}</li>`).join('')}</ul>
         ${featureOpen('boosts') ? `<div class="boosts">${boosts}</div>` : ''}<div class="gobar"><div class="btn" id="btn-go">출발</div></div>` : '');
     if (!open) return;
     $('sheet').querySelectorAll('.tag').forEach(el => el.addEventListener('pointerup', () => {
@@ -3988,7 +3989,7 @@
   (function bootDone() {
     const el = $('boot'); if (!el) return;
     const t0 = performance.now(), logo = document.querySelector('#title .logo');
-    const fonts = document.fonts ? ['46px "Bagel Fat One"', '20px "HS SanTokki"', '15px "Gowun Dodum"', '17px "Hi Melody"'].map(f => document.fonts.load(f, '가나다 Dusk')) : [];
+    const fonts = document.fonts ? ['46px "Bagel Fat One"', '15px "Gowun Dodum"', '17px "Hi Melody"'].map(f => document.fonts.load(f, '가나다 Dusk')) : [];
     // Named steps under the bar (tester: "리소스 다운로드, 무결성 검사중 … 로딩때 있지 않아?"), each the real work it names:
     // the fonts; the pictures (the character and every map's picture, decoded); an integrity check that reads every
     // sound effect and the title track and makes sure none is missing or empty; the saved progress. The label shows the

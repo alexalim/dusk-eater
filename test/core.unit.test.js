@@ -138,3 +138,14 @@ test('a patch turns with its heading: a bus along x is long along x, along y onc
   bus.h = Math.PI / 2;
   assert.ok(!C.inPatch(bus, 55, 0) && C.inPatch(bus, 0, 55));
 });
+
+test('gusts: between calm and full, they come and go, a few a minute at any spot and not on a fixed beat', () => {
+  const { gustAt } = require('../www/core.js');
+  for (const [x, y] of [[0, 0], [700, 900], [1500, 300]]) {
+    const rises = []; let was = 1;
+    for (let t = 0; t < 600; t += 0.05) { const g = gustAt(t, x, y); assert.ok(g >= 0 && g <= 1); if (g > 0.5 && was <= 0.5) rises.push(t); was = g; }
+    const gaps = rises.slice(1).map((t, i) => t - rises[i]);
+    assert.ok(rises.length >= 20 && rises.length <= 80, `${rises.length} gusts in ten minutes`);
+    assert.ok(Math.max(...gaps) - Math.min(...gaps) > 3, 'the gaps differ');
+  }
+});

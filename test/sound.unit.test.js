@@ -48,7 +48,7 @@ test('recorded sounds: every effect and background track the code names has its 
 test('every effect still runs with no audio context (falls back quietly)', () => {
   const sfx = DuskSound.sfx;
   for (const k of ['tap', 'star', 'coin', 'level', 'lit', 'night', 'grow', 'hit', 'tick', 'spit', 'yuck', 'dash', 'parade', 'win', 'lose']) sfx[k]();
-  sfx.gulp(0.8, 4); sfx.combo(3); sfx.shard('bolt'); sfx.rain(2); sfx.wind(2); sfx.voice('car'); sfx.voice('person');
+  sfx.gulp(0.8, 4); sfx.combo(3); sfx.shard('bolt'); sfx.rain(2); sfx.wind(2); sfx.chime(); sfx.voice('car'); sfx.voice('person');
 });
 
 test("Dusk's lines are babbled one syllable per Hangul syllable, on its own vowel, lifting at a ! or ?", () => {

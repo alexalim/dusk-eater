@@ -208,6 +208,23 @@
     shard(kind) { sample('shard', { rate: kind === 'bolt' ? semis(5) : kind === 'cloud' ? semis(-7) : 1 }); }, // higher for the bolt
     dash() { sample('dash', { vol: 0.35, rate: R(0.95, 1.05) }); }, // quick footsteps while the bolt lasts
     rain() {}, wind() {}, // a shower and a cloud front are seen, not heard: the loops were a hiss and a whoosh ("휘잉")
+    // A gust in the trees (2026-12-16): a wind chime, a few soft bell notes at loose intervals. Not the wind itself: that
+    // recording was a whoosh testers disliked, and the chime was picked by ear from three stand-ins.
+    chime() {
+      if (!ctx || ctx.state !== 'running') return;
+      let at = ctx.currentTime + 0.05;
+      for (let i = 0, n = 4 + Math.floor(R(0, 4)); i < n; i++) {
+        const f = [1047, 1175, 1319, 1568, 1760, 2093][Math.floor(R(0, 6))], v = R(0.11, 0.2), out = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
+        if (out.pan) out.pan.value = R(-0.6, 0.6);
+        out.connect(sfxBus);
+        for (const [k, d, loud] of [[1, 1.7, 1], [2.76, 0.5, 0.28]]) { // a small bell: its note and one glassy partial
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = f * k; g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(v * loud, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + d);
+          o.connect(g).connect(out); o.start(at); o.stop(at + d + 0.02);
+        }
+        at += R(0.1, 0.55);
+      }
+    },
     parade() { sample('parade'); }, // a little march
     // Passing a ride (tester: "꺄아아악~", later "지나갈 때 훼액 휘잉 … 뿅뿅만"): the word pops up on screen and the ride
     // answers with `n` little pops a beat apart, each a step higher (a coaster the most, the wheel one).

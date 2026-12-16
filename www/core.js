@@ -266,7 +266,14 @@
     return index === 0 || (bestStars[stageIds[index - 1]] || 0) >= 1 || (bestStars[stageIds[index]] || 0) >= 1;
   }
 
-  const api = {
+  // How hard the wind blows at a spot, 0..1: gusts that cross the map at irregular times. The trees lean by the same sum
+  // (render3d.js objMat, in the shader: change both), and a wind chime answers where Dusk stands (index.html).
+  function gustAt(t, x, y) {
+    const at = x * 0.011 + y * 0.007, v = (Math.sin(t * 0.43 - at) * Math.sin(t * 0.27 - at * 0.6 + 1.7) + 0.2) / 1.2, u = Math.max(0, Math.min(1, v));
+    return u * u * (3 - 2 * u);
+  }
+
+  const api = { gustAt,
     DURATION, NIGHT_START, EAT_RATIO, MAX_SHADOW,
     mulberry32, dayPhase, sunState, shadowLength, convexHull, pointInConvex,
     shadowPolygon, propShadow, inAnyShadow, inCone, SHAPES, patchShape, inPatch, canEat, grow, HUNGER, hungerState, COMBO, comboMult, SHARD, SHARD_KINDS, nextShardKind, EVENTS, EVENT_KINDS, eventWindow,
