@@ -128,6 +128,7 @@
     return { gems: 0, owned: [], equipped: DEFAULT_SKIN, circles: [], circle: '', credited: [], pending: 0, dex: [], dexClaimed: [], stats: {}, badges: [],
       tickets: {}, pendingTickets: [], daily: { n: 0, last: '' }, challenge: { date: '', progress: {}, claimed: [], chest: false },
       monthly: { month: '', points: 0, claimed: false }, monthBadges: [], // the monthly quest (challenge.js)
+      eventGifts: [], // gem gifts taken on the way to event skins, as '<event>-<stars>'
       hearts: { n: HEARTS.max, at: 0, day: '' } }; // play hearts (heartsNow)
   }
 
@@ -160,12 +161,13 @@
     const mo = w.monthly && typeof w.monthly === 'object' ? w.monthly : {};
     const monthly = { month: typeof mo.month === 'string' ? mo.month : '', points: int(mo.points), claimed: mo.claimed === true };
     const monthBadges = [...new Set(strs(w.monthBadges))].filter(m => /^\d{4}-\d{2}$/.test(m));
+    const eventGifts = [...new Set(strs(w.eventGifts))].filter(g => /^[a-z]+-\d+$/.test(g));
     // Hearts: a save from before hearts existed starts full.
     const h = w.hearts && typeof w.hearts === 'object' ? w.hearts : {};
     const hearts = { n: Number.isInteger(h.n) && h.n >= 0 ? Math.min(h.n, HEARTS.max) : HEARTS.max, at: Number.isFinite(h.at) && h.at > 0 ? h.at : 0,
       day: typeof h.day === 'string' ? h.day : '' };
     return { gems: int(w.gems), owned, equipped, circles, circle, credited: strs(w.credited).slice(-CREDIT_LOG), pending: int(w.pending), dex, dexClaimed, stats, badges,
-      tickets, pendingTickets, daily, challenge, monthly, monthBadges, hearts };
+      tickets, pendingTickets, daily, challenge, monthly, monthBadges, eventGifts, hearts };
   }
 
   const skinFor = product => SKINS.find(s => s.product === product);
@@ -198,6 +200,13 @@
     const s = SKINS.find(k => k.id === id);
     if (!s || !s.reward || w.owned.includes(id)) return w;
     return Object.assign({}, w, { owned: w.owned.concat(id) });
+  }
+
+  // The gem gifts reached with `stars` stars in an event and not taken yet, paid once each for good (an event's stars are
+  // kept from year to year, like its skin). Returns { wallet, gems }: gems is what this call paid.
+  function takeEventGifts(w, event, stars, gifts) {
+    const due = gifts.filter(([need]) => stars >= need && !w.eventGifts.includes(`${event}-${need}`)), gems = due.reduce((a, [, n]) => a + n, 0);
+    return { gems, wallet: due.length ? Object.assign({}, w, { gems: w.gems + gems, eventGifts: w.eventGifts.concat(due.map(([need]) => `${event}-${need}`)) }) : w };
   }
 
   // Buy a paid skin with gems instead of money: null when it is not for gems, already owned, or the gems are short.
@@ -299,7 +308,7 @@
 
   const api = { buySkin, buyCircle, dueCircles, grantCircle, wearCircle, CIRCLES,
     PREFIX, DEFAULT_SKIN, GEMS_PER_STAR, CREDIT_LOG, SKINS, GEM_PACKS, BOOSTS, allProducts,
-    emptyWallet, normalize, creditTransaction, applyEntitlements, grantReward, equip, spend,
+    emptyWallet, normalize, creditTransaction, applyEntitlements, grantReward, takeEventGifts, equip, spend,
     startBoosts, finishRun, refundPending, awardStars, grant, DAILY, dailyDue, claimDaily,
     HEARTS, heartsNow, heartWait, spendHeart, refillHearts,
   };

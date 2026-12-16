@@ -582,10 +582,15 @@
   .evcard b { display: block; font-size: 16px; } .evcard small { font-size: 13px; color: rgba(255,249,240,.8); }
   .evcard .go { margin-left: auto; font-size: 20px; opacity: .8; }
   .ev-prize { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
-  .ev-prize .big { width: 170px; height: 170px; display: grid; place-items: center; border-radius: 50%; background: var(--paper-dim); }
-  .ev-prize .big img, .ev-prize .big svg { width: 150px; height: 150px; object-fit: contain; }
+  .ev-prize .big { width: 150px; height: 150px; display: grid; place-items: center; border-radius: 50%; background: var(--paper-dim); }
+  .ev-prize .big img, .ev-prize .big svg { width: 132px; height: 132px; object-fit: contain; }
   .ev-prize .views { display: flex; gap: 10px; } .ev-prize .views img { width: 64px; height: 64px; object-fit: contain; border-radius: 12px; background: var(--paper-card); }
   .ev-prize h4 { margin: 2px 0 0; font-size: 18px; }
+  .ev-gifts { display: flex; gap: 8px; width: 100%; }
+  .gift { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 14px; background: var(--paper-card); box-shadow: 0 2px 0 var(--paper-line); }
+  .gift .pic { width: 48px; height: 48px; display: grid; place-items: center; } .gift .pic img, .gift .pic svg { width: 44px; height: 44px; object-fit: contain; }
+  .gift b { font-size: 13px; } .gift small { font-size: 12px; color: var(--ink-muted); }
+  .gift.have { background: var(--star); } .gift.have small { color: var(--ink); }
   .ev-bar { width: 100%; height: 14px; border-radius: 999px; background: var(--paper-dim); box-shadow: inset 0 0 0 2px var(--paper-line); overflow: hidden; }
   .ev-bar i { display: block; height: 100%; border-radius: 999px; background: var(--peach); }
   .event-note .chip { margin-left: 6px; padding: 1px 9px; font-size: 12px; cursor: pointer; }
@@ -1165,7 +1170,7 @@
   'use strict';
   const C = window.DuskCore;
   const An = window.DuskAnalytics; // play analytics: track() only queues, never waits (analytics.js)
-  const { STAGES, THEMES, NAMES, goalLabel, EVENTS, EVENT_LEVELS, activeEvents, REGIONS, REGION_SIZE, TWIST_INFO } = window.DuskStages;
+  const { STAGES, THEMES, NAMES, goalLabel, EVENTS, EVENT_LEVELS, activeEvents, EVENT_GIFTS, REGIONS, REGION_SIZE, TWIST_INFO } = window.DuskStages;
   const STAGE_IDS = STAGES.map(s => s.id);
   // The level list being played and picked from: the 250-level ladder ('main') or an event's levels.
   let listKey = 'main', list = STAGES, listIds = STAGE_IDS;
@@ -3226,10 +3231,10 @@
     const got = eventStars(ev), need = ev.reward.stars, total = EVENT_LEVELS[ev.id].length * 3, short = ev.title.replace(' 이벤트', '');
     $('ev-title').textContent = pageNo === 1 ? ev.title : '보상 미리보기';
     if (pageNo === 1) {
-      $('ev-body').innerHTML = `<div class="ev-letter">더스크에게.<br>${EV_SCENE[ev.id] || ''} ${short} 레벨 ${ev.count}개에서 별을 ${need}개 모아 주면, 고마운 마음을 담아 <b>${skin.name}</b> 옷을 보내 줄게요.<span class="sign">그림자 친구가</span></div>
+      $('ev-body').innerHTML = `<div class="ev-letter">더스크에게.<br>${EV_SCENE[ev.id] || ''} ${short} 레벨 ${ev.count}개에서 별을 ${need}개 모아 주면, 고마운 마음을 담아 <b>${skin.name}</b> 옷을 보내 줄게요. 가는 길에 보석 선물도 있어요!<span class="sign">그림자 친구가</span></div>
         <p class="ev-when">${ev.to[0]}월 ${ev.to[1]}일까지 열려요</p>
         <div class="evcard" id="ev-levels"><span class="pic">${mapIco(ev.theme)}</span><span><b>${short} 레벨</b><small>레벨 ${ev.count}개 · 별 ${got}/${total}</small></span><span class="go">›</span></div>
-        <div class="evcard" id="ev-prize"><span class="pic">${skinArt(skin)}</span><span><b>보상: ${skin.name}</b><small>${owned ? '받았어요!' : `별 ${need}개를 모으면 받아요`}</small></span><span class="go">›</span></div>
+        <div class="evcard" id="ev-prize"><span class="pic">${skinArt(skin)}</span><span><b>보상: ${skin.name}</b><small>${owned ? '받았어요!' : `별 ${need}개 · 가는 길에 보석 ${EVENT_GIFTS.reduce((a, [, n]) => a + n, 0)}개`}</small></span><span class="go">›</span></div>
         <div class="pair"><div class="btn" id="btn-ev-next">다음</div></div>`;
       $('ev-levels').addEventListener('pointerup', closeEvIntro);
       $('ev-prize').addEventListener('pointerup', () => openEvIntro(ev, 2));
@@ -3239,6 +3244,8 @@
       const views = turn ? `<div class="views">${['side', 'back'].filter(v => turn[v]).map(v => `<img src="${turn[v]}" alt="">`).join('')}</div>` : '';
       $('ev-body').innerHTML = `<div class="ev-prize"><div class="big">${skinArt(skin)}</div>${views}<h4>${skin.name}</h4>
         <p>${owned ? '이미 받았어요. 상점에서 입어 볼 수 있어요.' : `${short} 레벨에서 별을 ${need}개 모으면 받아요.`}</p>
+        <div class="ev-gifts">${EVENT_GIFTS.map(([at, n]) => [at, GEM, `보석 ${n}개`, Store.wallet.eventGifts.includes(`${ev.id}-${at}`)]).concat([[need, skinArt(skin), skin.name, owned]])
+    .map(([at, pic, name, have]) => `<div class="gift${have ? ' have' : ''}"><span class="pic">${pic}</span><b>${name}</b><small>${have ? '받았어요' : `별 ${at}개`}</small></div>`).join('')}</div>
         <div class="ev-bar"><i style="width:${Math.min(100, got / need * 100)}%"></i></div><small>별 ${Math.min(got, need)}/${need}</small></div>
         <div class="pair"><div class="btn ghost" id="btn-ev-prev">« 이전</div><div class="btn" id="btn-ev-go">참여하기</div></div>`;
       $('btn-ev-prev').addEventListener('pointerup', () => openEvIntro(ev, 1));
@@ -3257,8 +3264,11 @@
     const tabs = live.length ? `<div class="tabs"><span class="chip${ev ? '' : ' on'}" data-l="main">레벨</span>` +
       live.map(e => `<span class="chip${ev === e ? ' on' : ''}" data-l="${e.id}">${mapIco(e.theme)} ${e.title.replace(' 이벤트', '')}</span>`).join('') + '</div>' : '';
     const reward = ev && Shop.SKINS.find(k => k.id === ev.reward.skin);
-    const progress = ev ? `<div class="event-note">${ev.title}${testBuild && !activeEvents(today()).includes(ev) ? ' (테스트 미리보기)' : ''} · 별 ${eventStars(ev)}/${list.length * 3} — ` +
-      (Store.wallet.owned.includes(reward.id) ? `${reward.name} 획득!` : `별 ${ev.reward.stars}개를 모으면 ${reward.name}`) + '<span class="chip" id="btn-ev-info">안내</span></div>' : '';
+    const late = ev && Shop.takeEventGifts(Store.wallet, ev.id, eventStars(ev), EVENT_GIFTS); // stars won before the gifts existed
+    if (late && late.gems) Store.update(late.wallet); // said in the event's line below
+    const nextGift = ev && EVENT_GIFTS.find(([need]) => eventStars(ev) < need);
+    const progress = ev ? `<div class="event-note">${late.gems ? `${ico('gift')} 보석 선물 ${late.gems}개를 받았어요! ` : ''}${ev.title}${testBuild && !activeEvents(today()).includes(ev) ? ' (테스트 미리보기)' : ''} · 별 ${eventStars(ev)}/${list.length * 3} — ` +
+      (Store.wallet.owned.includes(reward.id) ? `${reward.name} 획득!` : nextGift ? `별 ${nextGift[0]}개를 모으면 보석 ${nextGift[1]}개` : `별 ${ev.reward.stars}개를 모으면 ${reward.name}`) + '<span class="chip" id="btn-ev-info">안내</span></div>' : '';
     const size = pageSize(), from = page * size, pages = Math.ceil(list.length / size);
     // The path: node k sits at row k, swung left and right of the middle (PATH_X, percent of the half width).
     const here = lastUnlocked(), onPage = here >= from && here < from + size;
@@ -3566,6 +3576,8 @@
     const ev = EVENTS.find(e => e.id === listKey);
     const gotReward = ev && !w.owned.includes(ev.reward.skin) && eventStars(ev) >= ev.reward.stars;
     if (gotReward) w = Shop.grantReward(w, ev.reward.skin);
+    const gifts = ev ? Shop.takeEventGifts(w, ev.id, eventStars(ev), EVENT_GIFTS) : { gems: 0, wallet: w }; // and gems on the way there
+    w = gifts.wallet;
     Store.update(w);
     const earned = Math.max(0, n - before) * Shop.GEMS_PER_STAR;
     // rewards as picture pills: a picture and a few words each
@@ -3580,6 +3592,7 @@
       lvCircles.forEach(id => notes.push(`${ico('gift')} ${circleById(id).name}`));
       perks.concat(title).forEach(x => notes.push(`${ico('grow')} ${x}`));
     }
+    if (gifts.gems) notes.push(`${gemPill(gifts.gems)} 이벤트 선물`);
     if (gotReward) notes.push(`${ico('gift')} ${Shop.SKINS.find(k => k.id === ev.reward.skin).name}`);
     const fresh = Badges.BADGES.filter(b => Badges.earned(badgeCtx()).includes(b.id) && !runBadges.includes(b.id));
     if (fresh.length) notes.push(`${ico('medal')} 새 배지 ${fresh.map(b => b.name).join(', ')}`);

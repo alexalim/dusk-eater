@@ -44,6 +44,7 @@
       monthly: dw.monthly.month !== aw.monthly.month ? (dw.monthly.month > aw.monthly.month ? dw.monthly : aw.monthly)
         : { month: dw.monthly.month, points: Math.max(dw.monthly.points, aw.monthly.points), claimed: dw.monthly.claimed || aw.monthly.claimed },
       monthBadges: union(aw.monthBadges, dw.monthBadges),
+      eventGifts: union(aw.eventGifts, dw.eventGifts), // an event's gem gift taken on either device stays taken
       hearts: dw.hearts, // hearts refill on each device's own clock
     });
     return {

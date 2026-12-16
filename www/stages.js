@@ -433,6 +433,8 @@
     return a <= b ? md >= a && md <= b : md >= a || md <= b;
   }
   const activeEvents = date => EVENTS.filter(ev => eventActive(ev, date));
+  // Gifts on the way to an event's skin, the same in every event: [stars, gems] (paid once each, shop.js takeEventGifts)
+  const EVENT_GIFTS = [[5, 50], [10, 100]];
 
   // COUNT: every region of ten (defined below REGIONS)
   const CURVE = 150; // the difficulty curve tops out at level 150 (the first fifteen maps): later levels hold that
@@ -719,7 +721,7 @@
     return g.kind;
   }
 
-  const api = { RULES, SPECIALS, THEMES, STAGES, NAMES, TWISTS, TWIST_INFO, BOSSES, TIME_SCALE, STAR3, goalLabel, themeOf, REGIONS, REGION_SIZE, regionOf, EVENTS, EVENT_LEVELS, eventActive, activeEvents };
+  const api = { EVENT_GIFTS, RULES, SPECIALS, THEMES, STAGES, NAMES, TWISTS, TWIST_INFO, BOSSES, TIME_SCALE, STAR3, goalLabel, themeOf, REGIONS, REGION_SIZE, regionOf, EVENTS, EVENT_LEVELS, eventActive, activeEvents };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DuskStages = api;
 })(this);

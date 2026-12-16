@@ -193,3 +193,17 @@ test('a skin with a three-view sheet has its side and back packed beside its pic
     assert.ok(S.SKINS.some(s => s.art === id), id + ': a skin wears it');
   }
 });
+
+test('event gifts: gems at 5 and 10 stars, each once for good, all at once when late, kept by save and load', () => {
+  const G = require('../www/stages.js').EVENT_GIFTS, take = (w, n, ev = 'xmas') => S.takeEventGifts(w, ev, n, G);
+  assert.deepEqual(G, [[5, 50], [10, 100]]);
+  const w0 = S.emptyWallet();
+  assert.equal(take(w0, 4).gems, 0); assert.equal(take(w0, 4).wallet, w0);
+  const a = take(w0, 5); assert.deepEqual([a.gems, a.wallet.gems], [50, 50]);
+  const back = S.normalize(JSON.parse(JSON.stringify(a.wallet)));
+  assert.equal(take(back, 9).gems, 0, 'the first gift is not paid twice');
+  assert.deepEqual([take(back, 10).gems, take(back, 10).wallet.gems], [100, 150]);
+  assert.equal(take(w0, 30).gems, 150, 'stars won before the gifts existed');
+  assert.equal(take(take(w0, 30).wallet, 5, 'cherry').gems, 50, 'each event has its own');
+  assert.deepEqual(S.normalize({}).eventGifts, [], 'a save from before the gifts');
+});

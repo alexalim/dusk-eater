@@ -61,3 +61,8 @@ test('summoning circles owned on either phone are kept; the worn one follows the
   assert.deepEqual(m.wallet.circles.slice().sort(), ['moon', 'petal']);
   assert.equal(m.wallet.circle, 'moon');
 });
+
+test('an event gem gift taken on one device stays taken after the merge', () => {
+  const m = Y.merge(save({ wallet: wallet({ eventGifts: ['xmas-5'] }), updatedAt: 2, syncedAt: 1 }), save({ wallet: wallet({ eventGifts: ['xmas-10'] }), updatedAt: 1 }));
+  assert.deepEqual([...m.wallet.eventGifts].sort(), ['xmas-10', 'xmas-5']);
+});
