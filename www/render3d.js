@@ -694,6 +694,14 @@
   const MASS_COLORS = { rock: ['#b3906a', '#a07f5c', '#c2a27a'], ice: ['#e8f3fb', '#d6eaf7', '#f4f9fd'], moonrock: ['#9c9ca6', '#8a8a96', '#b0b0ba'],
     sand: ['#d9b47e', '#cfa66c', '#e3c18e'], coral: ['#ff8a80', '#f7a072', '#c58fd8', '#ffb3c8'] };
 
+  // The ground a grove stands on: the footprint with round corners, lying flat, in the unit space of its box.
+  function bedGeometry(w, d) {
+    const r = 12, x = 0.5, rx = r / w, rz = r / d, sh = new T.Shape();
+    sh.moveTo(-x + rx, -x); sh.lineTo(x - rx, -x); sh.quadraticCurveTo(x, -x, x, -x + rz); sh.lineTo(x, x - rz); sh.quadraticCurveTo(x, x, x - rx, x);
+    sh.lineTo(-x + rx, x); sh.quadraticCurveTo(-x, x, -x, x - rz); sh.lineTo(-x, -x + rz); sh.quadraticCurveTo(-x, -x, -x + rx, -x);
+    const g = new T.ShapeGeometry(sh, 5); g.rotateX(-Math.PI / 2); g.userData.own = true; return g;
+  }
+
   function buildingGeometry(b, shift) {
     const g = unit.box.clone(); g.userData.own = true;
     const uv = g.attributes.uv;
@@ -918,6 +926,7 @@
     const PART_HALF = { box: 0.5, rbox: 0.5, cyl: 0.5, disc: 0.5, cone: 0.5, sphere: 1, blob: 1, capsule: 2 };
     const EAT_RATIO = root.DuskCore.EAT_RATIO;
     const objGeo = new T.PlaneGeometry(1, 1); objGeo.translate(0, 0.5, 0);
+    const groveGeo = objGeo.clone(); groveGeo.boundingSphere = new T.Sphere(new T.Vector3(0, 0.5, 0), 1.6); // turned to the camera in the shader: a roomy sphere, so one off screen is skipped
     // Who is alive: they hop, pause and take fright. Named here because nobody in town ever walks (a check on speed, as
     // build 184 had it, never found anyone).
     const LIVING = new Set(('person commuter officer student grandma kid worker visitor sunbather zombie busker gardener bubbleman hanbok yangban meosum anak yeotjang professor graduate '
@@ -925,12 +934,13 @@
       + 'astronaut alien spacebot caroler elf cat chicken pigeon magpie fox husky arcticfox snowowl harpseal walrus polarbear emperor penguinchick skua leopardseal dog gull crab octopus '
       + 'pufferfish anglerfish fish jelly shark camel scorpion fennec falcon zebra giraffe elephant lion meerkat wildebeest ostrich sheep cow pig duck penguin jellyfish turtle seal clownfish '
       + 'seahorse beluga stingray otter diver monkey capybara raccoon moonrabbit reindeer').split(' '));
-    const OBJ_SWAY = /tree|pine|palm|acacia|baobab|gyesu|ginkgo|persimmon|topiary|kelp|planter|lantern|balloon|paperkite|spaceflag/, objT = { value: 0 }; // what the wind moves, and its clock
+    const OBJ_SWAY = /tree|pine|palm|acacia|baobab|gyesu|ginkgo|persimmon|topiary|kelp|anemone|planter|lantern|balloon|paperkite|spaceflag/, objT = { value: 0 }; // what the wind moves, and its clock
     const objParts = {}, objMats = {}, objTint = new T.Color(1, 1, 1);
     const OBJ_FULL = 248 / 256; // how much of its square a painting's longer side fills (tools/objects/pack.py)
     const OBJ_GROW = 1.35, OBJ_GROW_BY = { tree: 0.85, stall: 1.0 }, OBJ_TREES = /tree|pine|palm|acacia|baobab|gyesu|ginkgo|persimmon|topiary|kelp|coral|cactus/; // a painted figure stands a little taller than its parts did, so a person reads at a glance; a tree's painting is all crown, so it keeps nearer its old size
     // A car stands along its road, so its painting has a view for each way (img/obj/<kind>-views.webp, tools/cars/pack.py).
     const CAR_VIEWS = new Set(['car', 'taxi']);
+    const GIANTS = new Set(['anemone', 'anemone2', 'mesa', 'arch']); // stand only in groves, never eaten on their own (img/bld/big_<kind>.webp, tools/cars/pack.py)
     function objPart(type) {
       const views = CAR_VIEWS.has(type);
       if (objParts[type] || !(OBJ_ART[type] || views) || !PARTS[type]) return objParts[type];
@@ -948,7 +958,7 @@
     }
     function objMat(type, src) {
       if (objMats[type]) return objMats[type];
-      const views = CAR_VIEWS.has(type), c = document.createElement('canvas'); c.width = views ? 768 : 256; c.height = views ? 512 : 256;
+      const views = CAR_VIEWS.has(type), c = document.createElement('canvas'); c.width = views ? 768 : GIANTS.has(type) ? 384 : 256; c.height = views ? 512 : c.width;
       const tex = new T.CanvasTexture(c), img = new Image();
       img.onload = () => { c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); tex.needsUpdate = true; };
       img.src = src || `img/obj/${type}${views ? '-views.webp' : '.png'}`;
@@ -1551,7 +1561,8 @@
       const { WORLD, CELL, ROAD, waterY, stage } = w;
 
       const groundGeo = new T.PlaneGeometry(WORLD, waterY); groundGeo.rotateX(-Math.PI / 2); groundGeo.userData.own = true;
-      w.groundMat = lambert(stage.ground[0]);
+      w.groundMat = lambert(stage.ground[0], stage.look && stage.look.deck ? { map: TEX.paint('deck') } : undefined);
+      if (w.groundMat.map) for (let i = 0, uv = groundGeo.attributes.uv; i < uv.count; i++) uv.setXY(i, uv.getX(i) * WORLD / 150, uv.getY(i) * waterY / 150); // hull plates, 150 units a tile
       const ground = new T.Mesh(groundGeo, w.groundMat);
       ground.position.set(WORLD / 2, 0, waterY / 2);
       ground.receiveShadow = true;
@@ -1738,16 +1749,33 @@
       // Windows come from a texture; at night the emissive map swaps to lit windows (no shader change).
       const mats = {};
       w.wallMats = []; w.rideCars = [];
-      const ROOF_UNITS = ['fan', 'garden', 'solar'];
       const AWNINGS = ['#ff7575', '#ffd166', '#7fd1e8', '#8fd694'], awnMats = {}, awnTrim = lambert('#fff6e6');
       // The theme's look: which wall texture, and what color the walls take (default: the roof color lightened).
       const look = w.stage.look || {};
-      const WALL_BASE = { glass: '#cfe3f5', brick: '#b86a4e', adobe: '#e9d3a8', hanok: '#f3e7cf', concrete: '#b9b7b0' };
+      const WALL_BASE = { glass: '#cfe3f5', brick: '#b86a4e', adobe: '#e9d3a8', hanok: '#f3e7cf', concrete: '#b9b7b0', module: '#f1f3fa' };
       const wallKindOf = b => b.ride ? 'corrugated' : b.plain && !look.wall ? 'planks' : look.wall === 'windows' && look.roof === 'gable' && b.h < 60 ? 'shop' : look.wall || 'windows'; // a town's low houses are shops
-      const massMats = {};
+      const massMats = {}; let groveBed = null;
       for (const b of w.buildings) {
         if (b.wall) continue; // courtyard walls are instanced below
         const hash0 = Math.abs(Math.round(b.x * 7 + b.y * 13));
+        // A grove in place of the building (tester, 2026-12-17: houses on every map, even a beach, felt wrong): giants of the place
+        // stand close together on a low bed the size of the footprint. The unseen box is still the shade, as the rule has it.
+        if (look.grove && !b.crane && !b.ride && !(look.huts && (hash0 % 100) / 100 < look.huts)) {
+          const mesh = new T.Mesh(unit.box, SHADOW_ONLY); mesh.castShadow = true;
+          const bed = new T.Mesh(bedGeometry(b.w, b.d), groveBed || (groveBed = lambert(look.bed))); // takes no shadow: the unseen box over it would blacken it
+          bed.position.y = -0.5 + 1.2 / b.h; mesh.add(bed);
+          const size = Math.min(b.w * 1.12, Math.max(62, b.h * 1.15)), cols = Math.max(1, Math.round(b.w / size)), rows = Math.max(1, Math.round(b.d / (size * 0.55)));
+          for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+            const n = hash0 + i * 7 + j * 13, kind = look.grove[(i + j + hash0) % look.grove.length], tall = size * (0.9 + (n * 37 % 21) / 100);
+            const fig = new T.Mesh(groveGeo, objMat(kind, GIANTS.has(kind) ? `img/bld/big_${kind}.webp` : undefined)), full = tall * (GIANTS.has(kind) ? 1 : OBJ_ART[kind]) / OBJ_FULL;
+            fig.scale.set(full / b.w, full / b.h, 1 / b.d);
+            fig.position.set((j + 0.5) / cols - 0.5 + ((n * 53 % 17) / 17 - 0.5) * 0.12, -0.5 + 2 / b.h, 0.46 - (rows === 1 ? 0.3 : i / rows * 0.92));
+            mesh.add(fig);
+          }
+          group.add(mesh); b.mesh = mesh; b.mass = true;
+          placeBuilding(b, b.x + b.w / 2, b.y + b.d / 2, 1, 0);
+          continue;
+        }
         // a mass in place of the building (see massGeometry); `huts` keeps that share as buildings (an Antarctic station's huts)
         if (look.mass && !b.crane && !b.ride && !(look.huts && (hash0 % 100) / 100 < look.huts)) {
           const cols = MASS_COLORS[look.mass] || MASS_COLORS.rock, c = cols[hash0 % cols.length];
@@ -1783,7 +1811,7 @@
           if (!b.crane) w.wallMats.push(wall);
           // clay, never knit: knit stitches over the roof's own lines made a fine checker that crawled as the camera moved
           // (tester, build 69: "every map's roofs flicker")
-          const roof = lambert(b.roof, b.crane ? {} : { map: TEX.paint('roof') });
+          const roof = lambert(b.roof, b.crane ? {} : { map: TEX.paint(look.deck ? 'hull' : 'roof') });
           // Cranes use the shared six-face box (+x -x +y -y +z -z); other buildings their own two-group box.
           mats[key] = { roof, faces: b.crane ? [wall, wall, roof, wall, wall, wall] : [wall, roof] };
         }
@@ -1818,8 +1846,8 @@
           }
           // Painted (tools/cars/pack.py), facing us like everything else; a sloped roof carries none.
           for (let k = 0; flat && k <= hash % 2; k++) {
-            const kind = k === 0 && hash % 3 === 0 ? 'tank' : ROOF_UNITS[((hash >> 5) + k) % 3], wide = Math.min(b.w * 0.36, 20 + (hash >> (k + 2)) % 7);
-            const prop = new T.Mesh(objGeo, objMat('up_' + kind, `img/bld/up_${kind}.webp`));
+            const units = look.units || ['fan', 'garden', 'solar'], kind = k === 0 && hash % 3 === 0 && !look.units ? 'tank' : units[((hash >> 5) + k) % units.length], wide = Math.min(b.w * 0.36, 20 + (hash >> (k + 2)) % 7);
+            const prop = new T.Mesh(objGeo, objMat('up_' + kind, kind === 'radiodish' ? 'img/obj/radiodish.png' : `img/bld/up_${kind}.webp`));
             prop.scale.set(wide / b.w, wide / b.h, 1 / b.d); prop.frustumCulled = false;
             prop.position.set(hash % 2 ? (k ? 0.2 : -0.2) : (((hash >> 3) % 5) - 2) * 0.1, 0.5, 0.1 + ((hash >> (k * 3 + 4)) % 4) * 0.08);
             mesh.add(prop);

@@ -4,13 +4,14 @@
 # design/art/cars/cars.webp        -> www/img/obj/{car,taxi}-views.webp, 768 x 512: to the right, toward us, away from us;
 #                                     below each, in white, the paint that takes the car's own color (the taxi's is black)
 # design/art/buildings/rooftop.webp -> www/img/bld/up_{fan,garden,solar,tank}.webp, 192 px, standing on the bottom edge
+# design/art/buildings/giants.webp -> www/img/bld/big_{anemone,anemone2,mesa,arch}.webp, 384 px: what stands in place of buildings
 # In every picture the longer side is 31/32 of its cell (render3d.js OBJ_FULL).
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 root = Path(__file__).resolve().parents[2]
 
-def cells(path, cols, rows):
+def cells(path, cols, rows, mark=True):
     im = Image.open(path).convert('RGB'); W, H = im.size; r, g, b = im.split()
     pink = ImageChops.subtract(Image.blend(r, b, .5), g)  # background about 177, red lamps about 60
     a = pink.point(lambda v: 0 if v > 90 else 255).filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.MinFilter(3))
@@ -19,7 +20,7 @@ def cells(path, cols, rows):
     for j in range(rows):
         for i in range(cols):
             c = im.crop((W * i // cols, H * j // rows, W * (i + 1) // cols, H * (j + 1) // rows))
-            if i == cols - 1 and j == rows - 1: ImageDraw.Draw(c).rectangle((c.width * .72, c.height * .80 if rows == 2 and cols == 3 else c.height * .86, c.width, c.height), fill=(0, 0, 0, 0))  # the tool's mark
+            if i == cols - 1 and j == rows - 1: ImageDraw.Draw(c).rectangle((c.width * .72, c.height * .80 if rows == 2 and cols == 3 else c.height * .86, c.width, c.height), fill=(0, 0, 0, 0)) if mark else None  # the tool's mark
             got.append(c.crop(c.getchannel('A').getbbox()))
     return got
 
@@ -43,3 +44,6 @@ for n, views in (('car', six[:3]), ('taxi', six[3:])):
 for n, v in zip(('fan', 'garden', 'solar', 'tank'), cells(root / 'design/art/buildings/rooftop.webp', 2, 2)):
     k = 186 / max(v.size); s = v.resize((round(v.width * k), round(v.height * k)), Image.LANCZOS)
     sq = Image.new('RGBA', (192, 192)); sq.paste(s, ((192 - s.width) // 2, 192 - s.height)); sq.save(root / f'www/img/bld/up_{n}.webp', quality=86, method=6)
+for n, v in zip(('anemone', 'anemone2', 'mesa', 'arch'), cells(root / 'design/art/buildings/giants.webp', 2, 2, False)):
+    k = 372 / max(v.size); s = v.resize((round(v.width * k), round(v.height * k)), Image.LANCZOS)
+    sq = Image.new('RGBA', (384, 384)); sq.paste(s, ((384 - s.width) // 2, 384 - s.height)); sq.save(root / f'www/img/bld/big_{n}.webp', quality=86, method=6)

@@ -50,7 +50,7 @@
       eat: [['officer', 12, 70], ['vending', 3, 20], ['taxi', 2, 16]],
     },
     park: {
-      look: { wall: 'pastel', roof: 'gable', rise: 0.4 }, // building walls and roofs (render3d.js)
+      look: { call: '나무 숲', grove: ['bigtree', 'topiary'], bed: '#7fb36b', wall: 'pastel', roof: 'gable', rise: 0.4 }, // building walls and roofs (render3d.js)
       theme: 'park',
       street: { road: '#eab3a4', curb: '#fff3e2' }, // pink brick promenades (render3d.js)
       name: '놀이공원',
@@ -66,7 +66,7 @@
       eat: [['visitor', 10, 70], ['balloon', 4, 26], ['candy', 1, 6]],
     },
     snow: {
-      look: { wall: 'planks', roof: 'gable', rise: 0.55, snow: true }, // building walls and roofs (render3d.js)
+      look: { call: '전나무 숲', grove: ['bigpine'], bed: '#eef3f9', wall: 'planks', roof: 'gable', rise: 0.55, snow: true }, // building walls and roofs (render3d.js)
       theme: 'snow',
       streetTree: 'pine', streetFill: 0.3, // the low sun already stretches every shadow
       name: '눈 덮인 산마을',
@@ -82,7 +82,7 @@
       eat: [['skier', 8, 50], ['snowman', 3, 18], ['pine', 3, 25], ['sled', 3, 22]],
     },
     farm: {
-      look: { wall: 'planks', roof: 'gable', rise: 0.45 }, // building walls and roofs (render3d.js)
+      look: { call: '건초 언덕', grove: ['bighay', 'tree'], bed: '#b9c46a', wall: 'planks', roof: 'gable', rise: 0.45 }, // building walls and roofs (render3d.js)
       theme: 'farm',
       street: { road: '#b78a5a', curb: '#93c06c' }, // dirt tracks with grass verges (render3d.js)
       name: '시골 농장',
@@ -98,7 +98,7 @@
       eat: [['chicken', 8, 45], ['sheep', 4, 25], ['cow', 2, 14]],
     },
     oasis: {
-      look: { wall: 'adobe', roof: 'flat' }, // building walls and roofs (render3d.js)
+      look: { call: '정원 숲', grove: ['topiary', 'bigtree'], bed: '#8fbf78', wall: 'adobe', roof: 'flat' }, // building walls and roofs (render3d.js)
       theme: 'oasis',
       name: '어반 오아시스',
       desc: '빌딩 숲 한가운데 잔디 정원이에요. 오후엔 빌딩 그늘이 정원까지 들어와요.',
@@ -206,7 +206,7 @@
       eat: [['worker', 10, 60], ['cone', 6, 40], ['beam', 2, 16]],
     },
     beach: {
-      look: { wall: 'pastel', roof: 'gable', rise: 0.3 }, // building walls and roofs (render3d.js)
+      look: { call: '야자 숲', grove: ['bigpalm', 'sandcastle'], bed: '#ecd9aa', wall: 'pastel', roof: 'gable', rise: 0.3 }, // building walls and roofs (render3d.js)
       theme: 'beach',
       streetTree: 'palm',
       street: { road: '#c99d6c', curb: '#f4e6c6' }, // wooden boardwalks over the sand (render3d.js)
@@ -225,7 +225,7 @@
       eat: [['sunbather', 10, 60], ['parasol', 3, 26], ['sandcastle', 2, 14]],
     },
     desert: {
-      look: { wall: 'adobe', roof: 'flat', mass: 'sand' }, // sandstone mounds where the blocks stood (render3d.js massGeometry)
+      look: { call: '사암 바위', grove: ['mesa', 'arch'], bed: '#e0bd85', wall: 'adobe', roof: 'flat', mass: 'sand' }, // sandstone mounds where the blocks stood (render3d.js massGeometry)
       theme: 'desert',
       streetTree: 'palm', // trees along the curbs of built lots (index.html buildWorld)
       street: { road: '#d6ab72', curb: '#c49a64' }, // packed-sand tracks (render3d.js)
@@ -245,7 +245,7 @@
     },
     // Seasonal: only played through EVENTS below, never in the 150-level ladder.
     xmas: {
-      look: { wall: 'planks', roof: 'gable', rise: 0.55, snow: true }, // building walls and roofs (render3d.js)
+      look: { call: '선물 더미', grove: ['xtree', 'biggift'], bed: '#eef3f9', wall: 'planks', roof: 'gable', rise: 0.55, snow: true }, // building walls and roofs (render3d.js)
       theme: 'xmas', event: true,
       streetTree: 'pine',
       name: '크리스마스 마을',
@@ -266,17 +266,17 @@
   const more = o => Object.assign({ waterFrom: null, cranes: 0, giantChance: 0.22 }, o);
   Object.assign(THEMES, {
     space: more({
-      look: { wall: 'glass', roof: 'flat' }, theme: 'space', name: '우주 정거장',
+      look: { call: '정거장 모듈', wall: 'module', roof: 'flat', deck: true, units: ['solar', 'radiodish', 'solar'] }, theme: 'space', name: '우주 정거장',
       desc: '은빛 모듈이 늘어선 정거장이에요. 낮게 뜬 해가 그림자를 아주 길게 늘여요.',
       ground: ['#c9d2e8', '#dfe5f2', '#9aa8d0'], groundNight: '#161a38', roofs: ['#e8ecf5', '#9fb0d8', '#6f7fb8', '#c8d0e8'],
       parkChance: 0.12, splitChance: 0.5, height: [30, 120], sunMax: 35 * Math.PI / 180,
       street: { road: '#a9b3cb', curb: '#d6dcea' }, streetFill: 0, // metal deck walkways: no asphalt, crosswalks, street lamps or green street trees aboard
-      small: [['astronaut', 185], ['rocket', 95], ['vending', 45], ['crate', 75], ['alien', 60], ['moonrock', 60], ['satellite', 30], ['rover', 15], ['saucer', 12], ['spacefood', 30], ['spaceflag', 15], ['spacebot', 20]],
-      parkItems: [['rocket', 0.6, 'center'], ['crate', 4]], carsPerRoad: 1, giants: [['bigbox', 1]],
+      small: [['astronaut', 195], ['rocket', 28], ['vending', 12], ['crate', 80], ['alien', 70], ['moonrock', 75], ['satellite', 45], ['rover', 35], ['saucer', 30], ['spacefood', 40], ['spaceflag', 15], ['spacebot', 55]], // 28 rockets: 95 hid the station (tester, 2026-12-17)
+      parkItems: [['rocket', 0.6, 'center'], ['crate', 4]], carsPerRoad: 1, vehicle: 'moonbuggy', giants: [['bigsupply', 1]],
       eat: [['astronaut', 10, 70], ['crate', 4, 30], ['rocket', 2, 12]],
     }),
     aquarium: more({
-      look: { wall: 'pastel', roof: 'flat' }, theme: 'aquarium', name: '수족관',
+      look: { call: '수조 더미', grove: ['tank', 'coral'], bed: '#9fc4d6', wall: 'pastel', roof: 'flat' }, theme: 'aquarium', name: '수족관',
       desc: '커다란 수조와 펭귄 마당이 있는 수족관이에요. 물빛이 바닥까지 어른거려요.',
       ground: ['#bfe6f0', '#d8f1f6', '#7fc4d8'], groundNight: '#16304a', roofs: ['#4fb0c6', '#7fd6e8', '#e6f8ff', '#3a8fb0'],
       parkChance: 0.3, splitChance: 0.5, height: [25, 80],
@@ -318,7 +318,7 @@
       eat: [['suitcase', 6, 44], ['officer', 8, 56], ['pilot', 3, 20]],
     }),
     playground: more({
-      look: { wall: 'pastel', roof: 'gable', rise: 0.4 }, theme: 'playground', name: '놀이터',
+      look: { call: '장난감 산', grove: ['teddy', 'junglegym', 'ball'], bed: '#f2c98a', wall: 'pastel', roof: 'gable', rise: 0.4 }, theme: 'playground', name: '놀이터',
       desc: '미끄럼틀과 공이 가득한 동네 놀이터예요. 아이들이 사방으로 뛰어다녀요.',
       ground: ['#f6e2a8', '#fbf0cc', '#f0a868'], groundNight: '#2a2848', roofs: ['#ff9ec4', '#9bd3f0', '#ffd25c', '#b6d98a'],
       parkChance: 0.45, splitChance: 0.45, height: [22, 70],
@@ -330,7 +330,7 @@
   // `look.mass` (tester: "블록이 어색해"): these maps, the desert and the moon have rock, ice or sand mounds in place of
   // buildings (render3d.js massGeometry); `huts` keeps that share as buildings (an Antarctic station's huts).
     arctic: more({
-      look: { wall: 'planks', roof: 'gable', rise: 0.5, snow: true, mass: 'ice' }, theme: 'arctic', name: '북극',
+      look: { call: '얼음산', grove: ['iceblock'], bed: '#e6f1f8', wall: 'planks', roof: 'gable', rise: 0.5, snow: true, mass: 'ice' }, theme: 'arctic', name: '북극',
       desc: '해가 지평선 가까이 낮게 떠서 그림자가 아주 길어요. 북극곰과 개썰매가 다니는 얼음 마을이에요.',
       ground: ['#f2f7fb', '#fafcfe', '#cfe4f2'], groundNight: '#1c2848', roofs: ['#c84a3a', '#3a6a9a', '#f4f6fa', '#e8a03a'],
       parkChance: 0.3, splitChance: 0.4, height: [20, 55], sunMax: 25 * Math.PI / 180, streetTree: 'igloo', streetFill: 0.5,
@@ -341,7 +341,7 @@
       eat: [['parka', 8, 50], ['husky', 3, 24], ['iceblock', 3, 22]],
     }),
     antarctic: more({
-      look: { wall: 'corrugated', roof: 'flat', mass: 'ice', huts: 0.25 }, theme: 'antarctic', name: '남극 기지',
+      look: { call: '얼음산', grove: ['iceblock'], bed: '#e6f1f8', wall: 'corrugated', roof: 'flat', mass: 'ice', huts: 0.25, units: ['fan', 'solar'] }, theme: 'antarctic', name: '남극 기지',
       desc: '빨간 연구동이 늘어선 남극 기지예요. 황제펭귄이 줄지어 지나가고, 해는 하루 종일 낮게 맴돌아요.',
       ground: ['#eef4fa', '#f8fbfe', '#c4dcee'], groundNight: '#18243e', roofs: ['#d9472f', '#e8a03a', '#f4f6fa', '#4a6a8a'],
       parkChance: 0.28, splitChance: 0.45, height: [20, 60], sunMax: 22 * Math.PI / 180, streetTree: 'supplybox', streetFill: 0.5,
@@ -352,7 +352,7 @@
       eat: [['researcher', 8, 50], ['emperor', 5, 34], ['supplybox', 3, 22]],
     }),
     savanna: more({
-      look: { wall: 'adobe', roof: 'hip', mass: 'rock' }, theme: 'savanna', name: '사바나 초원',
+      look: { call: '바오밥 숲', grove: ['baobab', 'bigacacia'], bed: '#c99a5c', wall: 'adobe', roof: 'hip', mass: 'rock' }, theme: 'savanna', name: '사바나 초원',
       desc: '끝없는 풀밭에 우산 모양 아카시아가 드문드문 서 있어요. 기린과 얼룩말이 그 그늘에서 쉬어요.',
       ground: ['#e8d088', '#f0dca0', '#d8a868'], groundNight: '#2c2a40', roofs: ['#c9a05a', '#b8904a', '#d8b070'], plainWalls: true,
       street: { road: '#c9a070', curb: '#b89060' },
@@ -368,7 +368,7 @@
     // snow drifting down and 용왕님 (the Dragon King of 별주부전) as its boss. Everything to eat here is its own (no aquarium
     // animals), so the book's pages stay where they were.
     seabed: more({
-      look: { wall: 'pastel', roof: 'flat', mass: 'coral' }, theme: 'seabed', name: '해저 마을',
+      look: { call: '말미잘 숲', grove: ['anemone', 'anemone2', 'coral'], bed: '#c9b68c', wall: 'pastel', roof: 'flat', mass: 'coral' }, theme: 'seabed', name: '해저 마을',
       desc: '해녀가 전복과 소라를 따는 바닷속 마을이에요. 산호초와 다시마 숲 그늘에 숨고, 머리 위로 고래가 지나가요.',
       ground: ['#d8d0b0', '#e6dfc4', '#9fc8c8'], groundNight: '#0c2240', roofs: ['#ff8a80', '#f7a072', '#c58fd8', '#ffb3c8'],
       parkChance: 0.35, splitChance: 0.5, height: [18, 55],
@@ -382,7 +382,7 @@
     }),
     // The moon: a lunar base where the Korean moon story lives too (계수나무 한 나무, 토끼 한 마리 — the rabbit pounding rice cake)
     lunar: more({
-      look: { wall: 'glass', roof: 'flat', mass: 'moonrock' }, theme: 'lunar', name: '달',
+      look: { call: '월면 바위', grove: ['moonrock', 'meteorite'], bed: '#a9a9b4', wall: 'glass', roof: 'flat', mass: 'moonrock' }, theme: 'lunar', name: '달',
       desc: '잿빛 모래 위에 기지가 서 있는 달이에요. 계수나무 아래에서 달토끼가 떡방아를 찧고, 해가 낮아 그림자가 길어요.',
       ground: ['#b8b8c0', '#cfcfd6', '#8e8e9a'], groundNight: '#14142a', roofs: ['#e8ecf5', '#c8d0e8', '#9aa4c0', '#f4f6fa'],
       parkChance: 0.3, splitChance: 0.45, height: [20, 70], sunMax: 30 * Math.PI / 180, streetTree: 'gyesu', streetFill: 0.45,

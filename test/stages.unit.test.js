@@ -110,7 +110,7 @@ test('hard levels: the 8th of every region is hard, the boss level super-hard; n
 });
 
 test('every theme declares a building look the renderer knows (wall texture and roof shape)', () => {
-  const walls = ['windows', 'planks', 'pastel', 'glass', 'brick', 'adobe', 'hanok', 'corrugated', 'concrete'];
+  const walls = ['windows', 'planks', 'pastel', 'module', 'glass', 'brick', 'adobe', 'hanok', 'corrugated', 'concrete'];
   const roofs = ['flat', 'gable', 'hip', 'hanok'];
   for (const t of Object.values(THEMES)) {
     assert.ok(t.look && walls.includes(t.look.wall) && roofs.includes(t.look.roof), `${t.theme}: ${JSON.stringify(t.look)}`);

@@ -93,10 +93,20 @@ wall('adobe', tile(adobe, 60), lambda i, j: (W6, 88) if (i * 7 + j * 3) % 3 == 0
 timber, own = beams(smooth); wall('hanok', timber, lambda i, j: (W5, 92), own)
 wall('corrugated', tile(metal), lambda i, j: None)
 (out / 'lit_corrugated.webp').unlink()
+# The space station: white hull panels with the rocket's round porthole and a blue band (tester, 2026-12-17: the station looked like office blocks)
+ro = Image.open(root / 'design/art/objects/rocket.webp').convert('RGB'); cx, cy, R = 232, 173, 47  # its porthole, rim included
+hole = ro.crop((cx - R, cy - R, cx + R, cy + R)).point(lambda v: min(255, round(v * 1.3 + 12))); disc = Image.new('L', hole.size); ImageDraw.Draw(disc).ellipse((1, 1, 2 * R - 2, 2 * R - 2), fill=255)
+pane = Image.new('L', hole.size); ImageDraw.Draw(pane).ellipse((R - 30, R - 30, R + 30, R + 30), fill=255)
+hull = tile(concrete); side = hull.copy(); band = Image.new('L', (N, N)); d = ImageDraw.Draw(band); d.rectangle((0, 2 * CELL + 46, N, 2 * CELL + 82), fill=255)
+side.paste(ImageChops.multiply(Image.new('RGB', (N, N), (122, 146, 208)), hull), (0, 0), band)
+wall('module', side, lambda i, j: ((hole, disc, pane), 108) if j != 2 and (i + (j == 3)) % 2 == 0 else None, band)
+deck = Image.blend(Image.new('RGB', (N, N), (244, 245, 248)), hull, .6); deck.save(out / 'deck.webp', quality=82, method=6)
 # Roof lines are kept pale (45%): at full strength they crawled 3-5 times more than the old drawn roofs on a small, moving
 # roof (measured 2026-12-17; testers had reported flickering roofs before, build 69).
 pale = lambda im: Image.blend(Image.new('RGB', im.size, (236, 235, 233)), im, .45)
 for name, im in (('shingles', pale(tile(shingles))), ('tiles', pale(tile(giwa))), ('snowroof', tile(snow, 60, 254))): im.save(out / f'{name}.webp', quality=82, method=6)
-roof = tile(flat, 60); rim = Image.new('L', (N, N), 0); ImageDraw.Draw(rim).rectangle((0, 0, N - 1, N - 1), outline=110, width=18)
-roof.paste((90, 84, 80), (0, 0), rim.filter(ImageFilter.GaussianBlur(5))); roof.save(out / 'roof.webp', quality=82, method=6)  # a worn edge, once round the roof
+def rooftop(base, name):
+    base = base.copy(); base.paste((90, 84, 80), (0, 0), rim.filter(ImageFilter.GaussianBlur(5))); base.save(out / f'{name}.webp', quality=82, method=6)  # a worn edge, once round the roof
+rim = Image.new('L', (N, N), 0); ImageDraw.Draw(rim).rectangle((0, 0, N - 1, N - 1), outline=110, width=18)
+rooftop(tile(flat, 60), 'roof'); rooftop(hull, 'hull')
 for f in sorted(out.glob('*.webp')): print(f.name, f.stat().st_size // 1024, 'KB')

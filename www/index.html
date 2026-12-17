@@ -438,7 +438,6 @@
   @keyframes unlockpop { from { opacity: 0; transform: scale(.6); } }
   @media (prefers-reduced-motion: reduce) { #unlock .ribbon, #unlock .tile.big, #unlock .obtalk { animation: none; } }
   /* Celebration step: a dark violet glow, the face popping in, the stars landing one after another. */
-  #cheer { background: radial-gradient(circle at 50% 38%, #3b2070 0%, #170a2e 65%); justify-content: center; gap: 18px; }
   #cheer .cheer-face { width: 168px; height: 168px; animation: cheerpop .6s cubic-bezier(.2, 1.6, .4, 1) both; }
   #cheer .cheer-title { font-size: 34px; color: var(--star); }
   #cheer .big-stars { display: flex; gap: 10px; justify-content: center; }
@@ -450,7 +449,6 @@
   /* The end screen fits one phone screen with its buttons (tester: "the buttons do not fit at once"): tighter
      spacing, a smaller face, Retry and Levels side by side under Next, and the buttons stay on the screen's floor
      when a long run's list still runs past it. */
-  #end { gap: 10px; }
   #end .face-big { width: 72px; height: 72px; }
   #end .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100%, 320px);
     position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom)); z-index: 1;
@@ -885,7 +883,15 @@
   .page #end-gems > span { color: var(--ink); background: #fff0c2; border-color: #efcf86; }
   .page .xpbar { background: var(--paper-dim); border-color: var(--paper-line); } .page #end-xp-gain { color: var(--gold-ink); }
   .page .goal-list .miss { color: #a595b5; } #cheer .cheer-title, #end h2 { color: var(--plum-mid); }
-  #end .btns { background: linear-gradient(rgba(255,249,240,0), var(--paper) 12px); }
+  /* A run ends in the dark: a whole page of light paper hurt the eyes (tester, 2026-12-17; the screen's mean brightness went
+     from about 60 to 241 of 255). The result is a card of dusk-toned paper on the night, and it comes up slowly. */
+  #cheer, #end { background: #2a2044; animation: nightfade .6s ease-out both; }
+  #cheer .leaf, #end .leaf { --paper: #eadbc3; --paper-card: #f3e7d2; --paper-dim: #dccaad; --paper-line: #cfba99; }
+  #cheer .leaf { gap: 16px; padding: 30px 22px 26px; }
+  #end { padding: calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 16px); }
+  #end .leaf { width: min(100%, 372px); gap: 10px; padding: 20px 16px 0; }
+  #end .btns { bottom: 0; margin-bottom: 0; padding: 10px 0 18px; background: linear-gradient(rgba(234,219,195,0), var(--paper) 12px); }
+  @keyframes nightfade { from { opacity: 0; } }
   .leaf .panel { width: 100%; padding: 0; background: none; } .leaf .code { color: var(--plum-mid); } .leaf .danger { color: #b3362b !important; border-color: rgba(179,54,43,.4) !important; }
   .leaf .login.google { border: 2px solid var(--paper-line); } .leaf .field input { color: var(--ink); background: #fff; border: 2px solid var(--paper-line); }
   .leaf .rank li { border-color: var(--paper-line); } .leaf .rank li.me { color: var(--gold-ink); }
@@ -1099,14 +1105,14 @@
 </div></div>
 <!-- End of a run, in two steps (Duolingo-style): first the feeling (a big face, the title, the stars), a tap or a
      moment later the details. Tests dismiss the first step by tapping it. -->
-<div id="cheer" class="overlay hidden page">
+<div id="cheer" class="overlay hidden"><div class="leaf page">
   <img class="face-big cheer-face" id="cheer-face" src="img/ui/face-happy.svg" alt="">
   <h2 class="cheer-title" id="cheer-title">밤이 끝났어요</h2>
   <div class="stars big-stars" id="cheer-stars"></div>
   <p class="big" id="cheer-sub"></p>
   <div class="btns"><div class="btn" id="btn-cheer">계속</div></div>
-</div>
-<div id="end" class="overlay hidden page">
+</div></div>
+<div id="end" class="overlay hidden"><div class="leaf page">
   <img class="face-big" id="end-face" src="img/ui/face-happy.svg" alt="">
   <h2 id="end-title">밤이 끝났어요</h2>
   <div class="stars" id="end-stars"></div>
@@ -1122,7 +1128,7 @@
     <div class="btn ghost" id="btn-retry">다시 하기</div>
     <div class="btn ghost" id="btn-select">레벨 선택</div>
   </div>
-</div>
+</div></div>
 <div id="account" class="overlay hidden"><div class="leaf"><h2>계정</h2><div class="panel" id="account-body"></div>
   <p id="account-msg"></p><div class="btns"><div class="btn ghost" id="btn-account-restore">구매 복원</div><div class="btn ghost" id="btn-account-back">돌아가기</div></div></div></div>
 <div id="ranking" class="overlay hidden"><div class="leaf"><h2 id="rank-title">랭킹</h2>
@@ -1926,11 +1932,9 @@
   // Size tiers: the first time the body is big enough for a new kind of thing on this map ("이제 자동차도 꿀꺽!"),
   // a banner, a chime, a bulge and a short camera pull-back mark the moment. Seeded with what already fits at the start.
   let tierDone = new Set(), tierNext = 0, camPulse = 0;
-  // On a map of mounds (stages look.mass) a 'building' is a rock, a drift or a reef, and is called that in play (tester: yes
+  // On a map of mounds or groves (stages look.call) a 'building' is a rock, a wood or a reef, and is called that in play (tester: yes
   // to "건물 대신 맵별 이름"); the book keeps its one 건물 page, shared by every map.
-  const MASS_NAMES = { rock: ['바위 언덕', '큰 바위 언덕'], ice: ['얼음 언덕', '큰 얼음 언덕'], moonrock: ['월면 바위', '큰 월면 바위'],
-    sand: ['모래 언덕', '큰 모래 언덕'], coral: ['산호초', '큰 산호초'] };
-  const massName = (big = false) => { const m = stage && stage.look && MASS_NAMES[stage.look.mass]; return m ? m[big ? 1 : 0] : big ? '큰 건물' : '건물'; };
+  const massName = (big = false) => (big ? '큰 ' : '') + ((stage && stage.look && stage.look.call) || '건물');
   const kindName = t => t === 'building' ? massName() : (Dex.ENTRIES.find(e => e.id === t) || {}).name || (NAMES[t] || [t])[0];
   function tierKinds() {
     const r = {};
