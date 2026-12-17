@@ -2198,6 +2198,8 @@
         const x = horiz ? along : lane, y = horiz ? lane : along;
         if (y > waterY - 20) continue;
         const extra = { rot: horiz ? 0 : Math.PI / 2 };
+        // Cars and taxis are painted for every way they can point: each stands on the right-hand lane of its road.
+        if (vehicle === 'car' || vehicle === 'taxi') { const near = lane > k * CELL; extra.rot = horiz ? (near ? 0 : Math.PI) : near ? -Math.PI / 2 : Math.PI / 2; }
         if (vehicle === 'car') extra.color = CAR_COLORS[(rnd() * CAR_COLORS.length) | 0];
         addObj(vehicle, x, y, extra);
       }

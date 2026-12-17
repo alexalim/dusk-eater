@@ -929,8 +929,11 @@
     const objParts = {}, objMats = {}, objTint = new T.Color(1, 1, 1);
     const OBJ_FULL = 248 / 256; // how much of its square a painting's longer side fills (tools/objects/pack.py)
     const OBJ_GROW = 1.35, OBJ_GROW_BY = { tree: 0.85, stall: 1.0 }, OBJ_TREES = /tree|pine|palm|acacia|baobab|gyesu|ginkgo|persimmon|topiary|kelp|coral|cactus/; // a painted figure stands a little taller than its parts did, so a person reads at a glance; a tree's painting is all crown, so it keeps nearer its old size
+    // A car stands along its road, so its painting has a view for each way (img/obj/<kind>-views.webp, tools/cars/pack.py).
+    const CAR_VIEWS = new Set(['car', 'taxi']);
     function objPart(type) {
-      if (objParts[type] || !OBJ_ART[type] || !PARTS[type]) return objParts[type];
+      const views = CAR_VIEWS.has(type);
+      if (objParts[type] || !(OBJ_ART[type] || views) || !PARTS[type]) return objParts[type];
       // The painting's longer side is the model's: its height (grown a little), or its width when it lies flat. Going by
       // height alone (until 2026-12-16) drew a towel or a ladder a quarter of its size and a diver twice as big.
       let top = 0, wide = 0;
@@ -940,18 +943,18 @@
         wide = Math.max(wide, 2 * (Math.abs(at[0]) + p.s[0] * half), 2 * (Math.abs(at[1]) + p.s[2] * half));
       }
       const side = Math.max(top * (OBJ_GROW_BY[type] || (OBJ_TREES.test(type) ? 0.85 : /^big/.test(type) ? 1 : OBJ_GROW)), wide); // trees are all crown, and the big kinds were already built large
-      const tall = side * OBJ_ART[type] / OBJ_FULL; // the height that gives it (a wide painting is shorter than it is long)
-      return (objParts[type] = { geo: 'sprite', s: [tall, tall, tall], y: 0, color: '#ffffff', sprite: true });
+      const tall = side * (views ? 1 : OBJ_ART[type]) / OBJ_FULL; // the height that gives it (a wide painting is shorter than it is long)
+      return (objParts[type] = { geo: 'sprite', s: [tall, tall, tall], y: 0, color: views ? 'inst' : '#ffffff', sprite: true });
     }
-    function objMat(type) {
+    function objMat(type, src) {
       if (objMats[type]) return objMats[type];
-      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const views = CAR_VIEWS.has(type), c = document.createElement('canvas'); c.width = views ? 768 : 256; c.height = views ? 512 : 256;
       const tex = new T.CanvasTexture(c), img = new Image();
-      img.onload = () => { c.getContext('2d').drawImage(img, 0, 0, 256, 256); tex.needsUpdate = true; };
-      img.src = `img/obj/${type}.png`;
+      img.onload = () => { c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); tex.needsUpdate = true; };
+      img.src = src || `img/obj/${type}${views ? '-views.webp' : '.png'}`;
       const fill = { value: OBJ_ART[type] || 1 }, sway = { value: OBJ_SWAY.test(type) && !/cart|stall/.test(type) ? (/kelp/.test(type) ? 0.2 : 0.1) : 0 };
       const mat = new T.MeshBasicMaterial({ map: tex, alphaTest: 0.5, color: objTint }); // its own colors, dimmed with the light (objTint)
-      mat.customProgramCacheKey = () => 'objsprite';
+      mat.customProgramCacheKey = () => views ? 'objviews' : 'objsprite';
       mat.onBeforeCompile = sh => {
         sh.uniforms.objFill = fill; sh.uniforms.objSway = sway; sh.uniforms.objT = objT;
         sh.vertexShader = sh.vertexShader
@@ -971,6 +974,16 @@
               mvPosition.x += position.y * objS.y / objFill * objSway * lean;
             }
             gl_Position = projectionMatrix * mvPosition;`);
+        if (!views) return;
+        // The instance's own x axis says where the car points: right, left (the right view mirrored), toward us, away.
+        // It stands around its middle, not behind it, so the foot comes toward us by half its length.
+        sh.vertexShader = sh.vertexShader
+          .replace('#include <uv_vertex>', `vec2 carTo = normalize(instanceMatrix[0].xz); bool carSide = abs(carTo.x) > abs(carTo.y);
+            float carCell = carSide ? 0.0 : carTo.y > 0.0 ? 1.0 : 2.0;
+            vUv = vec2((carCell + (carSide && carTo.x < 0.0 ? 1.0 - uv.x : uv.x)) / 3.0, 0.5 + uv.y * 0.5);`)
+          .replace('vec4 mvPosition = modelViewMatrix * vec4(objC, 1.0);', 'objC.z += objS.y * (carSide ? 0.15 : 0.35);\nvec4 mvPosition = modelViewMatrix * vec4(objC, 1.0);');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', // the paint takes the car's color; glass, tires and lamps keep theirs
+          'diffuseColor.rgb *= mix(vec3(1.0), vColor, texture2D(map, vUv - vec2(0.0, 0.5)).r);');
       };
       return (objMats[type] = mat);
     }
@@ -1725,9 +1738,7 @@
       // Windows come from a texture; at night the emissive map swaps to lit windows (no shader change).
       const mats = {};
       w.wallMats = []; w.rideCars = [];
-      const propMat = lambert('#a19d94');
-      // Rooftop units come in three kinds (machine gray, a roof garden, a solar panel), so the skyline is not all one gray.
-      const roofProps = [propMat, lambert('#8ccf86'), lambert('#6f8fc9')];
+      const ROOF_UNITS = ['fan', 'garden', 'solar'];
       const AWNINGS = ['#ff7575', '#ffd166', '#7fd1e8', '#8fd694'], awnMats = {}, awnTrim = lambert('#fff6e6');
       // The theme's look: which wall texture, and what color the walls take (default: the roof color lightened).
       const look = w.stage.look || {};
@@ -1805,12 +1816,12 @@
             rim.receiveShadow = true;
             mesh.add(rim);
           }
-          for (let k = 0; k <= hash % 2; k++) {
-            const tank = flat && k === 0 && hash % 3 === 0, sz = 9 + (hash >> (k + 2)) % 8, h = tank ? 8 : 5;
-            const prop = new T.Mesh(tank ? unit.cyl : unit.rbox, tank ? propMat : roofProps[(hash >> 5) % 3]);
-            prop.scale.set((tank ? sz / 2 : sz) / b.w, h / b.h, (tank ? sz / 2 : sz) / b.d);
-            prop.position.set((((hash >> (k * 3)) % 5) - 2) * 0.12, 0.5 + h / 2 / b.h, (((hash >> (k * 3 + 4)) % 5) - 2) * 0.12);
-            prop.receiveShadow = true;
+          // Painted (tools/cars/pack.py), facing us like everything else; a sloped roof carries none.
+          for (let k = 0; flat && k <= hash % 2; k++) {
+            const kind = k === 0 && hash % 3 === 0 ? 'tank' : ROOF_UNITS[((hash >> 5) + k) % 3], wide = Math.min(b.w * 0.36, 20 + (hash >> (k + 2)) % 7);
+            const prop = new T.Mesh(objGeo, objMat('up_' + kind, `img/bld/up_${kind}.webp`));
+            prop.scale.set(wide / b.w, wide / b.h, 1 / b.d); prop.frustumCulled = false;
+            prop.position.set(hash % 2 ? (k ? 0.2 : -0.2) : (((hash >> 3) % 5) - 2) * 0.1, 0.5, 0.1 + ((hash >> (k * 3 + 4)) % 4) * 0.08);
             mesh.add(prop);
           }
         }
