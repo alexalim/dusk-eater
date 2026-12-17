@@ -218,7 +218,7 @@
       parkChance: 0.35, splitChance: 0.5, height: [40, 110],
       small: [['sunbather', 220], ['parasol', 150], ['sandcastle', 50], ['towel', 60], ['shell', 40], ['crab', 30]],
       waterSmall: [['surfer', 20], ['tube', 40], ['fish', 50], ['jelly', 25], ['octopus', 10], ['dolphin', 6], ['shark', 4]],
-      parkItems: [['parasol', 9], ['towel', 3], ['sandcastle', 1]], carsPerRoad: 1,
+      parkItems: [['parasol', 9], ['towel', 3], ['sandcastle', 1]], carsPerRoad: 1, vehicle: 'foodtruck',
       giants: [['bigparasol', 1], ['bigpalm', 1]], giantChance: 0.22, // a built lot now and then holds one big thing of the place instead
       sunMax: 78 * Math.PI / 180,
       waterFrom: 0.66, cranes: 0,
@@ -237,7 +237,7 @@
       // a Saharan / Arabian oasis (tester: "고증"): date palms, spices, a well; the cactus is American, so only a stray one is left
       small: [['traveler', 130], ['pot', 70], ['camel', 50], ['palm', 95], ['cactus', 4], ['carpet', 20], ['scorpion', 20], ['magiclamp', 15],
         ['dates', 30], ['spicesack', 20], ['oasiswell', 8], ['fennec', 20], ['falcon', 12], ['brasslamp', 15], ['tagine', 15]],
-      parkItems: [['tent', 0.6, 'center'], ['palm', 9], ['tent', 1], ['camel', 1]], carsPerRoad: 1,
+      parkItems: [['tent', 0.6, 'center'], ['palm', 9], ['tent', 1], ['camel', 1]], carsPerRoad: 1, vehicle: 'safarijeep',
       giants: [['bigtent', 1], ['bigpalm', 1]], giantChance: 0.22, // a built lot now and then holds one big thing of the place instead
       sunMax: 80 * Math.PI / 180,
       waterFrom: null, cranes: 0,
@@ -283,7 +283,7 @@
       street: { road: '#cfe3ec', curb: '#f0f8fb' }, streetFill: 0, // tiled halls between the tanks, not city streets (indoors: no street trees)
       small: [['visitor', 160], ['penguin', 70], ['tank', 110], ['bench', 35], ['jellyfish', 60], ['turtle', 40], ['seal', 40], ['starfish', 30], ['clownfish', 30], ['diver', 20], ['seahorse', 25], ['coral', 20],
         ['beluga', 30], ['stingray', 20], ['otter', 20], ['aquakeeper', 15], ['touchpool', 25]],
-      parkItems: [['tank', 0.6, 'center'], ['penguin', 5], ['bench', 2], ['touchpool', 1]], carsPerRoad: 1, // no village tree indoors (tester: "고증")
+      parkItems: [['tank', 0.6, 'center'], ['penguin', 5], ['bench', 2], ['touchpool', 1]], carsPerRoad: 1, vehicle: 'stroller', // no village tree indoors (tester: "고증")
       eat: [['visitor', 10, 70], ['penguin', 4, 26], ['tank', 2, 14]],
     }),
     onsen: more({
@@ -323,7 +323,7 @@
       ground: ['#f6e2a8', '#fbf0cc', '#f0a868'], groundNight: '#2a2848', roofs: ['#ff9ec4', '#9bd3f0', '#ffd25c', '#b6d98a'],
       parkChance: 0.45, splitChance: 0.45, height: [22, 70],
       small: [['kid', 180], ['ball', 90], ['slide', 50], ['balloon', 55], ['tree', 45], ['sandpail', 70], ['tricycle', 25], ['paperkite', 25], ['teddy', 30], ['skateboard', 20], ['hulahoop', 20]],
-      parkItems: [['slide', 0.7, 'center'], ['tree', 5], ['bench', 2], ['ball', 3], ['seesaw', 1], ['junglegym', 0.5]], carsPerRoad: 2, giants: [['bigtree', 1]],
+      parkItems: [['slide', 0.7, 'center'], ['tree', 5], ['bench', 2], ['ball', 3], ['seesaw', 1], ['junglegym', 0.5]], carsPerRoad: 2, vehicle: 'tricycle', giants: [['bigtree', 1]],
       eat: [['kid', 12, 80], ['ball', 5, 34], ['slide', 2, 12]],
     }),
     // The poles and the savanna (tester: "초원, 남극, 북극"), slipped into the ladder next to the maps they are like.
