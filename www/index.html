@@ -169,6 +169,15 @@
   #burst i.yum { animation: yum .8s cubic-bezier(.2,.9,.3,1) forwards; }
   #burst i.yum.nope { font-size: 17px; --c: #e9e4f2 !important; opacity: .9; } /* "아직 커요!": something too big for now */
   #burst i.yum.big { font-size: 32px; -webkit-text-stroke: 1.5px rgba(60,20,90,.6); animation-duration: 1s; }
+  /* what a bite was worth ("+240"): pops beside the body, on the other side from the "냠", then flies into the score */
+  #burst i.pts { width: auto; height: auto; margin: 0; background: none; border-radius: 0; white-space: nowrap; transform: translate(-50%, -50%);
+    font: 900 var(--ps, 17px) / 1 var(--title); color: var(--c); -webkit-text-stroke: 1px rgba(60,20,90,.55); text-shadow: 0 2px 0 rgba(0,0,0,.25);
+    animation: pts 1s cubic-bezier(.3,.7,.4,1) forwards; }
+  @keyframes pts { 0% { transform: translate(calc(-50% + var(--sx)), -30%) scale(.5); opacity: 0; }
+    18% { transform: translate(calc(-50% + var(--sx)), calc(-50% - 46px)) scale(1.2); opacity: 1; }
+    45% { transform: translate(calc(-50% + var(--sx)), calc(-50% - 52px)) scale(1); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(.5); opacity: .25; } }
+  #score-pill.got { animation: pop .25s ease-out; }
   /* the shockwave of a big swallow: a ring that bursts out from the body */
   #burst i.wave { width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 50%; background: none;
     border: 5px solid var(--c); box-shadow: 0 0 14px var(--c); animation: wave .45s ease-out forwards; }
@@ -1739,15 +1748,36 @@
   // Little words that pop off the body as it eats ("냠", "꿀꺽!"), in pastel colors, at most one every 90 ms so a
   // crowd of small things does not become a wall of text; hearts fly out at every fifth combo.
   const YUM = ['#ffd6e7', '#fff1a8', '#e0d0ff', '#c8f3ff'];
-  let lastYum = 0, yumN = 0;
+  let lastYum = 0, yumN = 0, yumSide = 1;
   function yum(word, big, cls) { // big: a large word for a big swallow, never dropped by the throttle; cls: an extra look
     if (!big && performance.now() - lastYum < 90) return; lastYum = performance.now(); // real time: slow frames must not swallow the words
-    const sp = document.createElement('i'), side = (yumN++ % 2 ? 1 : -1);
+    const sp = document.createElement('i'), side = (yumN++ % 2 ? 1 : -1); yumSide = side;
     sp.className = (big ? 'yum big' : 'yum') + (cls ? ' ' + cls : ''); sp.textContent = word;
     sp.style.setProperty('--dx', `${side * (30 + Math.random() * 40)}px`); sp.style.setProperty('--dy', `${-70 - Math.random() * 50}px`);
     sp.style.setProperty('--c', YUM[yumN % YUM.length]); sp.style.setProperty('--rot', `${side * (6 + Math.random() * 10)}deg`);
     sp.addEventListener('animationend', () => sp.remove());
     $('burst').appendChild(sp);
+  }
+  // What a bite was worth: it pops beside the body, on the side away from the "냠", and flies into the score, which
+  // bumps as it lands. Bites within 250 ms add up in one number (a crowd of small things reads as one growing sum, not
+  // a wall of digits); its color is the best of what went in: gold, then rush, then a combo multiplier.
+  const PTS = { gold: '#ffd25c', rush: '#ffb27a', combo: '#ff9fc4', '': '#fff6d6' }, PTS_RANK = ['', 'combo', 'rush', 'gold'];
+  let ptsEl = null, ptsAt = 0, ptsSum = 0, ptsKind = '';
+  function scorePop(n, kind) {
+    if (n <= 0) return;
+    const now = performance.now(), joining = ptsEl && ptsEl.isConnected && now - ptsAt < 250;
+    ptsSum = joining ? ptsSum + n : n; ptsAt = now;
+    ptsKind = joining && PTS_RANK.indexOf(ptsKind) > PTS_RANK.indexOf(kind) ? ptsKind : kind;
+    const el = joining ? ptsEl : document.createElement('i'), to = $('score-pill').getBoundingClientRect();
+    el.className = 'pts'; el.textContent = `+${ptsSum.toLocaleString()}`;
+    el.style.setProperty('--c', PTS[ptsKind] || PTS['']);
+    el.style.setProperty('--ps', `${Math.min(34, 16 + Math.log10(ptsSum + 1) * 4)}px`);
+    if (!joining) el.style.setProperty('--sx', `${-yumSide * 46}px`);
+    if (to.width) { el.style.setProperty('--tx', `${to.left + to.width / 2 - innerWidth / 2}px`); el.style.setProperty('--ty', `${to.top + to.height / 2 - innerHeight / 2}px`); }
+    else { el.style.setProperty('--tx', el.style.getPropertyValue('--sx') || '0px'); el.style.setProperty('--ty', '-130px'); } // no score on screen: it just rises
+    if (joining) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; return; }
+    el.addEventListener('animationend', () => { el.remove(); const pill = $('score-pill'); pill.classList.remove('got'); void pill.offsetWidth; pill.classList.add('got'); });
+    $('burst').appendChild(el); ptsEl = el;
   }
   // The combo count slams in at the top: bigger and warmer the longer the chain.
   function hitCount(n) {
@@ -2686,7 +2716,8 @@
       if (big && !o.boss) { const dx = player.x - o.fx, dy = player.y - o.fy, d = Math.hypot(dx, dy) || 1; punch(huge ? 3 : 2, null, [dx / d, dy / d]); }
       player.r = C.grow(player.r, v);
       const gold = o.goldUntil > elapsed;
-      score += Math.round(Math.round(v * v / 2) * (gold ? 5 : 1) * (rush ? 2 : 1) * mult);
+      const gain = Math.round(Math.round(v * v / 2) * (gold ? 5 : 1) * (rush ? 2 : 1) * mult);
+      score += gain; scorePop(gain, gold ? 'gold' : rush ? 'rush' : mult > 1 ? 'combo' : '');
       if (gold) { stats.golds = (stats.golds || 0) + 1; Sound.sfx.coin(); banner(`${ico('goldcoin')} 황금 친구! 점수 5배`, 1.5); punch(2, '#ffd25c'); }
       if (rush) stats.rushEaten = (stats.rushEaten || 0) + 1;
       if (bonus && !bonus.done && o.type === bonus.type && ++bonus.got >= bonus.n) {
