@@ -65,8 +65,14 @@
   const cleanCode = s => String(s || '').trim().toUpperCase();
   const isFriendCode = s => FRIEND_CODE.test(cleanCode(s));
   const cleanNickname = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 12).trim();
+  // Nicknames show on a board everyone sees: no swear words, no links, no pretending to be the game. A short list, read
+  // with spaces, dots and digits taken out ("시 발", "s.e.x"); the server keeps the length rule.
+  const BAD = ['시발', '씨발', 'ㅅㅂ', 'ㅆㅂ', '병신', 'ㅂㅅ', '좆', '존나', 'ㅈㄴ', '개새', '새끼', '썅', '미친놈', '미친년', '닥쳐', '애미', '애비',
+    '느금', '니엄마', '보지', '자지', '섹스', '야동', '창녀', '걸레', '장애인', '틀딱', '한남', '김치녀', '일베', '운영자', '관리자', 'gm',
+    'fuck', 'shit', 'bitch', 'sex', 'porn', 'nigg', 'dick', 'pussy', 'admin', 'http', 'www', '.com'];
+  const nicknameOk = s => { const t = String(s || '').toLowerCase(), squeezed = t.replace(/[\s.\-_0-9]/g, ''); return !!t && !BAD.some(w => squeezed.includes(w) || t.includes(w)); };
 
-  const api = { merge, newBests, isFriendCode, cleanCode, cleanNickname };
+  const api = { merge, newBests, isFriendCode, cleanCode, cleanNickname, nicknameOk };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DuskSync = api;
 })(this);

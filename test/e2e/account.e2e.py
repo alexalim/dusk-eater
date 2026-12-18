@@ -34,6 +34,9 @@ window.__DUSK_TEST__.supabase = {
     onAuthStateChange(f) { cb = f; return { data: { subscription: { unsubscribe() {} } } }; },
     signInWithOAuth({ provider }) { db.calls.push(['signIn', provider]); session = { user: { id: 'u1' } };
       setTimeout(() => cb && cb('SIGNED_IN', session), 0); return ok({ url: 'about:blank' }); },
+    signInAnonymously() { db.calls.push(['anon']); session = { user: { id: 'u2', is_anonymous: true } };
+      setTimeout(() => cb && cb('SIGNED_IN', session), 0); return ok({ session }); },
+    linkIdentity({ provider }) { db.calls.push(['link', provider]); return ok({ url: 'about:blank' }); },
     signOut() { session = null; setTimeout(() => cb && cb('SIGNED_OUT', null), 0); return ok(null); },
     exchangeCodeForSession: () => ok(null),
   },
@@ -42,9 +45,11 @@ window.__DUSK_TEST__.supabase = {
     db.calls.push(['rpc', name]);
     if (name === 'submit_scores') { for (const [k, v] of Object.entries(args.p_scores)) db.scores[k] = Math.max(db.scores[k] || 0, v); return ok(null); }
     if (name === 'add_friend') return ok(db.friends[args.p_code] || null);
-    if (name === 'friend_ranking' || name === 'top_ranking')
-      return ok([{ nickname: '달빛', score: 9000, is_me: false }].concat(db.scores[args.p_level] ? [{ nickname: db.profile.nickname, score: db.scores[args.p_level], is_me: true }] : [])
-        .sort((a, b) => b.score - a.score));
+    if (name === 'level_ranking') {
+      if (db.rankError) return Promise.resolve({ data: null, error: { message: 'function level_ranking does not exist' } });
+      return ok([{ nickname: '달빛', score: 9000, is_me: false }].concat(args.p_level in db.scores ? [{ nickname: db.profile.nickname, score: db.scores[args.p_level], is_me: true }] : []) // 0 is a score too
+        .sort((a, b) => b.score - a.score).map((x, k) => Object.assign({ rank: k + 1 }, x)));
+    }
     if (name === 'delete_me') { db.deleted = true; return ok(null); }
     return ok(null);
   },
@@ -91,14 +96,13 @@ with sync_playwright() as p:
         and db['scores'] == {'L1': 2500, 'L3': 1500} and len(batches) == 1,
         f'stars={local_stars} gems={wallet["gems"]} owned={wallet["owned"]} scores={db["scores"]} batches={len(batches)}')
 
-    # C3 profile: code shown, nickname saved, friend added by code (lower-case ok), bad code refused
-    code = pg.inner_text('#my-code')
+    # C3 profile: nickname trimmed and saved, a swear word refused; no friend codes (the board is everyone's)
     pg.fill('#nick', '  밤산책  '); tap(pg, '#btn-nick'); settle(pg)
     nick = pg.evaluate('window.__fakeDb.profile.nickname'); m1 = pg.inner_text('#account-msg')
-    pg.fill('#friend-code', 'f00d42'); tap(pg, '#btn-friend'); settle(pg); m2 = pg.inner_text('#account-msg')
-    pg.fill('#friend-code', 'zzzzzz'); tap(pg, '#btn-friend'); settle(pg); m3 = pg.inner_text('#account-msg')
-    rec('C3', 'friend code shown, nickname trimmed and saved, friend added by code, bad code refused',
-        code == 'ABC123' and nick == '밤산책' and '바꿨' in m1 and '달빛' in m2 and '찾지 못했' in m3, f'nick={nick!r} msgs={[m1, m2, m3]}')
+    pg.fill('#nick', '시 발'); tap(pg, '#btn-nick'); settle(pg)
+    nick2 = pg.evaluate('window.__fakeDb.profile.nickname'); m2 = pg.inner_text('#account-msg')
+    rec('C3', 'nickname trimmed and saved, a swear word refused, no friend code box',
+        nick == '밤산책' and '바꿨' in m1 and nick2 == '밤산책' and '쓸 수 없' in m2 and pg.query_selector('#friend-code') is None, f'nick={nick!r} msgs={[m1, m2]}')
 
     # C4 ranking: a chip on the level sheet when signed in, friends list with me highlighted
     tap(pg, '#btn-account-back'); tap(pg, '#btn-title'); settle(pg)
@@ -106,7 +110,7 @@ with sync_playwright() as p:
     chip = pg.query_selector('#btn-rank') is not None
     tap(pg, '#btn-rank'); settle(pg)
     rows = pg.evaluate("[...document.querySelectorAll('#rank-list li')].map(li => [li.innerText.replace(/\\s+/g, ' '), li.className])")
-    rec('C4', 'ranking chip on the sheet; friend ranking lists scores with me highlighted', chip and len(rows) == 2
+    rec('C4', 'ranking chip on the sheet; everyone\'s board lists places with me highlighted', chip and len(rows) == 2
         and rows[0][0].startswith('1. 달빛') and rows[1][1] == 'me' and '2,500' in rows[1][0], str(rows))
 
     # C5 finishing a run saves to the account by itself (checks that the save is sent, not its content)
@@ -136,6 +140,50 @@ with sync_playwright() as p:
     pg.goto(URL); pg.evaluate(f'{A}.ready'); tap(pg, '#btn-account')
     rec('C7', 'browser demo: account screen explains sign-in is in the app, no login buttons',
         '앱에서' in pg.inner_text('#account-body') and pg.query_selector('#account .login') is None, pg.inner_text('#account-body')[:40])
+    b.close()
+
+    # C8 weekly cup without an account (layer: E2E): the tab opens at level 10, the sheet has no boosts, a run offers no
+    # paid extra time, the map is the same every time; the board asks for a nickname, joins anonymously and lists me
+    b = p.chromium.launch(args=GL)
+    pg = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True).new_page()
+    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.add_init_script("window.__DUSK_TEST__ = { fixedQuality: true, noEvents: true, today: '2026-12-17' };" + FAKE + """
+      localStorage.setItem('dusk-stars', JSON.stringify(Object.fromEntries(Array.from({ length: 10 }, (_, k) => ['L' + (k + 1), 1]))));
+      localStorage.setItem('dusk-onboarded', '1');""")
+    pg.goto(URL); pg.evaluate(f'{A}.ready')
+    tap(pg, '#btn-title'); settle(pg)
+    tab = pg.query_selector('#map .tabs .chip[data-l="cup"]') is not None
+    tap(pg, '#map .tabs .chip[data-l="cup"]'); settle(pg)
+    note = pg.inner_text('#map .event-note'); boosts = pg.query_selector('#sheet .boost') is not None
+    rec('C8a', 'cup tab after level 10; its note gives the week\'s days left; no boosts on its sheet',
+        tab and '이번 주 대회' in note and '남음' in note and not boosts, f'tab={tab} boosts={boosts} note={note!r}')
+    lay = []
+    for _ in range(2):
+        pg.evaluate(f'{A}.start(0)'); frames_wait(pg, 2)
+        lay.append(pg.evaluate(f"[{A}.s.stage.id, {A}.s.buildings.map(b => Math.round(b.x) + ',' + Math.round(b.y)).join(' ')]"))
+        pg.evaluate(f'{A}.skipTo({A}.runDuration - 0.01)'); frames_wait(pg, 8); settle(pg, 500)
+    cont = not pg.evaluate("document.getElementById('cont').classList.contains('hidden')")
+    best = pg.inner_text('#best')
+    rec('C8b', 'cup runs: same layout both times, no continue offer, result says to pick a nickname',
+        lay[0] == lay[1] and lay[0][0] == 'cup-2026-W51' and not cont and '별명을 정하면' in best, f'{lay[0][0]} same={lay[0] == lay[1]} cont={cont} best={best!r}')
+    tap(pg, '#end'); tap(pg, '#btn-select'); settle(pg)
+    tap(pg, '#btn-cup-rank'); settle(pg)
+    asks = pg.is_visible('#rank-join')
+    pg.fill('#rank-nick', 'ㅅㅂ'); tap(pg, '#btn-rank-join'); settle(pg); bad = pg.inner_text('#rank-msg')
+    pg.fill('#rank-nick', '노을빛'); tap(pg, '#btn-rank-join'); settle(pg, 900)
+    db = pg.evaluate('window.__fakeDb')
+    rows = pg.evaluate("[...document.querySelectorAll('#rank-list li')].map(li => [li.innerText.replace(/\\s+/g, ' '), li.className])")
+    rec('C8c', 'board asks for a nickname, refuses a swear word, joins anonymously, uploads the cup best and lists me',
+        asks and '쓸 수 없' in bad and ['anon'] in db['calls'] and db['profile']['nickname'] == '노을빛' and 'cup-2026-W51' in db['scores']
+        and any(r[1] == 'me' and '노을빛' in r[0] for r in rows), f'asks={asks} bad={bad!r} calls={db["calls"]} scores={db["scores"]} rows={rows}')
+    pg.evaluate("window.__fakeDb.rankError = true"); tap(pg, '#btn-rank-back'); settle(pg); tap(pg, '#btn-cup-rank'); settle(pg)
+    msg = pg.inner_text('#rank-list')
+    rec('C8d', 'a board the server cannot give says it is not ready (not "no records")', '준비 중' in msg, msg)
+    tap(pg, '#btn-rank-back'); pg.evaluate("document.querySelector('#btn-account').dispatchEvent(new PointerEvent('pointerup'))"); settle(pg)
+    body = pg.inner_text('#account-body')
+    rec('C8e', 'nickname account screen: no log-out button (the account could not come back), says a new phone will not carry it',
+        pg.query_selector('#btn-signout') is None and '별명으로만' in body, body[:60])
+    rec('C8z', 'no page errors', not errs, '; '.join(errs[:3]))
     b.close()
 
 print(f'{sum(res)}/{len(res)} passed')

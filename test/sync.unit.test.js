@@ -66,3 +66,9 @@ test('an event gem gift taken on one device stays taken after the merge', () => 
   const m = Y.merge(save({ wallet: wallet({ eventGifts: ['xmas-5'] }), updatedAt: 2, syncedAt: 1 }), save({ wallet: wallet({ eventGifts: ['xmas-10'] }), updatedAt: 1 }));
   assert.deepEqual([...m.wallet.eventGifts].sort(), ['xmas-10', 'xmas-5']);
 });
+
+// Layer: Unit — nicknames shown on everyone's board (sync nicknameOk).
+test('nicknames: swear words refused even with spaces or dots, ordinary names kept', () => {
+  for (const bad of ['시발', '시 발', 'ㅅㅂ', 's.e.x', 'Fuck', '운영자', 'www.x.com']) assert.equal(Y.nicknameOk(bad), false, bad);
+  for (const ok of ['달빛', '노을빛', '그림자', 'Dusk', '김민지']) assert.equal(Y.nicknameOk(ok), true, ok);
+});

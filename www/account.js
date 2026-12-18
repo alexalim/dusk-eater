@@ -1,4 +1,5 @@
 // Accounts: sign-in (Apple, Google, Kakao via Supabase Auth), cloud save, friends and rankings.
+// A player can also join the rankings with only a nickname (an anonymous account) and keep it later by linking Apple.
 // The game never waits on this: everything is saved on the device first and synced when signed in.
 // Sign-in runs in the iOS app only (the login page returns to the app's URL scheme); the browser
 // demo shows the account screen but cannot sign in.
@@ -69,7 +70,7 @@
 
   async function onSession(session) {
     const was = state.user && state.user.id;
-    state.user = session ? { id: session.user.id } : null;
+    state.user = session ? { id: session.user.id, anonymous: !!session.user.is_anonymous } : null;
     if (!state.user) { state.profile = null; emit(); return; }
     if (was !== state.user.id) { await loadProfile(); emit(); await sync(); }
   }
@@ -90,8 +91,10 @@
       if (native && App) {
         App.addListener('appUrlOpen', async ({ url }) => {
           if (!url || !url.startsWith(REDIRECT)) return;
-          const code = new URL(url).searchParams.get('code');
+          const q = new URL(url).searchParams, code = q.get('code');
           if (Browser) Browser.close().catch(() => {});
+          // Apple already belongs to another account: sign in to that one instead (this phone's bests go up with it on sync)
+          if ((q.get('error_code') || '') === 'identity_already_exists') { await api.signIn('apple'); return; }
           if (code) {
             const { error } = await client.auth.exchangeCodeForSession(code);
             if (error) { state.lastError = error.message; emit(); }
@@ -111,11 +114,32 @@
       return true;
     },
 
+    // Join with a nickname only: an anonymous account (Supabase anonymous sign-in) that can be linked to Apple later.
+    async join(name) {
+      const nickname = Y.cleanNickname(name);
+      if (!api.canSignIn || !nickname || !Y.nicknameOk(nickname)) return false;
+      if (!state.user) {
+        const { data, error } = await client.auth.signInAnonymously();
+        if (error) { state.lastError = error.message; emit(); return false; }
+        await onSession(data && data.session);
+      }
+      return api.setNickname(nickname);
+    },
+
+    // Keep a nickname account by linking Apple to it (the same user id, so its scores stay).
+    async linkApple() {
+      if (!state.user || !state.user.anonymous || !client.auth.linkIdentity) return false;
+      const { data, error } = await client.auth.linkIdentity({ provider: 'apple', options: { redirectTo: REDIRECT, skipBrowserRedirect: true } });
+      if (error) { state.lastError = error.message; emit(); return false; }
+      if (Browser) await Browser.open({ url: data.url, presentationStyle: 'popover' });
+      return true;
+    },
+
     async signOut() { if (client) await client.auth.signOut(); await onSession(null); },
 
     async setNickname(name) {
       const nickname = Y.cleanNickname(name);
-      if (!state.user || !nickname) return false;
+      if (!state.user || !nickname || !Y.nicknameOk(nickname)) return false;
       const { error } = await client.from('profiles').update({ nickname }).eq('id', state.user.id);
       if (error) return false;
       state.profile = Object.assign({}, state.profile, { nickname }); emit();
@@ -129,11 +153,12 @@
       return error ? null : data;
     },
 
-    // scope: 'friends' | 'all' → [{ nickname, score, is_me }]
-    async ranking(levelId, scope) {
-      if (!state.user) return [];
-      const { data, error } = await client.rpc(scope === 'all' ? 'top_ranking' : 'friend_ranking', { p_level: levelId });
-      return error ? [] : data || [];
+    // Everyone on one level: the top 50 and, below them, my own row → { rows: [{ rank, nickname, score, is_me }], error }.
+    // An error is not an empty board: the server may not have the ranking yet (supabase/migrations/0006_cup.sql).
+    async ranking(levelId) {
+      if (!state.user) return { rows: [], error: 'signed out' };
+      const { data, error } = await client.rpc('level_ranking', { p_level: levelId });
+      return error ? { rows: [], error: error.message || 'error' } : { rows: data || [], error: null };
     },
 
     // Removes the account and everything on the server; the device keeps playing with its local save.
