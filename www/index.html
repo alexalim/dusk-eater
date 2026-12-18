@@ -4209,7 +4209,10 @@
     const T = window.__DUSK_TEST__; // automated checks opt in with { daily: true } / { onboard: true }, so popups don't cover their title screen
     if (state !== 'title') return;
     if (!onboarded() && !Object.keys(bestStars).length && (!T || T.onboard)) firstRun();
-    else if (Shop.dailyDue(Store.wallet, dayKey()) && (!T || T.daily)) openDaily();
+    else if (Shop.dailyDue(Store.wallet, dayKey()) && (!T || T.daily)) {
+      if (Object.keys(bestStars).length) openDaily();
+      else dailyAfterRun = true; // the first run was left unfinished (the app closed in it): the gift still waits for a run's end
+    }
   }
   // Saved progress and the store usually load at once; if not, say so instead of a start button that seems dead.
   const slow = setTimeout(() => { $('btn-title').classList.add('wait'); $('btn-title').textContent = '불러오는 중…'; }, 400);
