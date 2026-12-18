@@ -273,11 +273,13 @@
      closer, and one line sits on it as a subtitle. */
   #story.film { padding: 0; background: #120a22; }
   #story.film .card { position: absolute; inset: 0; width: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; animation: filmin .6s ease-out; }
-  /* a phone stands up and the paintings lie down: the whole painting in the middle, the same painting blurred around it */
+  /* a phone stands up and the paintings lie down: the painting fills the screen's height and the camera drifts across it
+     (story.js OPENING pan, set as --pan0/--pan1); the blurred copy behind shows only while a painting loads */
   #story.film .card::before { content: ''; position: absolute; inset: -40px; background: var(--film) center / cover; filter: blur(20px) brightness(.55); }
-  #story.film .pic { position: absolute; left: 0; right: 0; top: 0; bottom: 140px; width: 100%; height: auto; max-height: calc(100% - 140px); aspect-ratio: 4 / 3; margin: auto; border-radius: 0;
-    background: none; object-fit: cover; box-shadow: 0 10px 40px rgba(0,0,0,.45); animation: filmzoom 9s ease-out both; }
-  #story.film .card::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(18,10,34,.85)); pointer-events: none; }
+  #story.film .pic { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; margin: 0; border-radius: 0;
+    background: none; object-fit: cover; object-position: var(--pan1, 50%) 50%; animation: filmpan 10s ease-in-out both; }
+  #story.film .card::after { content: ''; position: absolute; inset: 0; pointer-events: none; /* shade under the skip link up top and the line below */
+    background: linear-gradient(rgba(18,10,34,.35), transparent 14%, transparent 52%, rgba(18,10,34,.88)); }
   #story.film p { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: calc(env(safe-area-inset-bottom) + 76px); min-height: 0; text-align: center;
     color: #fff; font-size: 18px; line-height: 1.6; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
   #story.film .chap, #story.film .who { display: none; }
@@ -286,8 +288,8 @@
   #story.film .tap { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 18px); color: rgba(255,255,255,.7); }
   #story.film .skip { z-index: 1; top: calc(env(safe-area-inset-top) + 14px); right: 18px; color: rgba(255,255,255,.8); }
   @keyframes filmin { from { opacity: 0; } }
-  @keyframes filmzoom { from { transform: scale(1.08); } }
-  @media (prefers-reduced-motion: reduce) { #story .card { animation: none; } #story.film .pic { animation: none; } }
+  @keyframes filmpan { from { object-position: var(--pan0, 50%) 50%; transform: scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { #story .card { animation: none; } #story.film .pic { animation: none; object-position: calc((var(--pan0, 50%) + var(--pan1, 50%)) / 2) 50%; } }
   /* A book entry's letter (letters.js): its shadow's thank-you, on letter paper, opened by tapping a found card. */
   #letter { position: fixed; inset: 0; z-index: 910; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(24,15,45,.6); }
   #letter .paper { position: relative; width: min(84vw, 320px); box-sizing: border-box; padding: 18px 20px 12px; border-radius: 6px 22px 6px 22px; text-align: left; color: var(--ink);
@@ -3584,6 +3586,7 @@
     img.src = p.art ? `img/story/${p.art}.webp` : alt; img.classList.toggle('map', !p.art && (p.pic || '').startsWith('map:'));
     img.onload = () => $('story').querySelector('.card').style.setProperty('--film', `url("${img.src}")`); // the blurred backdrop (#story.film)
     $('story-who').textContent = p.who || ''; $('story-text').textContent = p.text;
+    const [pan0, pan1] = p.pan || [50, 50]; img.style.setProperty('--pan0', `${pan0}%`); img.style.setProperty('--pan1', `${pan1}%`);
     $('story-dots').innerHTML = r.panels.map((_, k) => `<i class="${k === r.k ? 'on' : ''}"></i>`).join('');
     [$('story').querySelector('.card'), img].forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }); // each panel comes in afresh (the film's slow zoom too)
   }
