@@ -44,7 +44,9 @@ Dusk Eater
 
 ## 앱 심사 메모 (4,000자) — 버전 페이지 > 앱 심사 정보
 (영어로 쓰는 편이 심사가 빠릅니다)
-Dusk Eater is a single-player casual game. No account is needed to play: login (for cloud save and friends) is optional and hidden in this version, so the "Sign-in required" box is unchecked.
+Dusk Eater is a casual game. No account is needed to play, so the "Sign-in required" box is unchecked.
 How to play: drag anywhere on the screen to move. You can swallow things that are smaller than you while they stand in shade (a ring on the ground marks what you can eat now). Sunlight shrinks you. Each run lasts 90 seconds; level 1 has a step-by-step tutorial.
+Weekly cup and ranking (new in this version): after clearing level 10, the map shows a "주간 대회" (weekly cup) button. Everyone plays the same map for a week and the best scores are ranked on one board. To join the board the player only types a nickname; this creates an anonymous account with no email or password. Nicknames are filtered for offensive words. The account, its scores and nickname can be deleted at any time: title screen > account button (top corner) > "계정 삭제".
+Game Center: the app signs in to Game Center at launch and sends the weekly cup score to a recurring weekly leaderboard; the ranking screen can open Apple's Game Center leaderboard. Playing does not require Game Center.
 In-app purchases: gem packs (consumable) and three skins (non-consumable), in the Shop on the title screen. "Restore Purchases" is at the bottom of the Shop.
 Music: original arrangements; some stages use public-domain melodies (folk songs and works whose composers died over 70 years ago). Sounds: rendered from the FluidR3_GM SoundFont (MIT licence). Details in the app bundle: audio/LICENSES.md.
