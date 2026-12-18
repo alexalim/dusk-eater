@@ -2024,7 +2024,7 @@
   const TUTORIAL = [
     // Dusk says each step (the card's name tag), so the lines are Dusk's own words.
     { img: 'move', text: '화면을 끌어서 나를 움직여 줘! 노란 화살표를 따라가자.', go: 'food', done: tt => tt.moved > 120 },
-    { img: 'shade', mood: 'surprised', text: '앗, 햇빛은 따가워! 몸이 줄어들어. 보라색 그늘로 숨자.', go: 'shade', done: tt => tt.t > 4 },
+    { img: 'shade', mood: 'surprised', text: '앗, 햇빛은 따가워! 몸이 줄어들어. 보라색 그늘로 숨자.', go: 'shade', done: tt => tt.t > 4 || (tt.t > 1.5 && !player.lit) }, // read it, then on as soon as Dusk is in the shade (the first 냠 within 30 s)
     { img: 'eat', mood: 'eat', text: '주황 고리가 보이면 먹어도 된다는 뜻이야. 화살표 따라 꿀꺽!', go: 'food', done: () => stats.total >= 1 },
     { img: 'grow', text: '먹을수록 내가 커져! 두 개만 더 먹어 볼까?', go: 'food', done: tt => stats.total >= 3 || tt.t > 15, clock: true },
     { img: 'spit', mood: 'determined', text: '오른쪽 아래 뱉기를 눌러 봐. 퉤! 좀비는 날아가고 등불은 꺼져.', spit: true, done: tt => tt.spat || tt.t > 12, clock: true },
