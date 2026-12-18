@@ -2738,7 +2738,7 @@
         Store.update(Shop.grant(Store.wallet, { gems: BONUS_GEMS }));
         Sound.sfx.coin(); banner(`${ico('bolt')} 번개 미션 성공! 보석 ${BONUS_GEMS}개 · 300점`, 2.5); punch(3, '#ffd25c');
       }
-      if (o.boss) { bossDown = elapsed; Sound.sfx.level(); buzz('heavy'); banner(`${ico('crown')} ${withObject(stage.boss.name)} 삼켰어요! 판 끝!`, 3); punch(3, '#e3b3ff'); } // the run ends right after (update)
+      if (o.boss) { bossDown = elapsed; Sound.sfx.level(); buzz('heavy'); banner(`${ico('crown')} ${withObject(stage.boss.name)} 삼켰어요! 판 끝!`, 3); punch(3, '#e3b3ff'); camPulse = 1; hearts(); } // the run ends right after (update), in slow motion (frame)
       stats.score = score;
       stats.eaten[o.type] = (stats.eaten[o.type] || 0) + 1;
       stats.total++;
@@ -4432,7 +4432,7 @@
     last = t;
     if (!$('fps').classList.contains('hidden') && (fpsN++, t - fpsT >= 0.5)) { $('fps').textContent = Math.round(fpsN / (t - fpsT)) + ' fps' + (R ? ' · 화질 ' + (3 - R.quality) : ''); fpsN = 0; fpsT = t; }
     if (hitStop > 0) hitStop -= dt; // slow motion for a split second after a big hit
-    if (state === 'play' && !(tut && tut.card)) { update(hitStop > 0 ? dt * 0.2 : dt); watchFrames(dt); } // a tutorial card holds the world still (render() keeps the HUD and the card drawn)
+    if (state === 'play' && !(tut && tut.card)) { update(hitStop > 0 ? dt * 0.2 : bossDown !== null ? dt * 0.5 : dt); watchFrames(dt); } // a tutorial card holds the world still (render() keeps the HUD and the card drawn); a boss down plays out at half speed, the level's last scene
     // Commits swoop over SWOOP_S; the pinch preview follows the fingers quickly.
     const rate = view.target === 0 || view.target === 1 ? dt / SWOOP_S : dt * 8;
     view.t += Math.max(-rate, Math.min(rate, view.target - view.t));
