@@ -712,6 +712,40 @@
     return Object.assign(base, { id: `${ev.id}-${k}`, n: k, name: `${k}. ${base.name.replace(/^\d+\. /, '')}` });
   })]));
 
+  // ---------- weekly cup ----------
+  // One map a week for everyone (ranking: "주간 대회 맵"), the same on every phone. Weeks are ISO weeks in Korean time, so
+  // the key matches the server's week_key() ('IYYY-"W"IW' at Asia/Seoul, supabase/migrations/0006_cup.sql).
+  const KST = 9 * 3600e3, DAY = 86400e3;
+  function cupWeek(date) {
+    const d = new Date(date.getTime() + KST), day = (d.getUTCDay() + 6) % 7; // 0 = Monday, read in Korean time
+    const thu = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day + 3)); // the week's Thursday names its year
+    const w = 1 + Math.floor((thu - Date.UTC(thu.getUTCFullYear(), 0, 1)) / DAY / 7);
+    return `${thu.getUTCFullYear()}-W${String(w).padStart(2, '0')}`;
+  }
+  // Milliseconds left until next Monday 00:00 in Korea, when the week's board closes.
+  function cupLeft(date) {
+    const d = new Date(date.getTime() + KST), day = (d.getUTCDay() + 6) % 7;
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day + 7) - d.getTime();
+  }
+  // Every ladder map comes round once before any comes again, in a fixed shuffled order; weeks count from 2026-W51.
+  const CUP_ORDER = (() => {
+    let x = 51; const r = () => ((x = (x * 1103515245 + 12345) >>> 0) / 4294967296);
+    const o = REGIONS.map((_, k) => k);
+    for (let k = o.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [o[k], o[j]] = [o[j], o[k]]; }
+    return o;
+  })();
+  const CUP_START = Date.UTC(2026, 11, 14); // Monday of 2026-W51
+  // The week's level: a plain level of that map's own region (no twist, boss, special or two-star rule), so it is
+  // only the map and the score. Its id carries the week: 'cup-2026-W51' (12 characters; scores.level_id allows 16).
+  function cupLevel(date) {
+    const week = cupWeek(date), d = new Date(date.getTime() + KST);
+    const n = Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - CUP_START) / DAY / 7);
+    const r = CUP_ORDER[((n % CUP_ORDER.length) + CUP_ORDER.length) % CUP_ORDER.length], first = r * REGION_SIZE + 1;
+    const plain = Array.from({ length: REGION_SIZE }, (_, k) => level(first + k)).filter(l => !l.twist && !l.special && !l.hard);
+    const base = plain.reduce((a, l) => (Math.abs(l.n - first - 4) < Math.abs(a.n - first - 4) ? l : a));
+    return Object.assign(base, { id: `cup-${week}`, week, n: 1, name: `주간 대회 · ${base.name.replace(/^\d+\. /, '')}`, cup: true });
+  }
+
   function goalLabel(g) {
     if (g.kind === 'score') return `${g.n.toLocaleString()}점 달성`;
     if (g.kind === 'eat') { const [name, unit] = NAMES[g.what]; return `${g.name || name} ${g.n}${unit} 삼키기`; }
@@ -721,7 +755,7 @@
     return g.kind;
   }
 
-  const api = { EVENT_GIFTS, RULES, SPECIALS, THEMES, STAGES, NAMES, TWISTS, TWIST_INFO, BOSSES, TIME_SCALE, STAR3, goalLabel, themeOf, REGIONS, REGION_SIZE, regionOf, EVENTS, EVENT_LEVELS, eventActive, activeEvents };
+  const api = { EVENT_GIFTS, RULES, SPECIALS, THEMES, STAGES, NAMES, TWISTS, TWIST_INFO, BOSSES, TIME_SCALE, STAR3, goalLabel, themeOf, REGIONS, REGION_SIZE, regionOf, EVENTS, EVENT_LEVELS, eventActive, activeEvents, cupWeek, cupLeft, cupLevel };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DuskStages = api;
 })(this);

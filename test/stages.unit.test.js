@@ -234,3 +234,29 @@ test('natural maps draw mounds instead of buildings, and the seabed village sits
   assert.ok(THEMES.seabed.sea && THEMES.seabed.fall, 'water over the view, marine snow');
   assert.equal(STAGES.find(s => s.id === 'UW10').boss.id, 'yongwang');
 });
+
+// Layer: Unit — the weekly cup (stages cupWeek/cupLevel): ISO weeks in Korean time must match the server's week_key().
+test('cup week: ISO week read in Korean time, across year ends and the Sunday-night boundary', () => {
+  const cases = [
+    ['2026-12-17T12:00:00+09:00', '2026-W51'], ['2026-12-20T23:30:00+09:00', '2026-W51'], // Sunday 23:30 in Korea: still this week
+    ['2026-12-20T15:30:00Z', '2026-W52'], // the same instant as Monday 00:30 in Korea, though still Sunday in UTC
+    ['2026-12-28T12:00:00+09:00', '2026-W53'], ['2027-01-03T23:59:00+09:00', '2026-W53'], ['2027-01-04T00:00:00+09:00', '2027-W01'],
+    ['2020-12-31T12:00:00+09:00', '2020-W53'], ['2024-12-30T12:00:00+09:00', '2025-W01'],
+  ];
+  for (const [at, week] of cases) assert.equal(St.cupWeek(new Date(at)), week, at);
+});
+
+test('cup level: one plain level a week (no twist, boss, special or two-star rule), id fits the server, every map once a round', () => {
+  const themes = new Set();
+  for (let k = 0; k < REGIONS.length; k++) {
+    const s = St.cupLevel(new Date(Date.UTC(2026, 11, 16) + k * 7 * 86400e3));
+    assert.ok(s.cup && !s.twist && !s.boss && !s.special && !s.hard, s.id);
+    assert.match(s.id, /^cup-\d{4}-W\d{2}$/); assert.ok(s.id.length <= 16);
+    assert.equal(s.goals.length, 3);
+    themes.add(s.theme);
+  }
+  assert.equal(themes.size, REGIONS.length);
+  const a = St.cupLevel(new Date('2026-12-15T09:00:00+09:00')), b = St.cupLevel(new Date('2026-12-20T22:00:00+09:00'));
+  assert.equal(a.id, b.id); assert.equal(a.theme, b.theme); // the whole week is one map
+  assert.ok(St.cupLeft(new Date('2026-12-20T23:30:00+09:00')) === 30 * 60e3);
+});

@@ -15,7 +15,7 @@
     { id: 'badges', after: 8, name: '배지', ico: 'medal', mood: 'happy', say: '그동안 해낸 것들이 배지가 됐어! 하나씩 모아 보자.' },
     // Ranking only: the account chip is there from the start, so a player who reinstalled can sign in and get their
     // progress back without replaying ten levels.
-    { id: 'ranking', after: 10, name: '랭킹', ico: 'trophy', mood: 'determined', say: '친구랑 점수를 겨뤄 볼래? 지도에서 랭킹을 볼 수 있어.' },
+    { id: 'ranking', after: 10, name: '랭킹', ico: 'trophy', mood: 'determined', say: '매주 모두 같은 맵에서 겨뤄! 지도에서 주간 대회를 눌러 봐.' },
   ];
   const byId = Object.fromEntries(FEATURES.map(f => [f.id, f]));
 
