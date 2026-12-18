@@ -9,3 +9,4 @@ ios/DerivedData/
 .env
 *credentials*
 test-results/
+__pycache__/
