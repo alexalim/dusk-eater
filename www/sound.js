@@ -246,6 +246,7 @@
     // answers with `n` little pops a beat apart, each a step higher (a coaster the most, the wheel one).
     scream(n = 3) { for (let i = 0; i < n; i++) sample('eat_pop', { vol: 0.3, rate: semis(5 + i * 2), at: i * 0.09 }); },
     combo(n) { sample('combo', { vol: 0.5, rate: semis(Math.min(12, n)) }); }, // each link a step higher
+    comboLost(n) { sample('combo', { vol: 0.3, rate: semis(-7) }); if (n >= 10) say('hing', { at: 0.12, every: 6 }); }, // the chain ran out: a low note, a long one a 히잉
     win() { sample('win'); say('hehe', { at: 0.6 }); },
     lose() { sample('lose'); say('hing', { at: 0.55 }); },
   };
