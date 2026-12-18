@@ -549,15 +549,18 @@
   };
   // The boss of each region's 10th level, in the map's own style (render3d.js draws `id`; the run ends once it is swallowed).
   // `text` is the intro card's line, `tip` how to approach it, `color` its main body color.
+  // r: how big the boss is (to swallow it, the body must be r / EAT_RATIO). Without one a region's boss is 30 + 3 per
+  // region. Six early maps grow so fast that the default could be swallowed in under 10 s, which ended a 90-second
+  // level almost at once (difficulty bot, 2026-12-18); theirs are set so the bot can first swallow it at about 25 s.
   const BOSSES = {
-    town: { id: 'keeper', name: '거대 등불지기', color: '#5a2a6e', text: '거대 등불지기가 큰 불빛을 비추며 돌아다녀요. 충분히 커진 뒤 그늘에서 삼켜요!', tip: '불빛이 아주 넓으니 뒤나 옆으로 다가가요.' },
-    city: { id: 'robot', name: '네온 로봇', color: '#3a4a6a', text: '빌딩숲을 순찰하는 네온 로봇이에요. 전조등이 닿는 곳은 전부 밝아요.', tip: '로봇은 느리지만 전조등이 넓어요. 등 뒤로 돌아가요.' },
-    oasis: { id: 'gardenking', name: '정원 거인', color: '#7a9a4a', text: '밀짚모자를 쓴 거대 정원사가 큰 물뿌리개를 들고 정원을 돌봐요. 물안개에 비친 빛이 닿는 곳은 그늘이 아니에요!', tip: '정원사는 앞쪽 꽃밭만 봐요. 토피어리 그늘로 돌아서 뒤로 가요.' },
-    hanok: { id: 'dokkaebi', name: '도깨비', color: '#8a8270', text: '방망이를 든 도깨비가 "금 나와라 뚝딱!" 하며 마을을 돌아다녀요. 푸른 도깨비불이 비추는 곳은 그늘이 아니에요!', tip: '도깨비는 메밀묵을 좋아해요. 담장 뒤에 숨었다가 뒤에서 덮쳐요.' },
+    town: { id: 'keeper', r: 70, name: '거대 등불지기', color: '#5a2a6e', text: '거대 등불지기가 큰 불빛을 비추며 돌아다녀요. 충분히 커진 뒤 그늘에서 삼켜요!', tip: '불빛이 아주 넓으니 뒤나 옆으로 다가가요.' },
+    city: { id: 'robot', r: 80, name: '네온 로봇', color: '#3a4a6a', text: '빌딩숲을 순찰하는 네온 로봇이에요. 전조등이 닿는 곳은 전부 밝아요.', tip: '로봇은 느리지만 전조등이 넓어요. 등 뒤로 돌아가요.' },
+    oasis: { id: 'gardenking', r: 67, name: '정원 거인', color: '#7a9a4a', text: '밀짚모자를 쓴 거대 정원사가 큰 물뿌리개를 들고 정원을 돌봐요. 물안개에 비친 빛이 닿는 곳은 그늘이 아니에요!', tip: '정원사는 앞쪽 꽃밭만 봐요. 토피어리 그늘로 돌아서 뒤로 가요.' },
+    hanok: { id: 'dokkaebi', r: 76, name: '도깨비', color: '#8a8270', text: '방망이를 든 도깨비가 "금 나와라 뚝딱!" 하며 마을을 돌아다녀요. 푸른 도깨비불이 비추는 곳은 그늘이 아니에요!', tip: '도깨비는 메밀묵을 좋아해요. 담장 뒤에 숨었다가 뒤에서 덮쳐요.' },
     campus: { id: 'tiger', name: '호랑이 선생님', color: '#f39c3a', text: '손전등을 든 호랑이 선생님이 캠퍼스를 순찰해요. 걸리면 혼나요!', tip: '손전등은 앞만 비춰요. 건물 그늘로 돌아서 뒤에서 다가가요.' },
-    snow: { id: 'snowman', name: '무서운 눈사람', color: '#f4f7fb', text: '눈이 빨갛게 빛나는 거대 눈사람이 마을을 어슬렁거려요. 커진 뒤 그늘에서 삼켜요!', tip: '빨간 눈빛이 닿는 곳은 피해요. 긴 겨울 그림자를 타고 옆으로 가요.' },
+    snow: { id: 'snowman', r: 61, name: '무서운 눈사람', color: '#f4f7fb', text: '눈이 빨갛게 빛나는 거대 눈사람이 마을을 어슬렁거려요. 커진 뒤 그늘에서 삼켜요!', tip: '빨간 눈빛이 닿는 곳은 피해요. 긴 겨울 그림자를 타고 옆으로 가요.' },
     market: { id: 'jangseung', name: '장승 거인', color: '#8b5a2b', text: '장터 입구의 장승이 살아나 눈에서 빛을 뿜어요. 충분히 커지면 삼킬 수 있어요.', tip: '장승은 느려요. 눈빛이 돌아간 틈에 뒤로 가요.' },
-    crossing: { id: 'signal', name: '신호등 거인', color: '#2f3640', text: '교차로의 신호등이 거인이 되어 걸어 다녀요. 불빛에 걸리면 몸이 줄어요!', tip: '신호등 불빛은 앞쪽 부채꼴이에요. 등 뒤의 그늘이 안전해요.' },
+    crossing: { id: 'signal', r: 80, name: '신호등 거인', color: '#2f3640', text: '교차로의 신호등이 거인이 되어 걸어 다녀요. 불빛에 걸리면 몸이 줄어요!', tip: '신호등 불빛은 앞쪽 부채꼴이에요. 등 뒤의 그늘이 안전해요.' },
     stadium: { id: 'mascot', name: '거대 마스코트', color: '#2a7fff', text: '경기장의 마스코트 인형이 거대해져서 조명을 들고 뛰어다녀요.', tip: '마스코트는 조명을 앞으로 들어요. 옆으로 돌아가서 삼켜요.' },
     harbor: { id: 'lighthouse', name: '등대 거인', color: '#f4f1ea', text: '작은 등대가 걸어 다녀요. 머리의 불빛이 바다처럼 넓게 퍼져요.', tip: '등대 거인의 빛은 아주 넓어요. 뒤쪽 그늘로 바짝 붙어요.' },
     construction: { id: 'crane', name: '크레인 로봇', color: '#f1c40f', text: '공사장 크레인이 로봇이 되어 경광등을 번쩍여요. 커진 뒤 그늘에서 삼켜요!', tip: '경광등은 앞을 비춰요. 컨테이너 그늘에서 기다렸다가 뒤를 노려요.' },
