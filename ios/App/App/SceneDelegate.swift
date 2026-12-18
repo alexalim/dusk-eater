@@ -1,5 +1,6 @@
 import UIKit
 import Capacitor
+import GameKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
@@ -27,6 +28,58 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 class DuskBridgeViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(BuildEnvPlugin())
+        bridge?.registerPluginInstance(GameCenterPlugin())
+        GameCenterPlugin.signIn(from: self) // at launch, like other games: the "welcome back" banner, or Apple's sign-in sheet once
+    }
+}
+
+// Game Center: sign-in at launch, the weekly cup's score, and Apple's leaderboard sheet (www/gamecenter.js).
+// The leaderboard itself (a recurring weekly one) is set up in App Store Connect; its id comes from the page.
+@objc(GameCenterPlugin)
+class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin, GKGameCenterControllerDelegate {
+    let identifier = "GameCenterPlugin"
+    let jsName = "GameCenter"
+    let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "submit", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "show", returnType: CAPPluginReturnPromise),
+    ]
+
+    // Set once: Game Center calls it again whenever the player's sign-in changes. A sheet it hands over is shown;
+    // a player who closes it just plays without Game Center.
+    static func signIn(from host: UIViewController) {
+        GKLocalPlayer.local.authenticateHandler = { [weak host] sheet, _ in
+            guard let sheet = sheet else { return }
+            DispatchQueue.main.async { host?.present(sheet, animated: true) }
+        }
+    }
+
+    @objc func status(_ call: CAPPluginCall) {
+        let me = GKLocalPlayer.local
+        call.resolve(["signedIn": me.isAuthenticated, "name": me.isAuthenticated ? me.displayName : ""])
+    }
+
+    @objc func submit(_ call: CAPPluginCall) {
+        guard let board = call.getString("leaderboard"), let score = call.getInt("score"), score >= 0 else { return call.reject("leaderboard and score needed") }
+        guard GKLocalPlayer.local.isAuthenticated else { return call.resolve(["sent": false]) }
+        GKLeaderboard.submitScore(score, context: 0, player: GKLocalPlayer.local, leaderboardIDs: [board]) { error in
+            if let error = error { call.reject(error.localizedDescription) } else { call.resolve(["sent": true]) }
+        }
+    }
+
+    @objc func show(_ call: CAPPluginCall) {
+        guard let board = call.getString("leaderboard") else { return call.reject("leaderboard needed") }
+        DispatchQueue.main.async {
+            guard GKLocalPlayer.local.isAuthenticated, let host = self.bridge?.viewController else { return call.resolve(["shown": false]) }
+            let sheet = GKGameCenterViewController(leaderboardID: board, playerScope: .global, timeScope: .allTime)
+            sheet.gameCenterDelegate = self
+            host.present(sheet, animated: true)
+            call.resolve(["shown": true])
+        }
+    }
+
+    func gameCenterViewControllerDidFinish(_ gameCenterViewController: GKGameCenterViewController) {
+        gameCenterViewController.dismiss(animated: true)
     }
 }
 
