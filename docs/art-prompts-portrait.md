@@ -38,7 +38,7 @@ Style: hand-painted children's picture book, gouache with a little colored penci
 Avoid: 3D render, glossy or plastic look, oil-paint filter or heavy impasto texture, glowing outlines, rim light, bloom, sparkles, lens flare, faces on objects, a purple haze over everything, crowded detail.
 ```
 
-### 2. `opening-2` — 그림자 친구들은 늘 곁에 있었지만, 한 번도 "고마워"라고 말해 본 적이 없대요.
+### 2. ✅ 완료 — `opening-2` — 그림자 친구들은 늘 곁에 있었지만, 한 번도 "고마워"라고 말해 본 적이 없대요.
 
 ```
 Create ONE single illustration in tall portrait 9:16 format. One picture only: not a collage, not a grid, not a storyboard, no panels, no borders, no text or letters anywhere.
@@ -56,7 +56,7 @@ Style: hand-painted children's picture book, gouache with a little colored penci
 Avoid: 3D render, glossy or plastic look, oil-paint filter or heavy impasto texture, glowing outlines, rim light, bloom, sparkles, lens flare, faces on objects, a purple haze over everything, crowded detail.
 ```
 
-### 3. `opening-3` — 그때 작은 유령 더스크가 우체부 모자를 썼어요. "내가 대신 전해 줄게!"
+### 3. ✅ 완료 — `opening-3` — 그때 작은 유령 더스크가 우체부 모자를 썼어요. "내가 대신 전해 줄게!"
 
 ```
 Create ONE single illustration in tall portrait 9:16 format. One picture only: not a collage, not a grid, not a storyboard, no panels, no borders, no text or letters anywhere.
@@ -76,7 +76,7 @@ Style: hand-painted children's picture book, gouache with a little colored penci
 Avoid: 3D render, glossy or plastic look, oil-paint filter or heavy impasto texture, glowing outlines, rim light, bloom, sparkles, lens flare, star-shaped eye highlights, faces on objects, a purple haze over everything, crowded detail.
 ```
 
-### 4. `opening-4` — 그늘을 냠냠 먹으면 그림자 친구가 편지를 맡겨 줘요. 자, 첫 배달을 떠나 볼까요?
+### 4. ✅ 완료 — `opening-4` — 그늘을 냠냠 먹으면 그림자 친구가 편지를 맡겨 줘요. 자, 첫 배달을 떠나 볼까요?
 
 ```
 Create ONE single illustration in tall portrait 9:16 format. One picture only: not a collage, not a grid, not a storyboard, no panels, no borders, no text or letters anywhere.
