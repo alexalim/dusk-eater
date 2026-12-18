@@ -2595,7 +2595,8 @@
       });
       goldRings.count = Math.min(MAX_GOLD, golden.length);
       for (let i = 0; i < goldRings.count; i++) {
-        dummy.position.set(golden[i].x, 1.3, golden[i].y); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(Math.max(golden[i].r * 1.6, 16) * (1 + Math.sin(t * 8) * 0.12)); // never smaller than a person-sized ring dummy.updateMatrix();
+        dummy.position.set(golden[i].x, 1.3, golden[i].y); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(Math.max(golden[i].r * 1.6, 16) * (1 + Math.sin(t * 8) * 0.12)); // never smaller than a person-sized ring
+        dummy.updateMatrix(); // (it sat inside the comment above, so the ring took the last sky patch's place and size: testers, builds 101 and 202, "a yellow ring under the floating thing")
         goldRings.setMatrixAt(i, dummy.matrix);
       }
       goldRings.instanceMatrix.needsUpdate = true;
