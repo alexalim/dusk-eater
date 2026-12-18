@@ -2,13 +2,14 @@
 # The bot is greedy (the biggest shaded thing it can swallow per unit of distance, unstuck from walls), so its
 # numbers are a floor for a skilled player; what matters is how maps compare with each other.
 # usage: python3 tools/qa/difficulty.py www out.json [levels-per-region e.g. 0,4,9] [runs]
-import sys, json, pathlib, time
+import os, sys, json, pathlib, time
 from playwright.sync_api import sync_playwright
 
 www = pathlib.Path(sys.argv[1]).resolve(); out = pathlib.Path(sys.argv[2])
 LOCALS = [int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else '0,4,9').split(',')]
 RUNS = int(sys.argv[4]) if len(sys.argv) > 4 else 1
-URL = (www / 'index.html').as_uri()
+# DUSK_URL=http://127.0.0.1:8765/index.html (python3 -m http.server in www): file:// loads every asset slowly enough to time out
+URL = os.environ.get('DUSK_URL') or (www / 'index.html').as_uri()
 GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
 
 BOT = r'''(i) => {
