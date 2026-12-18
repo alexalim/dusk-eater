@@ -20,7 +20,7 @@
 
 ---
 
-### 1. `opening-1` — 해가 질 무렵, 세상 모든 것에는 그림자 친구가 하나씩 생겨요.
+### 1. ✅ 완료 — `opening-1` — 해가 질 무렵, 세상 모든 것에는 그림자 친구가 하나씩 생겨요.
 
 ```
 Create ONE single illustration in tall portrait 9:16 format. One picture only: not a collage, not a grid, not a storyboard, no panels, no borders, no text or letters anywhere.
